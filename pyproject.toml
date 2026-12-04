@@ -60,6 +60,7 @@ indent-style = "space"
 [tool.mypy]
 python_version = "3.12"
 strict = true
+plugins = ["pydantic.mypy"]
 warn_unreachable = true
 show_error_codes = true
 pretty = true
