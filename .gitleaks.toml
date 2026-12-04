@@ -1,0 +1,9 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Documented placeholders and synthetic test data only"
+paths = [
+    '''docs/source/SRS-1.1.md''',
+    '''\.env\.example''',
+]

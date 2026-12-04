@@ -1,0 +1,117 @@
+# Tasks: Foundations
+
+**Feature**: `001-foundations`
+**Status**: Planned
+**Rule**: one task at a time, <= ~1 hour, <= ~5 files. Tick only with evidence.
+
+### T-001-01 - Bootstrap settings, logging and error envelope
+- **Goal**: Typed settings, JSON logging, request ids and the standard error envelope.
+- **Files**: `packages/core/src/smart_core/{config,logging,errors}.py`, `tests/unit/test_core.py`.
+- **Acceptance**: missing required secrets fail fast; logs are JSON; errors use the SRS envelope.
+- **Test**: `tests/unit/test_core.py`
+- **Requirements**: NFR-004, NFR-007, SEC-003
+- **Depends**: none
+
+### T-001-02 - Add database session, base model and Alembic
+- **Goal**: Async engine/session, naming conventions and the first reversible migration.
+- **Files**: `packages/core/src/smart_core/db.py`, `apps/api/src/smart_api/db.py`, `migrations/`.
+- **Acceptance**: `alembic upgrade head` and `downgrade base` both pass on disposable Postgres.
+- **Test**: `tests/integration/test_migrations.py`
+- **Requirements**: NFR-007, SEC-005
+- **Depends**: T-001-01
+
+### T-001-03 - Implement Telegram initData verification and JWT
+- **Goal**: Verify signed initData, reject stale/forged data, upsert the user, issue JWT.
+- **Files**: `apps/api/src/smart_api/auth/{telegram,jwt}.py`, `apps/api/src/smart_api/routers/auth.py`.
+- **Acceptance**: valid fixture gets a 15-min token; tampered/old data gets 401; no user is created.
+- **Test**: `tests/unit/test_auth.py`, `tests/integration/test_auth_api.py`
+- **Requirements**: FR-002, SEC-001, SEC-007
+- **Depends**: T-001-02
+
+### T-001-04 - Add tenant-scoped repositories and IDOR matrix
+- **Goal**: Every repository requires a tenant context; prove cross-tenant denial.
+- **Files**: `apps/api/src/smart_api/repositories/base.py`, `tests/security/test_tenant_isolation.py`.
+- **Acceptance**: a user cannot read/update another user's row through any endpoint.
+- **Test**: `tests/security/test_tenant_isolation.py`
+- **Requirements**: SEC-005, NFR-003
+- **Depends**: T-001-03
+
+### T-001-05 - Add users, consents and first-launch flow
+- **Goal**: Persist profile/consent versions and expose `/me` and `/consent`.
+- **Files**: `apps/api/src/smart_api/routers/me.py`, `apps/web/src/features/auth/*`.
+- **Acceptance**: first launch shows language, disclosure, intro; consent is versioned.
+- **Test**: `tests/integration/test_consent_api.py`, `apps/web/src/features/auth/*.test.tsx`
+- **Requirements**: FR-001, FR-003, FR-110, FR-111, SEC-010
+- **Depends**: T-001-03
+
+### T-001-06 - Add i18n bootstrap and RTL shell
+- **Goal**: react-i18next with fa/en, logical CSS properties, persisted language.
+- **Files**: `apps/web/src/lib/i18n.ts`, `apps/web/src/locales/{fa,en}.json`, `apps/web/src/app/`.
+- **Acceptance**: runtime switch flips direction, fonts and numbers; keys match.
+- **Test**: `scripts/check_i18n_keys.py`, `apps/web/src/app/i18n.test.tsx`
+- **Requirements**: FR-004, NFR-009
+- **Depends**: T-001-01
+
+### T-001-07 - Build design tokens and base components
+- **Goal**: SRS 16.8 tokens, typography, dark/light themes and the primitive component set.
+- **Files**: `apps/web/src/design/tokens.css`, `apps/web/src/design/primitives/*`, `apps/web/src/design/DesignRoute.tsx`.
+- **Acceptance**: every base component renders in dark/light x fa/en at 360/430 px.
+- **Test**: `apps/web/src/design/*.test.tsx`, `docs/design/README.md`
+- **Requirements**: UX-001, UX-002, UX-003, UX-005
+- **Depends**: T-001-06
+
+### T-001-08 - Add motion, skeletons and state components
+- **Goal**: Motion tokens, skeletons, empty/error/offline states and reduced-motion support.
+- **Files**: `apps/web/src/design/{motion.ts,Skeleton.tsx,EmptyState.tsx,StateView.tsx}`.
+- **Acceptance**: reduced-motion disables non-essential animation; all states are designed.
+- **Test**: `apps/web/src/design/states.test.tsx`
+- **Requirements**: UX-006, UX-007, UX-008, UX-009
+- **Depends**: T-001-07
+
+### T-001-09 - Build the Mini App shell and tab bar
+- **Goal**: Router, 5-tab navigation, Telegram MainButton/BackButton, deep-link params.
+- **Files**: `apps/web/src/app/{router.tsx,Shell.tsx,TabBar.tsx}`, `apps/web/src/lib/telegram.ts`.
+- **Acceptance**: all tabs render; deep links land on the right route; back button works.
+- **Test**: `apps/web/src/app/shell.test.tsx`
+- **Requirements**: FR-130, FR-131, UX-004
+- **Depends**: T-001-07
+
+### T-001-10 - Wire the Telegram bot entry point
+- **Goal**: `/start`, `/app`, `/help`, localized greeting, menu button and deep links.
+- **Files**: `apps/bot/src/smart_bot/{main,handlers,keyboards}.py`, `apps/bot/pyproject.toml`.
+- **Acceptance**: a signed test update gets a localized reply with a `startapp` button.
+- **Test**: `tests/integration/test_bot_start.py`
+- **Requirements**: FR-001, FR-121
+- **Depends**: T-001-01
+
+### T-001-11 - Add notification center and preferences
+- **Goal**: Store notifications, list/read them, and per-type/quiet-hour preferences.
+- **Files**: `apps/api/src/smart_api/routers/notifications.py`, `apps/web/src/features/notifications/*`.
+- **Acceptance**: toggling a type suppresses delivery; quiet hours delay non-critical messages.
+- **Test**: `tests/unit/test_notifications.py`, `tests/integration/test_notifications_api.py`
+- **Requirements**: FR-120, FR-121, FR-140
+- **Depends**: T-001-05
+
+### T-001-12 - Add settings, export and delete-account flow
+- **Goal**: Language/timezone/theme/haptics/number format, export and deletion requests.
+- **Files**: `apps/api/src/smart_api/routers/settings.py`, `apps/web/src/features/settings/*`.
+- **Acceptance**: settings persist; export is tenant-scoped; deletion purges credentials later.
+- **Test**: `tests/integration/test_settings_api.py`, `apps/web/src/features/settings/*.test.tsx`
+- **Requirements**: FR-140, FR-141, SEC-011
+- **Depends**: T-001-05
+
+### T-001-13 - Add audit log and secret scrubbing
+- **Goal**: Append-only redacted audit entries and a scrubber tested against every secret type.
+- **Files**: `packages/core/src/smart_core/scrub.py`, `apps/api/src/smart_api/audit.py`.
+- **Acceptance**: tokens/passwords/initData/JWT/keys never appear in logs or error responses.
+- **Test**: `tests/security/test_log_scrubbing.py`
+- **Requirements**: SEC-003, SEC-010
+- **Depends**: T-001-04
+
+### T-001-14 - Add rate limits, headers and the P1 evidence gate
+- **Goal**: Redis-backed limits, CORS/security headers and a recorded P1 walkthrough.
+- **Files**: `apps/api/src/smart_api/middleware/*`, `docs/verification/p1.md`.
+- **Acceptance**: limits return 429 with Retry-After; headers pass a scan; evidence is recorded.
+- **Test**: `tests/integration/test_rate_limits.py`
+- **Requirements**: SEC-006, SEC-007, NFR-004
+- **Depends**: T-001-09, T-001-11, T-001-12, T-001-13

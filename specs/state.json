@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "updated_on": "2026-12-04",
+  "phase": 0,
+  "phase_name": "Spec Kit workspace and repository bootstrap",
+  "phase_status": "complete",
+  "phase0_completed_on": "2026-12-04",
+  "current_feature": "001-foundations",
+  "current_feature_status": "ready",
+  "release": "1.0.0",
+  "release_status": "unreleased",
+  "deployment_status": "not_deployed",
+  "trading_enabled": false,
+  "production_ready": false,
+  "next_action": "Start T-001-01 (settings, logging, error envelope) on a short-lived feature branch; then continue the ordered 001-foundations tasks.",
+  "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
+  "constraints": [
+    "Codebase Memory is mandatory; stop if unavailable.",
+    "Spec Kit workflow and small files are mandatory.",
+    "The VPS also runs the live signal-trader stack; additive, isolated changes only.",
+    "The previous project, now SMART 2, is completely separate and must stay untouched."
+  ],
+  "evidence": {
+    "phase0": [
+      "Spec Kit 1.2.3 templates/scripts vendored under .specify/",
+      "Canonical constitution + generated mirror + sync check",
+      "17 feature contracts with 197 tasks and 105 traced requirements",
+      "Repository scaffold, CI, pre-commit and local Compose services",
+      "Gates: ruff, format, mypy, pytest (11 passed), pip-audit clean; see docs/verification/p0.md"
+    ]
+  }
+}

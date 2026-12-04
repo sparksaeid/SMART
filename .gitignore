@@ -1,0 +1,70 @@
+# OS and editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+!**/*.pub
+secrets/
+.credentials/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.python-version.lock
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.hypothesis/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.egg-info/
+build/
+dist/
+wheels/
+
+# Node / frontend
+node_modules/
+.pnpm-store/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+apps/web/dist/
+apps/web/.vite/
+apps/web/coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+# Data and artifacts (never commit market data or run outputs)
+data/
+artifacts/
+*.parquet
+*.feather
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.log
+logs/
+
+# Docker and local state
+.docker/
+.specify/local-workspace.json
+.specify/extensions/*/local-config.yml
+.codebase-memory/
+
+# Generated
+specs/traceability.md.tmp

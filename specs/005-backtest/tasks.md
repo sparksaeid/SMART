@@ -1,0 +1,126 @@
+# Tasks: Backtest Product
+
+**Feature**: `005-backtest`
+**Status**: Planned
+**Rule**: one task at a time; every API endpoint gets an IDOR test.
+
+### T-005-01 - Add backtest run models and migration
+- **Goal**: Run, artifact and idempotency tables with tenant-scoped indexes.
+- **Files**: `apps/api/src/smart_api/models/backtest.py`, `migrations/versions/*_backtest.py`.
+- **Acceptance**: migration up/down passes; duplicate idempotency key is rejected by a constraint.
+- **Test**: `tests/integration/test_backtest_models.py`
+- **Requirements**: FR-052, FR-053
+- **Depends**: T-001-02
+
+### T-005-02 - Validate the backtest request and build the snapshot
+- **Goal**: Strict request schema, instance snapshot, balance/leverage/risk validation.
+- **Files**: `apps/api/src/smart_api/schemas/backtest.py`, `apps/api/src/smart_api/services/backtest_preflight.py`.
+- **Acceptance**: invalid/extra fields are rejected; the snapshot is immutable and auditable.
+- **Test**: `tests/unit/api/test_backtest_schema.py`
+- **Requirements**: FR-050, FR-058
+- **Depends**: T-003-10, T-005-01
+
+### T-005-03 - Add coverage checks and the cache key
+- **Goal**: Refuse uncovered periods and compute the canonical cache key.
+- **Files**: `apps/api/src/smart_api/services/backtest_cache.py`.
+- **Acceptance**: same inputs -> same key; coverage failure returns available range; no job.
+- **Test**: `tests/unit/api/test_backtest_cache.py`, `tests/integration/test_backtest_coverage.py`
+- **Requirements**: FR-051, FR-053
+- **Depends**: T-004-09, T-005-02
+
+### T-005-04 - Enforce quotas and concurrency
+- **Goal**: Per-user concurrent runs, max period, daily quota and admin overrides.
+- **Files**: `apps/api/src/smart_api/services/backtest_limits.py`.
+- **Acceptance**: the third concurrent run is queued/rejected per config; quota resets daily UTC.
+- **Test**: `tests/unit/api/test_backtest_limits.py`
+- **Requirements**: FR-057
+- **Depends**: T-005-01
+
+### T-005-05 - Add the arq backtest job with progress
+- **Goal**: Replay the engine, emit time-based progress and finalize atomically.
+- **Files**: `apps/worker/src/smart_worker/jobs/backtest.py`.
+- **Acceptance**: progress is monotonic; a crash never leaves a done run; finalize is atomic.
+- **Test**: `tests/integration/test_backtest_job.py`
+- **Requirements**: FR-052, NFR-002
+- **Depends**: T-005-03, T-005-04, T-002-10
+
+### T-005-06 - Compute result metrics
+- **Goal**: The full FR-054 metric set from trades/equity with documented formulas.
+- **Files**: `packages/engine/src/smart_engine/metrics.py`, `docs/engine/metrics.md`.
+- **Acceptance**: a hand-computed fixture matches every metric to the documented rounding.
+- **Test**: `tests/unit/engine/test_metrics.py`
+- **Requirements**: FR-054
+- **Depends**: T-002-10
+
+### T-005-07 - Write equity/trade artifacts
+- **Goal**: Versioned Parquet artifacts + summary JSON, with a manifest and retention metadata.
+- **Files**: `apps/worker/src/smart_worker/artifacts.py`.
+- **Acceptance**: artifact round-trip is exact; a missing file fails the run; schema is versioned.
+- **Test**: `tests/integration/test_backtest_artifacts.py`
+- **Requirements**: FR-053, FR-054
+- **Depends**: T-005-05, T-005-06
+
+### T-005-08 - Add cancel, retry and idempotency
+- **Goal**: Cancel via Redis flag, idempotent POST, safe retry after crash.
+- **Files**: `apps/worker/src/smart_worker/jobs/backtest.py`, `apps/api/src/smart_api/services/backtest_service.py`.
+- **Acceptance**: cancel stops within one batch; retry does not duplicate trades; repeated POST
+  returns the same run.
+- **Test**: `tests/integration/test_backtest_cancel.py`
+- **Requirements**: FR-052, NFR-005
+- **Depends**: T-005-05
+
+### T-005-09 - Add the WebSocket progress channel
+- **Goal**: Auth'd `backtest:{id}` channel with heartbeat and reconnect.
+- **Files**: `apps/api/src/smart_api/ws/backtest.py`.
+- **Acceptance**: progress arrives < 1 s from the worker event; a foreign user is rejected.
+- **Test**: `tests/integration/test_ws_backtest.py`
+- **Requirements**: FR-052, NFR-002
+- **Depends**: T-005-05
+
+### T-005-10 - Send completion notifications
+- **Goal**: Localized done/failed bot messages with a deep link; respect preferences.
+- **Files**: `apps/worker/src/smart_worker/jobs/notify.py`, `apps/bot/src/smart_bot/notifications.py`.
+- **Acceptance**: completion sends once; quiet hours defer; a disabled type sends nothing.
+- **Test**: `tests/integration/test_backtest_notifications.py`
+- **Requirements**: FR-052, FR-120, FR-121
+- **Depends**: T-005-07, T-001-10
+
+### T-005-11 - Expose the result and trade APIs
+- **Goal**: Paginated results/trades with server-side downsampling and clear metadata.
+- **Files**: `apps/api/src/smart_api/routers/backtests.py`.
+- **Acceptance**: result matches the artifact; trades paginate; another user gets 404.
+- **Test**: `tests/integration/test_backtest_api.py`
+- **Requirements**: FR-054, SEC-005
+- **Depends**: T-005-07
+
+### T-005-12 - Build the new-backtest screen
+- **Goal**: Period chips/custom range, symbols/timeframe, balance/leverage, cost summary, Run.
+- **Files**: `apps/web/src/features/backtest/NewBacktest.tsx`, `.../useBacktestForm.ts`.
+- **Acceptance**: invalid ranges/limits are explained; submit shows queued state; RTL passes.
+- **Test**: `apps/web/src/features/backtest/NewBacktest.test.tsx`
+- **Requirements**: FR-050, UX-011
+- **Depends**: T-005-02, T-003-11
+
+### T-005-13 - Build the running screen
+- **Goal**: Progress ring, simulated date, mini equity, ETA and cancel.
+- **Files**: `apps/web/src/features/backtest/RunningBacktest.tsx`.
+- **Acceptance**: progress updates over WS; cancel is confirmed; leaving/reopening resumes state.
+- **Test**: `apps/web/src/features/backtest/RunningBacktest.test.tsx`
+- **Requirements**: FR-052, UX-007
+- **Depends**: T-005-09, T-005-12
+
+### T-005-14 - Build the result screen and charts
+- **Goal**: Hero, KPI grid, equity/drawdown, heatmap, tabs, trades, price markers, share.
+- **Files**: `apps/web/src/features/backtest/result/*`.
+- **Acceptance**: every number matches the API; charts use tokens; empty/error states exist.
+- **Test**: `apps/web/src/features/backtest/result/*.test.tsx`
+- **Requirements**: FR-054, UX-012, UX-008, UX-009
+- **Depends**: T-005-11, T-001-08
+
+### T-005-15 - Add compare mode and the E2E smoke
+- **Goal**: Compare API/UI plus the setup -> result -> compare Playwright flow.
+- **Files**: `apps/api/src/smart_api/routers/backtests.py`, `apps/web/src/features/backtest/Compare.tsx`, `apps/web/e2e/backtest.spec.ts`.
+- **Acceptance**: deltas match summaries; the E2E flow passes at 360 px in fa and en.
+- **Test**: `apps/web/e2e/backtest.spec.ts`
+- **Requirements**: FR-056, NFR-002
+- **Depends**: T-005-14

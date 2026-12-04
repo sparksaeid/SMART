@@ -1,0 +1,94 @@
+[project]
+name = "smart"
+version = "1.0.0"
+description = "Smart strategy-trading platform"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { text = "Proprietary" }
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.115",
+    "mypy>=1.13",
+    "pip-audit>=2.7",
+    "pre-commit>=4.0",
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "pytest-cov>=6.0",
+    "ruff>=0.8",
+]
+
+[tool.uv]
+package = false
+default-groups = ["dev"]
+
+[tool.uv.workspace]
+members = [
+    "apps/api",
+    "apps/bot",
+    "apps/worker",
+    "packages/core",
+    "packages/engine",
+    "packages/strategy_sdk",
+    "packages/strategies",
+    "packages/brokers",
+    "packages/marketdata",
+    "packages/news",
+    "packages/risk",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["apps", "packages", "tests", "scripts"]
+extend-exclude = ["apps/web", ".specify", ".venv", "vendor", "docs", "specs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "ASYNC", "S", "C4", "DTZ", "RUF"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S105", "S106"]
+"scripts/**/*.py" = ["T201"]
+"**/migrations/**" = ["E501"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unreachable = true
+show_error_codes = true
+pretty = true
+files = ["apps", "packages", "tests", "scripts"]
+exclude = ["apps/web", "\\.venv", "build", "dist"]
+
+[[tool.mypy.overrides]]
+module = ["tests.*"]
+disallow_untyped_decorators = false
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+markers = [
+    "integration: needs local Postgres/Redis",
+    "e2e: browser or end-to-end flow",
+    "slow: long-running property or parity test",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["apps", "packages"]
+omit = ["*/migrations/*", "*/__init__.py"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+[tool.pip-audit]
+strict = true

@@ -1,0 +1,43 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: trailing-whitespace
+        exclude: ^docs/source/SRS-1\.1\.md$
+      - id: end-of-file-fixer
+        exclude: ^docs/source/SRS-1\.1\.md$
+      - id: check-yaml
+      - id: check-toml
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: ["--maxkb=1024"]
+      - id: detect-private-key
+      - id: mixed-line-ending
+        args: ["--fix=lf"]
+        exclude: \.ps1$
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff
+        args: ["--fix"]
+      - id: ruff-format
+
+  - repo: local
+    hooks:
+      - id: gitleaks
+        name: gitleaks (staged)
+        entry: gitleaks protect --staged --redact --verbose
+        language: system
+        pass_filenames: false
+      - id: constitution-sync
+        name: constitution mirror is in sync
+        entry: python scripts/sync_constitution.py --check
+        language: system
+        pass_filenames: false
+      - id: traceability
+        name: requirements are traceable
+        entry: python scripts/check_traceability.py --check
+        language: system
+        pass_filenames: false

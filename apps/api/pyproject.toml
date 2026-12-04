@@ -1,0 +1,13 @@
+[project]
+name = "smart-api"
+version = "1.0.0"
+description = "Smart HTTP API application."
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/smart_api"]
