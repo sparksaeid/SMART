@@ -13,7 +13,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "After the T-002-10 PR merges, create branch 002-engine-invariants from main and start T-002-11 (property, golden and parity harnesses).",
+  "next_action": "Create branch 002-engine-invariants from main and start T-002-11 (property, golden and parity harnesses); T-002-10 is merged.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -32,8 +32,8 @@
     "telegram_commands": "/start, /app, /help set",
     "admin_telegram_ids": "pending owner numeric id",
     "github": "https://github.com/sparksaeid/SMART (private; default branch main)",
-    "pull_request": "PR #1 ecc4b9d; PR #2 e6079eb; PR #3 15a23aa; PR #4 f687a79; PR #5 6e41641; PR #6 c317212; PR #7 3492e4b; PR #8 e7c582e; PR #9 d218b4e; PR #10 45ffe9e; PR #11 576b1e9; PR #12 fa75753; PR #13 fe48535; PR #14 bddc085; PR #15 c3bd8b6; PR #16 f1c9956; PR #17 4fd8a15; PR #18 04de00a; PR #19 f2819e8; PR #20 6b5591f; PR #21 fd0477b; PR #22 774f0e8; PR #23 4ddfb03; PR #24 3db59b1 (all merged)",
-    "ci": "main runs 47485856893, 47488490638, 47493964773, 47496497021, 47498337864, 47509868495, 47528623234, 47534835142, 47538313185, 47539264829, 47547873686, 47551459730, 47554955080, 47556469529, 47557691285, 47558473686, 47559011311, 47559603034, 47560214679, 47560808976, 47561393549, 47561874495, 47562333463 and 47562936937 green; PR #24 run 47562776974 green (114 Python + 3 skipped + 38 frontend; 117 backend locally)"
+    "pull_request": "PR #1 ecc4b9d; PR #2 e6079eb; PR #3 15a23aa; PR #4 f687a79; PR #5 6e41641; PR #6 c317212; PR #7 3492e4b; PR #8 e7c582e; PR #9 d218b4e; PR #10 45ffe9e; PR #11 576b1e9; PR #12 fa75753; PR #13 fe48535; PR #14 bddc085; PR #15 c3bd8b6; PR #16 f1c9956; PR #17 4fd8a15; PR #18 04de00a; PR #19 f2819e8; PR #20 6b5591f; PR #21 fd0477b; PR #22 774f0e8; PR #23 4ddfb03; PR #24 3db59b1; PR #25 f0d2153 (all merged)",
+    "ci": "main runs 47485856893, 47488490638, 47493964773, 47496497021, 47498337864, 47509868495, 47528623234, 47534835142, 47538313185, 47539264829, 47547873686, 47551459730, 47554955080, 47556469529, 47557691285, 47558473686, 47559011311, 47559603034, 47560214679, 47560808976, 47561393549, 47561874495, 47562333463, 47562936937 and 47563564697 green; PR #25 run 47563422864 green (117 Python + 3 skipped + 38 frontend; 120 backend locally)"
   },
   "evidence": {
     "phase0": [
@@ -70,7 +70,7 @@
       "T-002-07 done: Decimal spread/commission/swap/slippage cost model, gross and net P&L with hand-calculated buy/sell fixtures; 4 unit tests; PR #22 merged at 774f0e8",
       "T-002-08 done: risk sizing, margin checks and down-only lot rounding (0.013 -> 0.01), unfunded minimums rejected; 4 unit tests; PR #23 merged at 4ddfb03",
       "T-002-09 done: typed ordered event stream, single fill mutation path, weighted positions, partial/full close, floating P&L and equity identity; 3 unit tests",
-      "T-002-10 done: deterministic single-symbol event loop tying clock/context/strategy/risk/execution/portfolio, risk rejection and repeat-run event/trade equality; 3 unit tests"
+      "T-002-10 done: deterministic single-symbol event loop tying clock/context/strategy/risk/execution/portfolio, risk rejection and repeat-run event/trade equality; 3 unit tests; PR #25 merged at f0d2153"
     ]
   }
 }
