@@ -31,6 +31,16 @@ class UUIDPrimaryKeyMixin:
     )
 
 
+class TenantScopedMixin:
+    """Every user-owned table carries the owning user id and is indexed by it."""
+
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True),
+        nullable=False,
+        index=True,
+    )
+
+
 class TimestampMixin:
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
