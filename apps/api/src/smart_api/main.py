@@ -1,0 +1,112 @@
+"""FastAPI application factory."""
+
+from __future__ import annotations
+
+from collections.abc import AsyncIterator, Awaitable, Callable
+from contextlib import asynccontextmanager
+from typing import cast
+from uuid import uuid4
+
+from fastapi import FastAPI, Request
+from fastapi.encoders import jsonable_encoder
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse, Response
+from smart_core.config import Settings, get_settings
+from smart_core.errors import AppError, ErrorDetail, ErrorResponse
+from smart_core.logging import configure_logging
+
+from smart_api.db import create_engine, create_session_factory
+from smart_api.routers.auth import router as auth_router
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    settings = cast(Settings, app.state.settings)
+    engine = create_engine(settings)
+    app.state.engine = engine
+    app.state.session_factory = create_session_factory(engine)
+    try:
+        yield
+    finally:
+        await engine.dispose()
+
+
+def _request_id(request: Request) -> str:
+    return str(getattr(request.state, "request_id", ""))
+
+
+def _error_response(
+    request: Request,
+    status_code: int,
+    code: str,
+    message: str,
+    details: dict[str, object] | None = None,
+) -> JSONResponse:
+    body = ErrorResponse(
+        error=ErrorDetail(
+            code=code,
+            message=message,
+            details=details,
+            request_id=_request_id(request),
+        )
+    )
+    return JSONResponse(status_code=status_code, content=body.model_dump(mode="json"))
+
+
+async def _app_error_handler(request: Request, exc: Exception) -> JSONResponse:
+    if not isinstance(exc, AppError):
+        raise exc
+    return _error_response(
+        request,
+        exc.status_code,
+        str(exc.code),
+        exc.message,
+        exc.details,
+    )
+
+
+async def _validation_error_handler(
+    request: Request,
+    exc: Exception,
+) -> JSONResponse:
+    if not isinstance(exc, RequestValidationError):
+        raise exc
+    return _error_response(
+        request,
+        422,
+        "validation_error",
+        "Request validation failed",
+        {"fields": jsonable_encoder(exc.errors())},
+    )
+
+
+def create_app(settings: Settings | None = None) -> FastAPI:
+    resolved = settings or get_settings()
+    configure_logging(resolved.log_level, json_logs=resolved.app_env != "dev")
+
+    app = FastAPI(title="Smart API", version="1.0.0", lifespan=lifespan)
+    app.state.settings = resolved
+    app.add_exception_handler(AppError, _app_error_handler)
+    app.add_exception_handler(RequestValidationError, _validation_error_handler)
+
+    @app.middleware("http")
+    async def request_id_middleware(
+        request: Request,
+        call_next: Callable[[Request], Awaitable[Response]],
+    ) -> Response:
+        incoming = request.headers.get("X-Request-ID", "")
+        safe = len(incoming) <= 64 and all(
+            character.isalnum() or character in "-_" for character in incoming
+        )
+        request.state.request_id = incoming if incoming and safe else uuid4().hex
+        response = await call_next(request)
+        response.headers["X-Request-ID"] = request.state.request_id
+        return response
+
+    app.include_router(auth_router, prefix="/api/v1")
+
+    @app.get("/healthz", tags=["ops"])
+    async def healthz() -> dict[str, str]:
+        return {"status": "ok", "version": "1.0.0"}
+
+    return app
