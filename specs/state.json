@@ -12,7 +12,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "After the T-001-11 PR merges, create branch 001-foundations-settings from main and start T-001-12 (settings, export and delete-account flow).",
+  "next_action": "Create branch 001-foundations-settings from main and start T-001-12 (settings, export and delete-account flow); T-001-11 is merged.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -31,8 +31,8 @@
     "telegram_commands": "/start, /app, /help set",
     "admin_telegram_ids": "pending owner numeric id",
     "github": "https://github.com/sparksaeid/SMART (private; default branch main)",
-    "pull_request": "PR #1 ecc4b9d; PR #2 e6079eb; PR #3 15a23aa; PR #4 f687a79; PR #5 6e41641; PR #6 c317212; PR #7 3492e4b; PR #8 e7c582e; PR #9 d218b4e; PR #10 45ffe9e; PR #11 576b1e9 (all merged)",
-    "ci": "main runs 47485856893, 47488490638, 47493964773, 47496497021, 47498337864, 47509868495, 47528623234, 47534835142, 47538313185, 47539264829 and 47547873686 green; PR #11 run 47547754454 green (49 Python + 22 frontend tests)"
+    "pull_request": "PR #1 ecc4b9d; PR #2 e6079eb; PR #3 15a23aa; PR #4 f687a79; PR #5 6e41641; PR #6 c317212; PR #7 3492e4b; PR #8 e7c582e; PR #9 d218b4e; PR #10 45ffe9e; PR #11 576b1e9; PR #12 fa75753 (all merged)",
+    "ci": "main runs 47485856893, 47488490638, 47493964773, 47496497021, 47498337864, 47509868495, 47528623234, 47534835142, 47538313185, 47539264829, 47547873686 and 47551459730 green; PR #12 run 47551321587 green (59 Python + 33 frontend tests)"
   },
   "evidence": {
     "phase0": [
@@ -54,7 +54,7 @@
       "T-001-09 done: React Router shell, 5-tab navigation, 5 designed pages, Telegram BackButton/haptics and deep links; 16 frontend tests pass; shell dark/fa screenshots stored",
       "T-001-10 done: aiogram 3 bot with localized /start /app /help, WebApp entry button, menu button and commands; 3 bot tests pass",
       "T-001-05b done: language/intro/risk-disclosure first launch, Telegram auth gate, bilingual consent API client and 401 token refresh; 22 frontend tests pass; signed-initData browser flow and reload skip verified; PR #11 merged at 576b1e9",
-      "T-001-11 done: 12 notification types, tenant-scoped notifications/read state, per-type switches and quiet hours with deferral; migration 77ed6578976e; 59 backend + 33 frontend tests pass; en/fa notification screenshots stored and browser toggles verified"
+      "T-001-11 done: 12 notification types, tenant-scoped notifications/read state, per-type switches and quiet hours with deferral; migration 77ed6578976e; 59 backend + 33 frontend tests pass; en/fa notification screenshots stored and browser toggles verified; PR #12 merged at fa75753"
     ]
   }
 }
