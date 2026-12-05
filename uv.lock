@@ -1328,6 +1328,12 @@ requires-dist = [
 name = "smart-engine"
 version = "1.0.0"
 source = { editable = "packages/engine" }
+dependencies = [
+    { name = "smart-core" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "smart-core", editable = "packages/core" }]
 
 [[package]]
 name = "smart-marketdata"

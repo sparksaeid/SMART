@@ -5,6 +5,7 @@
 **Rule**: tests-first for engine/money paths. One task at a time, <= ~5 files.
 
 ### T-002-01 - Define engine types and Decimal policy
+- **Status**: done 2026-12-05
 - **Goal**: Immutable Candle/SymbolSpec/Order/Position/Fill/Account types and Decimal context.
 - **Files**: `packages/engine/src/smart_engine/types.py`, `packages/core/src/smart_core/money.py`.
 - **Acceptance**: types are frozen; money rejects float at construction; precision is centralized.

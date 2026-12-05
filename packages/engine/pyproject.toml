@@ -3,7 +3,10 @@ name = "smart-engine"
 version = "1.0.0"
 description = "Pure strategy execution engine."
 requires-python = ">=3.12,<3.13"
-dependencies = []
+dependencies = ["smart-core"]
+
+[tool.uv.sources]
+smart-core = { workspace = true }
 
 [build-system]
 requires = ["hatchling>=1.27"]
