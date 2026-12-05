@@ -12,7 +12,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Continue T-001-08 (motion, skeletons and state components) on branch 001-foundations-design; T-001-07 is done and its visual screenshot matrix remains in T-DS-14.",
+  "next_action": "Create branch 001-foundations-states from main and start T-001-08 (motion, skeletons and state components); T-001-07 is merged and its visual screenshot matrix remains in T-DS-14.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -31,8 +31,8 @@
     "telegram_commands": "/start, /app, /help set",
     "admin_telegram_ids": "pending owner numeric id",
     "github": "https://github.com/sparksaeid/SMART (private; default branch main)",
-    "pull_request": "PR #1 ecc4b9d; PR #2 e6079eb; PR #3 15a23aa; PR #4 f687a79; PR #5 6e41641; PR #6 c317212 (all merged)",
-    "ci": "main runs 47485856893, 47488490638, 47493964773, 47496497021, 47498337864 and 47509868495 green; PR #6 run 47509737115 green (46 Python + 5 frontend tests)"
+    "pull_request": "PR #1 ecc4b9d; PR #2 e6079eb; PR #3 15a23aa; PR #4 f687a79; PR #5 6e41641; PR #6 c317212; PR #7 3492e4b (all merged)",
+    "ci": "main runs 47485856893, 47488490638, 47493964773, 47496497021, 47498337864, 47509868495 and 47528623234 green; PR #7 run 47528495005 green (46 Python + 7 frontend tests)"
   },
   "evidence": {
     "phase0": [
