@@ -12,6 +12,9 @@ Groups. The exact bridge technology and per-terminal resource cost are unknown.
 
 ## Decision
 
+Owner confirmation 2026-12-05: MetaAPI is explicitly out of 1.0.0. V1 uses the VPS and
+self-hosted MT5 terminals under Wine, as decided below.
+
 - Build a `BrokerGateway` port with typed errors and read-only/trade capability split.
 - In P6, run a time-boxed spike on the VPS proving: Wine + MT5 headless login, account info,
   positions, history, M1 rates, and a demo order round-trip. Record the chosen bridge in a new ADR.

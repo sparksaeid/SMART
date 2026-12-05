@@ -5,6 +5,7 @@
 **Rule**: one task at a time, <= ~1 hour, <= ~5 files. Tick only with evidence.
 
 ### T-001-01 - Bootstrap settings, logging and error envelope
+- **Status**: done 2026-12-04
 - **Goal**: Typed settings, JSON logging, request ids and the standard error envelope.
 - **Files**: `packages/core/src/smart_core/{config,logging,errors}.py`, `tests/unit/test_core.py`.
 - **Acceptance**: missing required secrets fail fast; logs are JSON; errors use the SRS envelope.
