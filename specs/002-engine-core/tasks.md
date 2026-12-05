@@ -86,6 +86,7 @@
 - **Depends**: T-002-06, T-002-07, T-002-08
 
 ### T-002-10 - Assemble the deterministic simulator
+- **Status**: done 2026-12-05
 - **Goal**: Event loop that ties clock, context, strategy, execution and portfolio together.
 - **Files**: `packages/engine/src/smart_engine/simulator.py`.
 - **Acceptance**: the same fixture run twice produces identical events and trades.
