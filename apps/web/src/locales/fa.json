@@ -73,5 +73,46 @@
     "list": "ردیف‌ها",
     "listTitle": "خرید EURUSD",
     "listSubtitle": "۰٫۱۰ lot · +$۱۲٫۴۰"
+  },
+  "shell": {
+    "navigation": "ناوبری اصلی",
+    "back": "بازگشت",
+    "soon": "به‌زودی",
+    "tabs": {
+      "home": "خانه",
+      "positions": "پوزیشن‌ها",
+      "strategies": "استراتژی‌ها",
+      "backtest": "بک‌تست",
+      "more": "بیشتر"
+    },
+    "equity": "ارزش کل",
+    "noAccount": "بدون حساب",
+    "homeEmptyBody": "برای دیدن ارزش حساب، پوزیشن‌ها و فعالیت استراتژی، یک حساب MT5 وصل کنید.",
+    "connectAccount": "وصل کردن حساب",
+    "newBacktest": "بک‌تست جدید",
+    "exploreStrategies": "استراتژی‌ها",
+    "noPositions": "پوزیشن باز ندارید",
+    "noPositionsBody": "بعد از فعال‌شدن حساب و استراتژی، پوزیشن‌ها اینجا نمایش داده می‌شوند.",
+    "openPositions": "مشاهده پوزیشن‌ها",
+    "positionsEmpty": "هنوز پوزیشنی نیست",
+    "positionsEmptyBody": "برای دیدن پوزیشن‌های زنده، حساب را وصل و یک استراتژی را شروع کنید.",
+    "strategiesEmpty": "هنوز استراتژی‌ای نیست",
+    "strategiesEmptyBody": "کاتالوگ استراتژی‌ها در مرحله‌ی بعدی محصول اضافه می‌شود.",
+    "backHome": "بازگشت به خانه",
+    "backtestEmpty": "هنوز بک‌تستی نیست",
+    "backtestEmptyBody": "یک بک‌تست از روی استراتژی اجرا کنید تا نتایجش اینجا بیاید.",
+    "openStrategies": "باز کردن استراتژی‌ها",
+    "more": {
+      "accounts": "حساب‌ها",
+      "accountsHint": "وصل و پایش حساب‌های MT5",
+      "news": "اخبار",
+      "newsHint": "تقویم اقتصادی و فیلترها",
+      "sessions": "سشن‌ها",
+      "sessionsHint": "بازه‌های معاملاتی و تایم‌زون",
+      "settings": "تنظیمات",
+      "settingsHint": "زبان، تم و اعلان‌ها",
+      "help": "راهنما",
+      "helpHint": "سؤالات متداول و واژه‌نامه"
+    }
   }
 }

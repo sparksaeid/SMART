@@ -27,6 +27,11 @@ Desktop full-page captures from the running `/design` route via the in-app brows
 - [Light / Persian](screenshots/design-light-fa.png)
 - [Dark / Persian](screenshots/design-dark-fa.png)
 
+Shell (T-001-09), viewport captures:
+
+- [Shell dark / English](screenshots/shell-dark-en.png)
+- [Shell dark / Persian](screenshots/shell-dark-fa.png)
+
 The required **360 px and 430 px mobile matrix** is still owned by T-DS-14/T-I18N-06; these
 desktop captures are not a substitute and no mobile screenshot is claimed.
 
