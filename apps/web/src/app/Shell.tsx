@@ -18,6 +18,8 @@ const TITLES: Record<string, string> = {
   "/more": "shell.tabs.more",
   "/notifications": "notifications.title",
   "/notifications/preferences": "notifications.preferencesTitle",
+  "/settings": "settings.title",
+  "/settings/about": "settings.aboutTitle",
 };
 
 export function Shell() {
@@ -43,11 +45,15 @@ export function Shell() {
           <h1 className="min-w-0 flex-1 truncate text-title text-ink-1">
             {t(TITLES[location.pathname] ?? "shell.tabs.home")}
           </h1>
-          {!location.pathname.startsWith("/notifications") && (
-            <IconButton label={t("notifications.title")} onClick={() => navigate("/notifications")}>
-              <Bell size={20} aria-hidden />
-            </IconButton>
-          )}
+          {!location.pathname.startsWith("/notifications") &&
+            !location.pathname.startsWith("/settings") && (
+              <IconButton
+                label={t("notifications.title")}
+                onClick={() => navigate("/notifications")}
+              >
+                <Bell size={20} aria-hidden />
+              </IconButton>
+            )}
           <LanguageSwitch />
         </div>
       </header>

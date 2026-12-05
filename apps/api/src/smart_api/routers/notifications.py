@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from datetime import time
 from typing import Annotated
 from uuid import UUID
 
@@ -13,9 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from smart_api.auth.dependencies import get_tenant_context
 from smart_api.deps import get_session
-from smart_api.models.user_settings import UserSettings
-from smart_api.notifications.policy import effective_types
-from smart_api.notifications.service import preferences_from_settings
+from smart_api.notifications.presenters import preferences_response
 from smart_api.repositories.base import TenantContext
 from smart_api.repositories.notifications import NotificationRepository
 from smart_api.repositories.settings import UserSettingsRepository
@@ -31,19 +28,6 @@ router = APIRouter(prefix="/notifications", tags=["notifications"])
 
 class MarkAllReadResponse(BaseModel):
     updated: int
-
-
-def _format_time(value: time | None) -> str | None:
-    return value.strftime("%H:%M") if value is not None else None
-
-
-def _preferences_response(settings: UserSettings) -> NotificationPreferencesResponse:
-    return NotificationPreferencesResponse(
-        types=effective_types(preferences_from_settings(settings)),
-        quiet_hours_enabled=settings.quiet_hours_enabled,
-        quiet_hours_start=_format_time(settings.quiet_hours_start),
-        quiet_hours_end=_format_time(settings.quiet_hours_end),
-    )
 
 
 @router.get("", response_model=NotificationListResponse)
@@ -75,7 +59,7 @@ async def get_preferences(
     session: Annotated[AsyncSession, Depends(get_session)],
 ) -> NotificationPreferencesResponse:
     settings = await UserSettingsRepository(session, tenant).get_or_create()
-    return _preferences_response(settings)
+    return preferences_response(settings)
 
 
 @router.patch("/preferences", response_model=NotificationPreferencesResponse)
@@ -115,7 +99,7 @@ async def update_preferences(
 
     await session.commit()
     await session.refresh(settings)
-    return _preferences_response(settings)
+    return preferences_response(settings)
 
 
 @router.post("/{notification_id}/read", response_model=NotificationItem)

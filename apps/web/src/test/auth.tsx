@@ -26,6 +26,7 @@ const readyAuth: AuthContextValue = {
   acceptError: null,
   accept: async () => {},
   retry: () => {},
+  updateUser: () => {},
 };
 
 export function ReadyAuth({ children }: { children: ReactNode }) {

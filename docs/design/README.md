@@ -47,6 +47,14 @@ Notifications (T-001-11), viewport captures with seeded local data:
 - [Notification settings dark / English](screenshots/notification-preferences-dark-en.png)
 - [Notification settings dark / Persian](screenshots/notification-preferences-dark-fa.png)
 
+Settings and account data (T-001-12):
+
+- [Settings dark / English](screenshots/settings-dark-en.png)
+- [Settings dark / Persian](screenshots/settings-dark-fa.png)
+- [About dark / English](screenshots/about-dark-en.png)
+- [About dark / Persian](screenshots/about-dark-fa.png)
+- [Account deleted dark / English](screenshots/account-deleted-dark-en.png)
+
 The required **360 px and 430 px mobile matrix** is still owned by T-DS-14/T-I18N-06; these
 desktop captures are not a substitute and no mobile screenshot is claimed.
 

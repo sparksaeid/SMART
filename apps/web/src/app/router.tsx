@@ -4,6 +4,8 @@ import { DesignRoute } from "../design/DesignRoute";
 import { ConsentGate } from "../features/auth/ConsentGate";
 import { NotificationPreferencesPage } from "../features/notifications/NotificationPreferencesPage";
 import { NotificationsPage } from "../features/notifications/NotificationsPage";
+import { AboutPage } from "../features/settings/AboutPage";
+import { SettingsPage } from "../features/settings/SettingsPage";
 import { BacktestPage } from "./pages/BacktestPage";
 import { HomePage } from "./pages/HomePage";
 import { MorePage } from "./pages/MorePage";
@@ -29,6 +31,8 @@ export function AppRoutes() {
         <Route path="more" element={<MorePage />} />
         <Route path="notifications" element={<NotificationsPage />} />
         <Route path="notifications/preferences" element={<NotificationPreferencesPage />} />
+        <Route path="settings" element={<SettingsPage />} />
+        <Route path="settings/about" element={<AboutPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

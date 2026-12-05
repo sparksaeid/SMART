@@ -20,6 +20,7 @@ from smart_api.routers.auth import router as auth_router
 from smart_api.routers.consent import router as consent_router
 from smart_api.routers.me import router as me_router
 from smart_api.routers.notifications import router as notifications_router
+from smart_api.routers.settings import router as settings_router
 
 
 @asynccontextmanager
@@ -110,6 +111,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(consent_router, prefix="/api/v1")
     app.include_router(me_router, prefix="/api/v1")
     app.include_router(notifications_router, prefix="/api/v1")
+    app.include_router(settings_router, prefix="/api/v1")
 
     @app.get("/healthz", tags=["ops"])
     async def healthz() -> dict[str, str]:

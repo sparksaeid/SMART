@@ -113,10 +113,11 @@
 - **Depends**: T-001-05
 
 ### T-001-12 - Add settings, export and delete-account flow
+- **Status**: done 2026-12-05
 - **Goal**: Language/timezone/theme/haptics/number format, export and deletion requests.
-- **Files**: `apps/api/src/smart_api/routers/settings.py`, `apps/web/src/features/settings/*`.
+- **Files**: `apps/api/src/smart_api/{routers/settings.py,routers/me.py,schemas/settings.py,services/account.py,models/user_settings.py}`, `migrations/versions/1c69d7d8deae_*`, `apps/web/src/features/settings/*`, `apps/web/src/lib/{theme,haptics,numberFormat}.ts`, locale files.
 - **Acceptance**: settings persist; export is tenant-scoped; deletion purges credentials later.
-- **Test**: `tests/integration/test_settings_api.py`, `apps/web/src/features/settings/*.test.tsx`
+- **Test**: `tests/integration/test_settings_api.py`, `apps/web/src/features/settings/settings.test.tsx`
 - **Requirements**: FR-140, FR-141, SEC-011
 - **Depends**: T-001-05
 

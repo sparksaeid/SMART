@@ -10,6 +10,7 @@ import "./design/tokens.css";
 import { AuthProvider } from "./features/auth/AuthProvider";
 import "./lib/i18n";
 import { initTelegram } from "./lib/telegram";
+import { initTheme } from "./lib/theme";
 import "./styles/tailwind.css";
 
 const root = document.getElementById("root");
@@ -18,6 +19,7 @@ if (!root) {
 }
 
 initTelegram();
+initTheme();
 
 ReactDOM.createRoot(root).render(
   <React.StrictMode>

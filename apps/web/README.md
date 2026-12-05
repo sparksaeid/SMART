@@ -26,6 +26,8 @@ npm run format:check
 - Bilingual API client with an in-memory JWT and one automatic re-auth on an expired token
 - Notification center with unread state, mark-read/mark-all and a header entry
 - Per-type notification switches and quiet hours with locale-formatted time selects
+- Settings for language, timezone, theme, haptics and number format
+- Tenant-scoped JSON/CSV export, account deletion and an About screen
 
 Feature screens come next; the `/design` review route remains available.
 

@@ -1,5 +1,7 @@
 import { useEffect } from "react";
 
+import { hapticsEnabled } from "./haptics";
+
 export interface TelegramBackButton {
   show(): void;
   hide(): void;
@@ -20,6 +22,7 @@ export interface TelegramWebApp {
   setBackgroundColor?(color: string): void;
   enableClosingConfirmation?(): void;
   disableClosingConfirmation?(): void;
+  openLink?(url: string): void;
   initData: string;
   version: string;
   colorScheme: "light" | "dark";
@@ -60,9 +63,18 @@ export function initTelegram(): void {
   }
 }
 
+export function openExternalLink(url: string): void {
+  const app = getTelegramWebApp();
+  if (app && supports(app, "6.1") && app.openLink) {
+    app.openLink(url);
+    return;
+  }
+  window.open(url, "_blank", "noopener,noreferrer");
+}
+
 export function hapticImpact(style: "light" | "medium" | "heavy" = "light"): void {
   const app = getTelegramWebApp();
-  if (app && supports(app, "6.1")) {
+  if (app && supports(app, "6.1") && hapticsEnabled()) {
     app.HapticFeedback?.impactOccurred(style);
   }
 }

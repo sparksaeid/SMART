@@ -1,24 +1,27 @@
+import type { LucideIcon } from "lucide-react";
 import { CalendarDays, CircleQuestionMark, Newspaper, Settings, UserRound } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 
 import { Badge } from "../../design/primitives/Badge";
 import { Card } from "../../design/primitives/Card";
 import { ListRow } from "../../design/primitives/ListRow";
 
-const ROWS = [
+const ROWS: { key: string; Icon: LucideIcon; path?: string }[] = [
   { key: "accounts", Icon: UserRound },
   { key: "news", Icon: Newspaper },
   { key: "sessions", Icon: CalendarDays },
-  { key: "settings", Icon: Settings },
+  { key: "settings", Icon: Settings, path: "/settings" },
   { key: "help", Icon: CircleQuestionMark },
-] as const;
+];
 
 export function MorePage() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
 
   return (
     <Card padded={false} className="px-4">
-      {ROWS.map(({ key, Icon }) => (
+      {ROWS.map(({ key, Icon, path }) => (
         <ListRow
           key={key}
           title={t(`shell.more.${key}`)}
@@ -28,7 +31,8 @@ export function MorePage() {
               <Icon size={18} aria-hidden />
             </span>
           }
-          trailing={<Badge tone="neutral">{t("shell.soon")}</Badge>}
+          trailing={path ? undefined : <Badge tone="neutral">{t("shell.soon")}</Badge>}
+          onClick={path ? () => navigate(path) : undefined}
         />
       ))}
     </Card>
