@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { ApiError } from "../../lib/api";
 import type { Language } from "../../lib/i18n";
 import { getTelegramWebApp } from "../../lib/telegram";
+import { applyTheme } from "../../lib/theme";
 import { AuthContext, type AuthContextValue } from "./AuthContext";
 import { authClient as defaultClient } from "./client";
 import type { AuthClient, AuthStatus, AuthUser, Consent } from "./types";
@@ -68,6 +69,7 @@ export function AuthProvider({ children, client = defaultClient, initData }: Aut
 
       try {
         const session = await client.authenticate(resolved);
+        applyTheme(session.user.theme);
         const [en, fa] = await Promise.all([
           client.getConsent(session.access_token, "en"),
           client.getConsent(session.access_token, "fa"),
@@ -147,6 +149,12 @@ export function AuthProvider({ children, client = defaultClient, initData }: Aut
 
   const retry = useCallback(() => setAttempt((value) => value + 1), []);
 
+  const updateUser = useCallback((patch: Partial<AuthUser>) => {
+    setState((current) =>
+      current.user === null ? current : { ...current, user: { ...current.user, ...patch } },
+    );
+  }, []);
+
   const value = useMemo<AuthContextValue>(
     () => ({
       status: state.status,
@@ -158,8 +166,9 @@ export function AuthProvider({ children, client = defaultClient, initData }: Aut
       acceptError: state.acceptError,
       accept,
       retry,
+      updateUser,
     }),
-    [accept, retry, state],
+    [accept, retry, state, updateUser],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

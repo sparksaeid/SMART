@@ -1,6 +1,7 @@
 /** Auth, consent and session contracts shared by the API client and UI. */
 
 import type { Language } from "../../lib/i18n";
+import type { Theme } from "../../lib/theme";
 
 export interface AuthUser {
   id: string;
@@ -8,7 +9,7 @@ export interface AuthUser {
   username: string | null;
   language: Language;
   timezone: string;
-  theme: string;
+  theme: Theme;
   role: string;
   plan: string;
 }

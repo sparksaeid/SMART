@@ -15,6 +15,7 @@ export interface AuthContextValue {
   acceptError: string | null;
   accept: (language: Language) => Promise<void>;
   retry: () => void;
+  updateUser: (patch: Partial<AuthUser>) => void;
 }
 
 export const AuthContext = createContext<AuthContextValue | null>(null);
