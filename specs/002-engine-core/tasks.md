@@ -32,6 +32,7 @@
 - **Depends**: T-002-01
 
 ### T-002-04 - Build the read-only strategy context
+- **Status**: done 2026-12-05
 - **Goal**: `Context` exposes closed bars, indicators, position, account and clock only.
 - **Files**: `packages/engine/src/smart_engine/context.py`, `tests/unit/engine/test_lookahead.py`.
 - **Acceptance**: a look-ahead canary raises; `bars(n)` never returns a future bar.

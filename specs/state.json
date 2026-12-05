@@ -13,7 +13,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Create branch 002-engine-context from main and start T-002-04 (read-only strategy context and look-ahead canary); T-002-03 is merged.",
+  "next_action": "After the T-002-04 PR merges, create branch 002-engine-orders from main and start T-002-05 (intents and order lifecycle).",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -63,7 +63,8 @@
     "p2": [
       "T-002-01 done: centralized Decimal money policy, frozen Candle/Timeframe/SymbolSpec/Order/Fill/Position/AccountSnapshot types and 8 unit tests; PR #16 merged at f1c9956",
       "T-002-02 done: explicit Clock protocol, deterministic SimClock (UTC, weekends/gaps) and injected-source LiveClock with backwards/naive rejection; 6 unit tests; PR #17 merged at 4fd8a15",
-      "T-002-03 done: causal Decimal SMA/EMA/ATR/RSI with warmup, hand-computed fixtures, prefix/future-data guarantees and float rejection; 6 unit tests; PR #18 merged at 04de00a"
+      "T-002-03 done: causal Decimal SMA/EMA/ATR/RSI with warmup, hand-computed fixtures, prefix/future-data guarantees and float rejection; 6 unit tests; PR #18 merged at 04de00a",
+      "T-002-04 done: ordered MarketDataView with closed-bar-only access, frozen Context, typed LookAheadError and canary test; 5 unit tests"
     ]
   }
 }
