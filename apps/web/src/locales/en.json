@@ -1,0 +1,13 @@
+{
+  "language": {
+    "label": "Language"
+  },
+  "foundation": {
+    "eyebrow": "Foundation",
+    "title": "Smart is getting ready",
+    "description": "Language, direction and formatting are wired. The design system and Mini App shell come next.",
+    "sampleBalance": "Sample balance",
+    "sampleDate": "Sample date",
+    "note": "This is a foundation check, not a trading screen."
+  }
+}

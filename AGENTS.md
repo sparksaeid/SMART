@@ -80,8 +80,9 @@ uv run pytest
 # Spec gates
 python scripts/sync_constitution.py --check
 python scripts/check_traceability.py --check
+python scripts/check_i18n_keys.py
 
-# Frontend (after P1 scaffold)
+# Frontend
 npm --prefix apps/web ci
 npm --prefix apps/web run lint
 npm --prefix apps/web run typecheck

@@ -1,9 +1,25 @@
 # apps/web
 
-The React Telegram Mini App is built in Phase 1 (P1) after the design system is approved. This
-placeholder keeps the repository map explicit; commands and code appear with T-001-* tasks.
+React 18 + TypeScript strict Mini App foundation, built with Vite.
 
-Planned stack: React 18 + TypeScript strict, Vite, TailwindCSS tokens, Framer Motion, TanStack
-Query, Zustand, React Router, react-i18next, Lightweight Charts, Zod, Vitest, Playwright.
+## Commands
 
-No UI is shipped until the `/design` showcase passes the review gate in SRS 16.8.
+```powershell
+npm install
+npm run dev
+npm run lint
+npm run typecheck
+npm run test
+npm run build
+npm run format:check
+```
+
+## Current scope
+
+- i18n bootstrap (fa/en), runtime language switch, persisted preference
+- RTL/LTR direction flip and locale-aware number/date formatting
+- Minimal foundation screen only; design tokens/components (T-001-07) and the Mini App shell
+  (T-001-09) come next.
+
+Feature screens must wait for the design-system review gate. Keep this app small and route-level
+code-split as features arrive.

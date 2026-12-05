@@ -40,7 +40,18 @@ python scripts/sync_constitution.py --check
 python scripts/check_traceability.py --check
 ```
 
-Frontend commands appear after the P1 scaffold. Deployment is forbidden until release 1.0.0.
+Frontend:
+
+```powershell
+npm --prefix apps/web install
+npm --prefix apps/web run dev
+npm --prefix apps/web run lint
+npm --prefix apps/web run typecheck
+npm --prefix apps/web run test
+npm --prefix apps/web run build
+```
+
+Deployment is forbidden until release 1.0.0.
 
 ## Security and privacy
 
