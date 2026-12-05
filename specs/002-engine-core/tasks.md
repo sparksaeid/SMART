@@ -50,6 +50,7 @@
 - **Depends**: T-002-01
 
 ### T-002-06 - Implement simulated execution and fill rules
+- **Status**: done 2026-12-05
 - **Goal**: Bar-close fills, gaps, SL/TP intrabar resolution and `Unknown` handling.
 - **Files**: `packages/engine/src/smart_engine/{execution,fill}.py`, `docs/engine/fill-model.md`.
 - **Acceptance**: hand-computed fills match; SL wins when both are touched; gaps fill correctly.
