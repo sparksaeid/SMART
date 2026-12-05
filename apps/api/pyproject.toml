@@ -6,8 +6,11 @@ requires-python = ">=3.12,<3.13"
 dependencies = [
     "alembic>=1.14",
     "asyncpg>=0.30",
+    "fastapi>=0.115",
+    "pyjwt>=2.9",
     "smart-core",
     "sqlalchemy[asyncio]>=2.0.36",
+    "uvicorn[standard]>=0.32",
 ]
 
 [tool.uv.sources]
