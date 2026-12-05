@@ -77,6 +77,7 @@
 - **Depends**: T-002-07
 
 ### T-002-09 - Build portfolio, equity and the event stream
+- **Status**: done 2026-12-05
 - **Goal**: One mutation path for fills; floating P&L; typed events for recorders/runners.
 - **Files**: `packages/engine/src/smart_engine/{portfolio,events}.py`.
 - **Acceptance**: equity = balance + floating P&L at every event; event order is stable.
