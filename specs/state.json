@@ -12,7 +12,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Create branch 001-foundations-i18n from main and start T-001-06 (i18n bootstrap and RTL shell); T-001-05 backend is merged and its UI remains T-001-05b after the design-system gate.",
+  "next_action": "After the T-001-06 PR merges, create branch 001-foundations-design from main and start T-001-07 (design tokens and base components).",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -47,7 +47,8 @@
       "T-001-02 done: SQLAlchemy async base/session, UUID v7 ids and reversible users migration; upgrade/downgrade integration test passes",
       "T-001-03 done: Telegram initData HMAC/freshness verification, short-lived JWT and POST /api/v1/auth/telegram with user upsert; unit + integration tests pass",
       "T-001-04 done: TenantContext/TenantScopedMixin, current-user dependency, /api/v1/me and an IDOR matrix that blocks uncovered parameterized API routes",
-      "T-001-05 backend done: versioned fa/en risk-disclosure content, consents table/migration, GET+POST /api/v1/consent; first-launch UI split to T-001-05b"
+      "T-001-05 backend done: versioned fa/en risk-disclosure content, consents table/migration, GET+POST /api/v1/consent; first-launch UI split to T-001-05b",
+      "T-001-06 done: Vite/React/TS foundation, react-i18next fa/en, RTL/LTR switch, locale number/date formatting, key-parity script and frontend CI; npm audit clean"
     ]
   }
 }

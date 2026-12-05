@@ -59,10 +59,11 @@
 - **Depends**: T-001-05, T-001-07, T-001-09
 
 ### T-001-06 - Add i18n bootstrap and RTL shell
-- **Goal**: react-i18next with fa/en, logical CSS properties, persisted language.
-- **Files**: `apps/web/src/lib/i18n.ts`, `apps/web/src/locales/{fa,en}.json`, `apps/web/src/app/`.
-- **Acceptance**: runtime switch flips direction, fonts and numbers; keys match.
-- **Test**: `scripts/check_i18n_keys.py`, `apps/web/src/app/i18n.test.tsx`
+- **Status**: done 2026-12-05
+- **Goal**: react-i18next with fa/en, logical CSS properties, persisted language and a minimal Vite/React foundation.
+- **Files**: `apps/web/{package.json,vite.config.ts,tsconfig.json}`, `apps/web/src/lib/{i18n,format}.ts`, `apps/web/src/locales/*`, `apps/web/src/app/*`, `scripts/check_i18n_keys.py`.
+- **Acceptance**: runtime switch flips direction, fonts and numbers; keys match; the app builds and tests pass.
+- **Test**: `apps/web/src/app/i18n.test.tsx`, `apps/web/src/lib/format.test.ts`, `scripts/check_i18n_keys.py`
 - **Requirements**: FR-004, NFR-009
 - **Depends**: T-001-01
 
