@@ -126,6 +126,7 @@ Home cards for those domains render designed empty states until their data exist
 
 ## Assumptions and dependencies
 
-- Telegram bot token and owner/admin IDs are provided via env before runtime testing (Q12).
+- Telegram bot token is provided in ignored `.env`; `getMe` verified the bot on 2026-12-05. The
+  owner's numeric Telegram ID is still needed for `ADMIN_TELEGRAM_IDS` (Q12).
 - The owner supplies the domain before deployment (Q7); local development uses localhost.
 - The design-system review gate (SRS 16.8) must pass before feature screens are built.

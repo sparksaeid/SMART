@@ -19,8 +19,8 @@ Owner decisions are recorded here and reflected in the relevant spec/ADR.
 | Q2 | Does Aron permit automated trading on a VPS and many concurrent logins from one IP? | Assume yes; record as a broker risk in the P6 spike. | Live/broker feature, P6/P13 |
 | Q3 | How many users/terminals must the VPS support at launch? | Measure in the P6 spike; cap `MAX_ACTIVE_TERMINALS=20` for a soft launch. | Capacity, P6 |
 | Q5 | Historical news data for backtests? | News filter is disabled in backtest unless data exists; show a banner. | Backtest realism, P5/P8 |
-| Q7 | Exact domain/subdomain and DNS A record for Caddy. | Placeholder `app.example.com`; never deploy with it. | Deployment, P12 |
-| Q9 | Legal/licensing for a public bot operating on others' accounts. | Owner review before enabling live; disclaimers and easy regional disable. | Live launch, P13 |
+| Q7 | Exact domain/subdomain and DNS A record for Caddy. | **Owner plan 2026-12-05**: will buy a `.ir` domain and point a DNS A record to `185.110.189.121`. Suggested host: `app.<domain>.ir` or `smart.<domain>.ir`; keep `app.example.com` until the domain is live. | Deployment, P12 |
+| Q9 | Legal/licensing for a public bot operating on others' accounts. | **Owner approved live trading 2026-12-05**. Legal/licensing review is still recommended before production; disclaimers and easy regional disable remain mandatory. | Live launch, P13 |
 | Q10 | Should users close positions manually from the app? | No in 1.0.0; monitor is read-only, live orders are strategy/risk driven. | Scope, P6/P13 |
 | Q11 | Monetization, trials, plans? | No payments in 1.0.0; keep a `plan` column only. | Scope, P10 |
 
@@ -28,15 +28,16 @@ Owner decisions are recorded here and reflected in the relevant spec/ADR.
 
 | # | Question | Safe default in use | Needed by |
 |---|----------|---------------------|-----------|
-| Q12 | Telegram bot token, bot username and owner/admin Telegram IDs for Smart. | Empty env placeholders; bot starts only when configured. | P1 |
+| Q12 | Telegram bot token, bot username and owner/admin Telegram IDs for Smart. | **Partially resolved 2026-12-05**: token provided and stored only in ignored `.env`; `getMe` verified `@s_m_a_r_t_trader_bot` and `/start`, `/app`, `/help` were set. The owner's numeric Telegram ID is still needed for `ADMIN_TELEGRAM_IDS`. | P1 |
 | Q13 | Aron demo/investor credentials for the Wine/MT5 spike. | Use owner-provided demo only; never commit or log them. | P6 |
 | Q14 | VPS resource budget while `signal-trader` is live. | Read-only measurement first; no restarts or pruning; additive containers only. | P6/P12 |
-| Q15 | GitHub remote and visibility. | Private by default; no remote is configured yet. | P0/P1 |
+| Q15 | GitHub remote and visibility. | **Owner approved 2026-12-05**: set up a private GitHub remote. GitHub CLI is being installed/authenticated; the remote URL is pending login. | P0/P1 |
 | Q16 | License for the repository. | Proprietary placeholder; owner decides before public distribution. | P12 |
 | Q17 | Sentry and Grafana: enable in 1.0.0 or keep optional? | Optional, disabled by default; structured logs and `/metrics` first. | P11 |
 | Q18 | Reuse anything from the previous SMART project? | **Resolved by owner 2026-12-04**: the previous project is now **SMART 2** and is completely separate. Do not read, edit, delete, migrate or reuse it. This repository is the new SMART. | P0+ |
 | Q19 | Exact broker symbol suffixes and contract specs for Aron. | Config-driven mapping; verify in the P6 spike. | P4/P6 |
 | Q20 | Which free economic-calendar feed for v1? | Provider interface + caching; choose and record in an ADR during P8. | P8 |
+| Q21 | Should MetaAPI be implemented for 1.0.0? | **Resolved by owner 2026-12-05**: No. v1 uses the VPS and self-hosted MT5 terminals under Wine; MetaAPI remains a documented future adapter only. | P6/P13 |
 
 When an answer arrives: update this table, the relevant spec/plan/task, and the ADR if a
 technical decision changed. Do not silently re-decide.
