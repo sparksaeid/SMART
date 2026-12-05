@@ -1,6 +1,45 @@
 {
   "language": {
-    "label": "زبان"
+    "label": "زبان",
+    "english": "English",
+    "persian": "فارسی",
+    "enShort": "EN",
+    "faShort": "FA"
+  },
+  "auth": {
+    "brand": "Smart",
+    "loading": "در حال ورود...",
+    "telegramTitle": "Smart را در تلگرام باز کنید",
+    "telegramBody": "برای امنیت شما، Smart فقط داخل تلگرام باز می‌شود.",
+    "telegramAction": "تلاش دوباره",
+    "errorTitle": "ورود انجام نشد",
+    "errorBody": "اتصال را بررسی کنید و دوباره تلاش کنید.",
+    "retry": "تلاش دوباره",
+    "step": "گام {{current}} از {{total}}",
+    "languageTitle": "زبان خود را انتخاب کنید",
+    "languageBody": "بعداً می‌توانید از تنظیمات تغییرش دهید.",
+    "introTitle": "Smart چطور کار می‌کند",
+    "introBody": "سه گام از حساب تا بینش.",
+    "intro": {
+      "connectTitle": "حساب را وصل کنید",
+      "connectBody": "یک حساب معاملاتی MT5 را به‌صورت امن وصل کنید.",
+      "strategyTitle": "استراتژی را انتخاب کنید",
+      "strategyBody": "با Smart شروع کنید یا اول بک‌تست بگیرید.",
+      "monitorTitle": "پایش و کنترل",
+      "monitorBody": "پوزیشن‌ها، ریسک و عملکرد را یک‌جا ببینید."
+    },
+    "disclosureTitle": "افشای ریسک",
+    "disclosureBody": "تا انتها بخوانید و سپس تأیید کنید.",
+    "version": "نسخه {{version}}",
+    "scrollHint": "برای ادامه تا انتها اسکرول کنید",
+    "confirmLabel": "افشای ریسک را خوانده‌ام و درک می‌کنم.",
+    "accept": "می‌پذیرم و ادامه می‌دهم",
+    "accepting": "در حال ذخیره...",
+    "acceptError": "ثبت تأیید انجام نشد",
+    "acceptErrorBody": "اتصال را بررسی کنید و دوباره تلاش کنید.",
+    "disclosureMissing": "متن افشا بارگذاری نشد.",
+    "back": "بازگشت",
+    "continue": "ادامه"
   },
   "foundation": {
     "eyebrow": "پایه",

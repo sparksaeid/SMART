@@ -32,6 +32,14 @@ Shell (T-001-09), viewport captures:
 - [Shell dark / English](screenshots/shell-dark-en.png)
 - [Shell dark / Persian](screenshots/shell-dark-fa.png)
 
+First launch and consent (T-001-05b), viewport captures from a signed local Telegram session:
+
+- [First launch dark / English](screenshots/first-launch-dark-en.png)
+- [First launch dark / Persian](screenshots/first-launch-dark-fa.png)
+- [Consent dark / English](screenshots/consent-dark-en.png)
+- [Consent dark / Persian](screenshots/consent-dark-fa.png)
+- [Home dark / Persian](screenshots/home-dark-fa.png)
+
 The required **360 px and 430 px mobile matrix** is still owned by T-DS-14/T-I18N-06; these
 desktop captures are not a substitute and no mobile screenshot is claimed.
 

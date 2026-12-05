@@ -16,11 +16,12 @@ export interface TelegramHapticFeedback {
 export interface TelegramWebApp {
   ready(): void;
   expand(): void;
-  setHeaderColor(color: string): void;
-  setBackgroundColor(color: string): void;
-  enableClosingConfirmation(): void;
-  disableClosingConfirmation(): void;
+  setHeaderColor?(color: string): void;
+  setBackgroundColor?(color: string): void;
+  enableClosingConfirmation?(): void;
+  disableClosingConfirmation?(): void;
   initData: string;
+  version: string;
   colorScheme: "light" | "dark";
   themeParams: Record<string, string>;
   BackButton: TelegramBackButton;
@@ -40,6 +41,12 @@ export function getTelegramWebApp(): TelegramWebApp | null {
   return window.Telegram?.WebApp ?? null;
 }
 
+function supports(app: TelegramWebApp, minimum: string): boolean {
+  const [major = 0, minor = 0] = app.version.split(".").map(Number);
+  const [requiredMajor = 0, requiredMinor = 0] = minimum.split(".").map(Number);
+  return major > requiredMajor || (major === requiredMajor && minor >= requiredMinor);
+}
+
 export function initTelegram(): void {
   const app = getTelegramWebApp();
   if (!app) {
@@ -47,20 +54,26 @@ export function initTelegram(): void {
   }
   app.ready();
   app.expand();
-  app.setHeaderColor("#0a0d14");
-  app.setBackgroundColor("#0a0d14");
+  if (supports(app, "6.1")) {
+    app.setHeaderColor?.("#0a0d14");
+    app.setBackgroundColor?.("#0a0d14");
+  }
 }
 
 export function hapticImpact(style: "light" | "medium" | "heavy" = "light"): void {
-  getTelegramWebApp()?.HapticFeedback?.impactOccurred(style);
+  const app = getTelegramWebApp();
+  if (app && supports(app, "6.1")) {
+    app.HapticFeedback?.impactOccurred(style);
+  }
 }
 
 export function useTelegramBackButton(visible: boolean, onBack: () => void): void {
   useEffect(() => {
-    const backButton = getTelegramWebApp()?.BackButton;
-    if (!backButton) {
+    const app = getTelegramWebApp();
+    if (!app || !supports(app, "6.1")) {
       return;
     }
+    const backButton = app.BackButton;
     if (visible) {
       backButton.show();
     } else {

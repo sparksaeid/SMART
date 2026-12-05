@@ -111,6 +111,14 @@ def test_risk_disclosure_consent_flow() -> None:
             assert current.json()["text_hash"] == disclosure.text_hash
             assert "ریسک" in current.json()["text"]
 
+            english = client.get("/api/v1/consent?language=en", headers=_auth(token_a))
+            assert english.status_code == 200
+            assert "Risk Disclosure" in english.json()["text"]
+            assert english.json()["language"] == "en"
+
+            invalid_language = client.get("/api/v1/consent?language=de", headers=_auth(token_a))
+            assert invalid_language.status_code == 422
+
             wrong = client.post(
                 "/api/v1/consent",
                 headers=_auth(token_a),

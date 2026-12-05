@@ -7,6 +7,7 @@ import { BrowserRouter } from "react-router-dom";
 
 import { AppRoutes } from "./app/router";
 import "./design/tokens.css";
+import { AuthProvider } from "./features/auth/AuthProvider";
 import "./lib/i18n";
 import { initTelegram } from "./lib/telegram";
 import "./styles/tailwind.css";
@@ -21,7 +22,9 @@ initTelegram();
 ReactDOM.createRoot(root).render(
   <React.StrictMode>
     <BrowserRouter>
-      <AppRoutes />
+      <AuthProvider>
+        <AppRoutes />
+      </AuthProvider>
     </BrowserRouter>
   </React.StrictMode>,
 );

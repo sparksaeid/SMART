@@ -1,6 +1,45 @@
 {
   "language": {
-    "label": "Language"
+    "label": "Language",
+    "english": "English",
+    "persian": "فارسی",
+    "enShort": "EN",
+    "faShort": "FA"
+  },
+  "auth": {
+    "brand": "Smart",
+    "loading": "Signing you in...",
+    "telegramTitle": "Open Smart in Telegram",
+    "telegramBody": "For your security, Smart only opens inside the Telegram app.",
+    "telegramAction": "Try again",
+    "errorTitle": "Could not sign you in",
+    "errorBody": "Check your connection and try again.",
+    "retry": "Try again",
+    "step": "Step {{current}} of {{total}}",
+    "languageTitle": "Choose your language",
+    "languageBody": "You can change this later in settings.",
+    "introTitle": "How Smart works",
+    "introBody": "Three steps from account to insight.",
+    "intro": {
+      "connectTitle": "Connect your account",
+      "connectBody": "Link an MT5 trading account securely.",
+      "strategyTitle": "Choose a strategy",
+      "strategyBody": "Start with Smart or run a backtest first.",
+      "monitorTitle": "Monitor and control",
+      "monitorBody": "See positions, risk and performance in one place."
+    },
+    "disclosureTitle": "Risk disclosure",
+    "disclosureBody": "Read to the end, then confirm.",
+    "version": "Version {{version}}",
+    "scrollHint": "Scroll to the end to continue",
+    "confirmLabel": "I have read and understand the risk disclosure.",
+    "accept": "Accept and continue",
+    "accepting": "Saving...",
+    "acceptError": "Could not save your consent",
+    "acceptErrorBody": "Check your connection and try again.",
+    "disclosureMissing": "The disclosure could not be loaded.",
+    "back": "Back",
+    "continue": "Continue"
   },
   "foundation": {
     "eyebrow": "Foundation",
