@@ -41,6 +41,88 @@
     "back": "بازگشت",
     "continue": "ادامه"
   },
+  "notifications": {
+    "title": "اعلان‌ها",
+    "preferencesTitle": "اعلان‌ها",
+    "preferences": "تنظیمات اعلان‌ها",
+    "loading": "در حال بارگذاری اعلان‌ها",
+    "loadingPreferences": "در حال بارگذاری تنظیمات اعلان‌ها",
+    "empty": "هنوز اعلانی نیست",
+    "emptyBody": "نتایج بک‌تست، پوزیشن‌ها و هشدارهای ریسک اینجا نمایش داده می‌شوند.",
+    "allRead": "همه خوانده شده‌اند",
+    "unreadCount": "{{value}} خوانده‌نشده",
+    "unread": "خوانده‌نشده",
+    "markAllRead": "همه را خوانده‌شده کن",
+    "error": "بارگذاری اعلان‌ها انجام نشد",
+    "errorBody": "اتصال را بررسی کنید و دوباره تلاش کنید.",
+    "retry": "تلاش دوباره",
+    "actionError": "به‌روزرسانی اعلان‌ها انجام نشد",
+    "actionErrorBody": "دوباره تلاش کنید.",
+    "preferencesError": "بارگذاری تنظیمات اعلان انجام نشد",
+    "saveError": "ذخیره‌ی تغییرات انجام نشد",
+    "saving": "در حال ذخیره...",
+    "quietHours": "ساعات سکوت",
+    "quietHoursBody": "اعلان‌های غیرحیاتی تا پایان ساعات سکوت نگه داشته می‌شوند.",
+    "quietHoursCritical": "هشدارهای ایمنی در ساعات سکوت هم ارسال می‌شوند.",
+    "quietHoursStart": "شروع",
+    "quietHoursEnd": "پایان",
+    "criticalHint": "از ساعات سکوت عبور می‌کند",
+    "groups": {
+      "trading": "معاملات",
+      "system": "سیستم",
+      "product": "محصول"
+    },
+    "types": {
+      "backtest_finished": {
+        "title": "بک‌تست تمام شد",
+        "body": "نتیجه‌ی بک‌تست آماده است."
+      },
+      "backtest_failed": {
+        "title": "بک‌تست ناموفق",
+        "body": "اجرای بک‌تست با خطا متوقف شد."
+      },
+      "position_opened": {
+        "title": "پوزیشن باز شد",
+        "body": "یک پوزیشن جدید باز شد."
+      },
+      "position_closed": {
+        "title": "پوزیشن بسته شد",
+        "body": "یک پوزیشن بسته شد."
+      },
+      "risk_guard_triggered": {
+        "title": "هشدار Risk Guard",
+        "body": "محافظ ریسک وارد عمل شد."
+      },
+      "instance_paused": {
+        "title": "استراتژی موقتاً متوقف شد",
+        "body": "یک نمونه‌ی معاملاتی موقتاً متوقف شد."
+      },
+      "instance_stopped": {
+        "title": "استراتژی متوقف شد",
+        "body": "یک نمونه‌ی معاملاتی متوقف شد."
+      },
+      "connection_lost": {
+        "title": "اتصال قطع شد",
+        "body": "ارتباط با حساب یا سرور قطع شد."
+      },
+      "connection_restored": {
+        "title": "اتصال برگشت",
+        "body": "ارتباط با حساب یا سرور دوباره برقرار شد."
+      },
+      "news_protection": {
+        "title": "محافظت خبری",
+        "body": "معاملات در برابر خبر پرریسک محدود شد."
+      },
+      "strategy_version_available": {
+        "title": "نسخه‌ی جدید استراتژی",
+        "body": "نسخه‌ی تازه‌ای از استراتژی موجود است."
+      },
+      "admin_broadcast": {
+        "title": "اطلاعیه",
+        "body": "پیام جدیدی از تیم Smart."
+      }
+    }
+  },
   "foundation": {
     "eyebrow": "پایه",
     "title": "Smart در حال آماده‌شدن است",

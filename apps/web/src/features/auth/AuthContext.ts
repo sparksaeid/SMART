@@ -8,6 +8,7 @@ import type { AuthStatus, AuthUser, Consent } from "./types";
 export interface AuthContextValue {
   status: AuthStatus;
   user: AuthUser | null;
+  token: string | null;
   consents: Partial<Record<Language, Consent>>;
   error: string | null;
   accepting: boolean;

@@ -40,6 +40,13 @@ First launch and consent (T-001-05b), viewport captures from a signed local Tele
 - [Consent dark / Persian](screenshots/consent-dark-fa.png)
 - [Home dark / Persian](screenshots/home-dark-fa.png)
 
+Notifications (T-001-11), viewport captures with seeded local data:
+
+- [Notifications dark / English](screenshots/notifications-dark-en.png)
+- [Notifications dark / Persian](screenshots/notifications-dark-fa.png)
+- [Notification settings dark / English](screenshots/notification-preferences-dark-en.png)
+- [Notification settings dark / Persian](screenshots/notification-preferences-dark-fa.png)
+
 The required **360 px and 430 px mobile matrix** is still owned by T-DS-14/T-I18N-06; these
 desktop captures are not a substitute and no mobile screenshot is claimed.
 

@@ -19,6 +19,7 @@ const user: AuthUser = {
 const readyAuth: AuthContextValue = {
   status: "ready",
   user,
+  token: "test-token",
   consents: {},
   error: null,
   accepting: false,

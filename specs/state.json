@@ -12,7 +12,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Create branch 001-foundations-notifications from main and start T-001-11 (notification center and preferences); T-001-05b is merged.",
+  "next_action": "After the T-001-11 PR merges, create branch 001-foundations-settings from main and start T-001-12 (settings, export and delete-account flow).",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -53,7 +53,8 @@
       "T-001-08 done: motion tokens/reduced-motion, skeletons, empty/error/offline/maintenance/forbidden states and /design state selector; 13 frontend tests pass",
       "T-001-09 done: React Router shell, 5-tab navigation, 5 designed pages, Telegram BackButton/haptics and deep links; 16 frontend tests pass; shell dark/fa screenshots stored",
       "T-001-10 done: aiogram 3 bot with localized /start /app /help, WebApp entry button, menu button and commands; 3 bot tests pass",
-      "T-001-05b done: language/intro/risk-disclosure first launch, Telegram auth gate, bilingual consent API client and 401 token refresh; 22 frontend tests pass; signed-initData browser flow and reload skip verified; PR #11 merged at 576b1e9"
+      "T-001-05b done: language/intro/risk-disclosure first launch, Telegram auth gate, bilingual consent API client and 401 token refresh; 22 frontend tests pass; signed-initData browser flow and reload skip verified; PR #11 merged at 576b1e9",
+      "T-001-11 done: 12 notification types, tenant-scoped notifications/read state, per-type switches and quiet hours with deferral; migration 77ed6578976e; 59 backend + 33 frontend tests pass; en/fa notification screenshots stored and browser toggles verified"
     ]
   }
 }
