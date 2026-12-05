@@ -23,6 +23,7 @@
 - **Depends**: T-002-01
 
 ### T-002-03 - Add causal indicators
+- **Status**: done 2026-12-05
 - **Goal**: SMA, EMA, ATR, RSI with warmup and causal guarantees.
 - **Files**: `packages/engine/src/smart_engine/indicators.py`.
 - **Acceptance**: values match hand-computed fixtures; no future bar influences an output.
