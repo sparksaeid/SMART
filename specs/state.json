@@ -13,7 +13,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "After the T-002-07 PR merges, create branch 002-engine-sizing from main and start T-002-08 (sizing, margin and lot rounding).",
+  "next_action": "Create branch 002-engine-sizing from main and start T-002-08 (sizing, margin and lot rounding); T-002-07 is merged.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -32,8 +32,8 @@
     "telegram_commands": "/start, /app, /help set",
     "admin_telegram_ids": "pending owner numeric id",
     "github": "https://github.com/sparksaeid/SMART (private; default branch main)",
-    "pull_request": "PR #1 ecc4b9d; PR #2 e6079eb; PR #3 15a23aa; PR #4 f687a79; PR #5 6e41641; PR #6 c317212; PR #7 3492e4b; PR #8 e7c582e; PR #9 d218b4e; PR #10 45ffe9e; PR #11 576b1e9; PR #12 fa75753; PR #13 fe48535; PR #14 bddc085; PR #15 c3bd8b6; PR #16 f1c9956; PR #17 4fd8a15; PR #18 04de00a; PR #19 f2819e8; PR #20 6b5591f; PR #21 fd0477b (all merged)",
-    "ci": "main runs 47485856893, 47488490638, 47493964773, 47496497021, 47498337864, 47509868495, 47528623234, 47534835142, 47538313185, 47539264829, 47547873686, 47551459730, 47554955080, 47556469529, 47557691285, 47558473686, 47559011311, 47559603034, 47560214679, 47560808976 and 47561393549 green; PR #21 run 47561257978 green (103 Python + 3 skipped + 38 frontend; 106 backend locally)"
+    "pull_request": "PR #1 ecc4b9d; PR #2 e6079eb; PR #3 15a23aa; PR #4 f687a79; PR #5 6e41641; PR #6 c317212; PR #7 3492e4b; PR #8 e7c582e; PR #9 d218b4e; PR #10 45ffe9e; PR #11 576b1e9; PR #12 fa75753; PR #13 fe48535; PR #14 bddc085; PR #15 c3bd8b6; PR #16 f1c9956; PR #17 4fd8a15; PR #18 04de00a; PR #19 f2819e8; PR #20 6b5591f; PR #21 fd0477b; PR #22 774f0e8 (all merged)",
+    "ci": "main runs 47485856893, 47488490638, 47493964773, 47496497021, 47498337864, 47509868495, 47528623234, 47534835142, 47538313185, 47539264829, 47547873686, 47551459730, 47554955080, 47556469529, 47557691285, 47558473686, 47559011311, 47559603034, 47560214679, 47560808976, 47561393549 and 47561874495 green; PR #22 run 47561746205 green (107 Python + 3 skipped + 38 frontend; 110 backend locally)"
   },
   "evidence": {
     "phase0": [
@@ -67,7 +67,7 @@
       "T-002-04 done: ordered MarketDataView with closed-bar-only access, frozen Context, typed LookAheadError and canary test; 5 unit tests; PR #19 merged at f2819e8",
       "T-002-05 done: frozen Open/Modify/Close/Nothing intents and an immutable order state machine with client ids, chronological trail, fill quantities and terminal states; 5 unit tests; PR #20 merged at 6b5591f",
       "T-002-06 done: market/limit/stop fills with spread/slippage/commission, SL-wins intrabar exits, gap handling, execution port with Rejected/Unknown and fill-model docs; 5 unit tests; PR #21 merged at fd0477b",
-      "T-002-07 done: Decimal spread/commission/swap/slippage cost model, gross and net P&L with hand-calculated buy/sell fixtures; 4 unit tests"
+      "T-002-07 done: Decimal spread/commission/swap/slippage cost model, gross and net P&L with hand-calculated buy/sell fixtures; 4 unit tests; PR #22 merged at 774f0e8"
     ]
   }
 }
