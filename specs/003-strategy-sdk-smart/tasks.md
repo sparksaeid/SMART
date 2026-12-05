@@ -14,6 +14,7 @@
 - **Depends**: T-002-04
 
 ### T-003-02 - Add schema UI hints and the JSON Schema exporter
+- **Status**: done 2026-12-06
 - **Goal**: Pydantic params -> JSON Schema with `ui`, unit, bounds and fa/en text.
 - **Files**: `packages/strategy_sdk/src/smart_strategy_sdk/schema.py`.
 - **Acceptance**: every field has a valid widget and both languages; invalid hints fail CI.

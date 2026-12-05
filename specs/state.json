@@ -14,7 +14,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Create branch 003-strategy-schema from main and start T-003-02 (schema UI hints and exporter); T-003-01 is merged.",
+  "next_action": "After the T-003-02 PR merges, create branch 003-smart-params from main and start T-003-03 (Smart parameters and presets).",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -76,7 +76,8 @@
       "T-002-12 done: 35,040 M15 bars (1 year) in 6.098 s on a 2-core i3-540 (CI 1.535 s), under the 10 s budget; slow test and hardware record stored; PR #27 merged at e16662e; P2 complete"
     ],
     "p3": [
-      "T-003-01 done: Strategy ABC/StrategyParams, re-exported Context/Intent facade, state/migrate hooks and no-I/O AST contract test; 4 unit tests; PR #28 merged at 7f5b6b0"
+      "T-003-01 done: Strategy ABC/StrategyParams, re-exported Context/Intent facade, state/migrate hooks and no-I/O AST contract test; 4 unit tests; PR #28 merged at 7f5b6b0",
+      "T-003-02 done: flat JSON Schema exporter with ui/widget validation, bounds/step/unit and fa/en title/description enforcement; 7 unit tests"
     ]
   }
 }
