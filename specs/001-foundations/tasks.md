@@ -104,10 +104,11 @@
 - **Depends**: T-001-01
 
 ### T-001-11 - Add notification center and preferences
+- **Status**: done 2026-12-05
 - **Goal**: Store notifications, list/read them, and per-type/quiet-hour preferences.
-- **Files**: `apps/api/src/smart_api/routers/notifications.py`, `apps/web/src/features/notifications/*`.
+- **Files**: `apps/api/src/smart_api/{models/notification.py,models/user_settings.py,notifications/*,repositories/notifications.py,repositories/settings.py,routers/notifications.py,schemas/notifications.py}`, `migrations/versions/77ed6578976e_*`, `apps/web/src/features/notifications/*`, `apps/web/src/app/{Shell.tsx,router.tsx}`, locale files.
 - **Acceptance**: toggling a type suppresses delivery; quiet hours delay non-critical messages.
-- **Test**: `tests/unit/test_notifications.py`, `tests/integration/test_notifications_api.py`
+- **Test**: `tests/unit/test_notifications.py`, `tests/integration/test_notifications_api.py`, `apps/web/src/features/notifications/notifications.test.tsx`
 - **Requirements**: FR-120, FR-121, FR-140
 - **Depends**: T-001-05
 

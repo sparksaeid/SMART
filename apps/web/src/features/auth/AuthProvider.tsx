@@ -151,6 +151,7 @@ export function AuthProvider({ children, client = defaultClient, initData }: Aut
     () => ({
       status: state.status,
       user: state.user,
+      token: state.token,
       consents: state.consents,
       error: state.error,
       accepting: state.accepting,

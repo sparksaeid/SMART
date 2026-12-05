@@ -41,6 +41,88 @@
     "back": "Back",
     "continue": "Continue"
   },
+  "notifications": {
+    "title": "Notifications",
+    "preferencesTitle": "Notifications",
+    "preferences": "Notification settings",
+    "loading": "Loading notifications",
+    "loadingPreferences": "Loading notification settings",
+    "empty": "No notifications yet",
+    "emptyBody": "Backtests, positions and risk alerts will appear here.",
+    "allRead": "All caught up",
+    "unreadCount": "{{value}} unread",
+    "unread": "Unread",
+    "markAllRead": "Mark all read",
+    "error": "Could not load notifications",
+    "errorBody": "Check your connection and try again.",
+    "retry": "Try again",
+    "actionError": "Could not update notifications",
+    "actionErrorBody": "Please try again.",
+    "preferencesError": "Could not load notification settings",
+    "saveError": "Could not save your changes",
+    "saving": "Saving...",
+    "quietHours": "Quiet hours",
+    "quietHoursBody": "Non-critical notifications wait until quiet hours end.",
+    "quietHoursCritical": "Safety alerts still arrive during quiet hours.",
+    "quietHoursStart": "Start",
+    "quietHoursEnd": "End",
+    "criticalHint": "Bypasses quiet hours",
+    "groups": {
+      "trading": "Trading",
+      "system": "System",
+      "product": "Product"
+    },
+    "types": {
+      "backtest_finished": {
+        "title": "Backtest finished",
+        "body": "Your backtest result is ready."
+      },
+      "backtest_failed": {
+        "title": "Backtest failed",
+        "body": "The backtest stopped with an error."
+      },
+      "position_opened": {
+        "title": "Position opened",
+        "body": "A new position was opened."
+      },
+      "position_closed": {
+        "title": "Position closed",
+        "body": "A position was closed."
+      },
+      "risk_guard_triggered": {
+        "title": "Risk guard triggered",
+        "body": "The risk guard took action."
+      },
+      "instance_paused": {
+        "title": "Instance paused",
+        "body": "A trading instance was paused."
+      },
+      "instance_stopped": {
+        "title": "Instance stopped",
+        "body": "A trading instance was stopped."
+      },
+      "connection_lost": {
+        "title": "Connection lost",
+        "body": "The account or server connection dropped."
+      },
+      "connection_restored": {
+        "title": "Connection restored",
+        "body": "The account or server connection is back."
+      },
+      "news_protection": {
+        "title": "News protection",
+        "body": "Trading was limited around a high-impact news event."
+      },
+      "strategy_version_available": {
+        "title": "New strategy version",
+        "body": "A newer strategy version is available."
+      },
+      "admin_broadcast": {
+        "title": "Announcement",
+        "body": "A new message from the Smart team."
+      }
+    }
+  },
   "foundation": {
     "eyebrow": "Foundation",
     "title": "Smart is getting ready",

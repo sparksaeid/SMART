@@ -24,6 +24,8 @@ npm run format:check
 - React Router shell with five tabs, deep links, Telegram BackButton/haptics and designed empty pages
 - Telegram auth gate, three-step first launch, versioned risk disclosure and consent persistence
 - Bilingual API client with an in-memory JWT and one automatic re-auth on an expired token
+- Notification center with unread state, mark-read/mark-all and a header entry
+- Per-type notification switches and quiet hours with locale-formatted time selects
 
 Feature screens come next; the `/design` review route remains available.
 

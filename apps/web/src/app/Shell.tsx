@@ -1,4 +1,4 @@
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Bell } from "lucide-react";
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
@@ -16,6 +16,8 @@ const TITLES: Record<string, string> = {
   "/strategies": "shell.tabs.strategies",
   "/backtest": "shell.tabs.backtest",
   "/more": "shell.tabs.more",
+  "/notifications": "notifications.title",
+  "/notifications/preferences": "notifications.preferencesTitle",
 };
 
 export function Shell() {
@@ -41,6 +43,11 @@ export function Shell() {
           <h1 className="min-w-0 flex-1 truncate text-title text-ink-1">
             {t(TITLES[location.pathname] ?? "shell.tabs.home")}
           </h1>
+          {!location.pathname.startsWith("/notifications") && (
+            <IconButton label={t("notifications.title")} onClick={() => navigate("/notifications")}>
+              <Bell size={20} aria-hidden />
+            </IconButton>
+          )}
           <LanguageSwitch />
         </div>
       </header>

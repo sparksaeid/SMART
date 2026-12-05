@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import os
-from uuid import UUID
+from uuid import UUID, uuid4
 
 import pytest
 from alembic import command
@@ -27,7 +27,9 @@ BOT_TOKEN = "123456:test-token"
 TEST_IDS = [1001, 1002]
 
 # Add every new /api/.../{parameter} route here with its cross-tenant case below.
-KNOWN_IDOR_CASES: dict[str, str] = {}
+KNOWN_IDOR_CASES: dict[str, str] = {
+    "/api/v1/notifications/{notification_id}/read": "notification",
+}
 
 
 class IntegrationSettings(Settings):
@@ -61,6 +63,24 @@ async def _create_user(database_url: str, telegram_id: int, username: str) -> st
             return str(user.id)
     finally:
         await engine.dispose()
+
+
+async def _create_notification(database_url: str, user_id: str) -> str:
+    notification_id = uuid4()
+    engine = create_async_engine(database_url, poolclass=NullPool)
+    try:
+        async with engine.begin() as connection:
+            await connection.execute(
+                text(
+                    "INSERT INTO notifications "
+                    "(id, user_id, type, payload, created_at, updated_at) "
+                    "VALUES (:id, :user_id, 'position_opened', '{}'::jsonb, now(), now())"
+                ),
+                {"id": notification_id, "user_id": UUID(user_id)},
+            )
+    finally:
+        await engine.dispose()
+    return str(notification_id)
 
 
 async def _set_status(database_url: str, telegram_id: int, status: str) -> None:
@@ -134,6 +154,18 @@ def test_current_user_cannot_be_overridden() -> None:
                 headers=_auth(create_access_token(UUID(int=0), JWT_SECRET)),
             )
             assert unknown.status_code == 401
+
+            notification_id = asyncio.run(_create_notification(database_url, user_a_id))
+            cross_tenant = client.post(
+                f"/api/v1/notifications/{notification_id}/read",
+                headers=_auth(token_b),
+            )
+            assert cross_tenant.status_code == 404
+            own_notification = client.post(
+                f"/api/v1/notifications/{notification_id}/read",
+                headers=_auth(token_a),
+            )
+            assert own_notification.status_code == 200
 
             asyncio.run(_set_status(database_url, 1001, "suspended"))
             suspended = client.get("/api/v1/me", headers=_auth(token_a))

@@ -49,6 +49,21 @@ describe("mini app shell", () => {
     expect(screen.getByRole("link", { name: "Backtest" })).toHaveAttribute("aria-current", "page");
   });
 
+  it("opens the notification center from the header bell", async () => {
+    renderAt("/");
+
+    await userEvent.click(screen.getByRole("button", { name: "Notifications" }));
+
+    expect(await screen.findByRole("heading", { name: "Notifications" })).toBeInTheDocument();
+  });
+
+  it("renders the notification settings route with a back control", () => {
+    renderAt("/notifications/preferences");
+
+    expect(screen.getByRole("heading", { name: "Notifications" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Back" })).toBeInTheDocument();
+  });
+
   it("keeps the design route outside the tab shell", () => {
     renderAt("/design");
 
