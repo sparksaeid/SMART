@@ -19,7 +19,7 @@ Owner decisions are recorded here and reflected in the relevant spec/ADR.
 | Q2 | Does Aron permit automated trading on a VPS and many concurrent logins from one IP? | Assume yes; record as a broker risk in the P6 spike. | Live/broker feature, P6/P13 |
 | Q3 | How many users/terminals must the VPS support at launch? | Measure in the P6 spike; cap `MAX_ACTIVE_TERMINALS=20` for a soft launch. | Capacity, P6 |
 | Q5 | Historical news data for backtests? | News filter is disabled in backtest unless data exists; show a banner. | Backtest realism, P5/P8 |
-| Q7 | Exact domain/subdomain and DNS A record for Caddy. | **Owner plan 2026-12-05**: will buy a `.ir` domain and point a DNS A record to `185.110.189.121`. Suggested host: `app.<domain>.ir` or `smart.<domain>.ir`; keep `app.example.com` until the domain is live. | Deployment, P12 |
+| Q7 | Exact domain/subdomain and DNS A record for Caddy. | **Resolved for now 2026-12-05**: `https://smarttraderbot.duckdns.org` with DuckDNS A record `185.110.189.121` confirmed in the DuckDNS dashboard. A custom `.ir` domain may replace it later. Local resolver reported `10.10.34.36` (local DNS/VPN), not the authoritative record. | Deployment, P12 |
 | Q9 | Legal/licensing for a public bot operating on others' accounts. | **Owner approved live trading 2026-12-05**. Legal/licensing review is still recommended before production; disclaimers and easy regional disable remain mandatory. | Live launch, P13 |
 | Q10 | Should users close positions manually from the app? | No in 1.0.0; monitor is read-only, live orders are strategy/risk driven. | Scope, P6/P13 |
 | Q11 | Monetization, trials, plans? | No payments in 1.0.0; keep a `plan` column only. | Scope, P10 |

@@ -47,7 +47,7 @@ Applies to `185.110.189.121` (`srv3619209691`, Ubuntu 24.04, Germany). The host 
 | Postgres | private volume, no host port |
 | Redis | private, no host port |
 | Web | static build served by Caddy |
-| Caddy | separate `smart.<domain>` site block; never edit the signal-trader block |
+| Caddy | separate `smarttraderbot.duckdns.org` site block; never edit the signal-trader block |
 | MT5 | isolated Wine prefixes/containers, `MAX_ACTIVE_TERMINALS` measured |
 | Backups | nightly `pg_dump` + candle snapshot, off-server, restore drill |
 

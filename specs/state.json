@@ -24,7 +24,7 @@
     "live_trading": "approved 2026-12-05",
     "metaapi": "not used in 1.0.0; VPS + self-hosted Wine MT5 terminals only (2026-12-05)",
     "github": "private repo created 2026-12-05; old SMART repo deleted by owner request; local SMART 2 untouched",
-    "domain": "owner will buy a .ir domain and point its A record to 185.110.189.121; pending"
+    "domain": "temporary https://smarttraderbot.duckdns.org confirmed in DuckDNS with A 185.110.189.121; local resolver returned 10.10.34.36 (local DNS/VPN); custom .ir domain later"
   },
   "environment": {
     "telegram_bot": "@s_m_a_r_t_trader_bot (getMe verified 2026-12-05; token only in ignored .env)",
