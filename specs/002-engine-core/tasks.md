@@ -104,6 +104,7 @@
 - **Depends**: T-002-10
 
 ### T-002-12 - Enforce the performance budget
+- **Status**: done 2026-12-05
 - **Goal**: Benchmark one year of M15 data on one symbol and record the result.
 - **Files**: `tests/performance/test_backtest_speed.py`, `docs/engine/performance.md`.
 - **Acceptance**: < 10 s on the 2 vCPU CI fixture; the measurement is recorded with hardware.

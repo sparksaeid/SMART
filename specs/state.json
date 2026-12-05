@@ -3,17 +3,18 @@
   "updated_on": "2026-12-05",
   "phase": 2,
   "phase_name": "Engine core",
-  "phase_status": "in_progress",
+  "phase_status": "complete",
   "phase0_completed_on": "2026-12-04",
   "phase1_completed_on": "2026-12-05",
+  "phase2_completed_on": "2026-12-05",
   "current_feature": "002-engine-core",
-  "current_feature_status": "in_progress",
+  "current_feature_status": "done",
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Create branch 002-engine-performance from main and start T-002-12 (performance budget); T-002-11 is merged.",
+  "next_action": "After the T-002-12 PR merges, start P3 (003-strategy-sdk-smart) from main.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -71,7 +72,8 @@
       "T-002-08 done: risk sizing, margin checks and down-only lot rounding (0.013 -> 0.01), unfunded minimums rejected; 4 unit tests; PR #23 merged at 4ddfb03",
       "T-002-09 done: typed ordered event stream, single fill mutation path, weighted positions, partial/full close, floating P&L and equity identity; 3 unit tests",
       "T-002-10 done: deterministic single-symbol event loop tying clock/context/strategy/risk/execution/portfolio, risk rejection and repeat-run event/trade equality; 3 unit tests; PR #25 merged at f0d2153",
-      "T-002-11 done: 10k Hypothesis equity/volume invariants, golden simulator signature and replay-vs-backtest zero-diff parity via an injected execution adapter; PR #26 merged at 1129c14"
+      "T-002-11 done: 10k Hypothesis equity/volume invariants, golden simulator signature and replay-vs-backtest zero-diff parity via an injected execution adapter; PR #26 merged at 1129c14",
+      "T-002-12 done: 35,040 M15 bars (1 year) in 6.098 s on a 2-core i3-540, under the 10 s budget; slow test and hardware record stored"
     ]
   }
 }

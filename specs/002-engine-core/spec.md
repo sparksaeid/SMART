@@ -2,7 +2,7 @@
 
 **Feature**: `002-engine-core`
 **Phase**: P2
-**Status**: In progress
+**Status**: Done
 **Source**: SRS 10, 11, 12.2, 23; EN-1..EN-8, FR-055, FR-058, NFR-010
 **Input**: A deterministic, event-driven execution engine shared by backtest, paper and live.
 
