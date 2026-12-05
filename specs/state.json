@@ -12,7 +12,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Continue T-001-03 (Telegram initData verification and JWT) on branch 001-foundations-db; T-001-02 is done.",
+  "next_action": "After PR #2 merges, create branch 001-foundations-auth from main and start T-001-03 (Telegram initData verification and JWT).",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -31,8 +31,8 @@
     "telegram_commands": "/start, /app, /help set",
     "admin_telegram_ids": "pending owner numeric id",
     "github": "https://github.com/sparksaeid/SMART (private; default branch main)",
-    "pull_request": "PR #1 merged 2026-12-05 (merge commit ecc4b9d)",
-    "ci": "main run 47485856893 green; PR #1 runs 47485185512 and 47485762373 green"
+    "pull_request": "PR #1 merged 2026-12-05 (ecc4b9d); PR #2 (T-001-02) open with green CI, merge pending",
+    "ci": "main run 47485856893 green; PR #1 runs 47485185512/47485762373 green; PR #2 run 47487987166 green"
   },
   "evidence": {
     "phase0": [
