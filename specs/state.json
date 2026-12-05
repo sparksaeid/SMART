@@ -13,7 +13,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Create branch 002-engine-sizing from main and start T-002-08 (sizing, margin and lot rounding); T-002-07 is merged.",
+  "next_action": "After the T-002-08 PR merges, create branch 002-engine-portfolio from main and start T-002-09 (portfolio, equity and event stream).",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -67,7 +67,8 @@
       "T-002-04 done: ordered MarketDataView with closed-bar-only access, frozen Context, typed LookAheadError and canary test; 5 unit tests; PR #19 merged at f2819e8",
       "T-002-05 done: frozen Open/Modify/Close/Nothing intents and an immutable order state machine with client ids, chronological trail, fill quantities and terminal states; 5 unit tests; PR #20 merged at 6b5591f",
       "T-002-06 done: market/limit/stop fills with spread/slippage/commission, SL-wins intrabar exits, gap handling, execution port with Rejected/Unknown and fill-model docs; 5 unit tests; PR #21 merged at fd0477b",
-      "T-002-07 done: Decimal spread/commission/swap/slippage cost model, gross and net P&L with hand-calculated buy/sell fixtures; 4 unit tests; PR #22 merged at 774f0e8"
+      "T-002-07 done: Decimal spread/commission/swap/slippage cost model, gross and net P&L with hand-calculated buy/sell fixtures; 4 unit tests; PR #22 merged at 774f0e8",
+      "T-002-08 done: risk sizing, margin checks and down-only lot rounding (0.013 -> 0.01), unfunded minimums rejected; 4 unit tests"
     ]
   }
 }
