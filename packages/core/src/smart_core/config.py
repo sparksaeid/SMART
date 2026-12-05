@@ -43,6 +43,11 @@ class Settings(BaseSettings):
     redis_url: str = "redis://localhost:6379/0"
     data_dir: Path = Path("./data")
 
+    rate_limit_auth_per_minute: int = Field(10, ge=1)
+    rate_limit_read_per_minute: int = Field(120, ge=1)
+    rate_limit_write_per_minute: int = Field(60, ge=1)
+    rate_limit_window_seconds: int = Field(60, ge=1)
+
     credential_master_key: SecretStr = SecretStr("")
     credential_key_id: str = "dev-1"
 
