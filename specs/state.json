@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
   "updated_on": "2026-12-05",
-  "phase": 1,
-  "phase_name": "Foundations",
-  "phase_status": "complete",
+  "phase": 2,
+  "phase_name": "Engine core",
+  "phase_status": "in_progress",
   "phase0_completed_on": "2026-12-04",
   "phase1_completed_on": "2026-12-05",
-  "current_feature": "001-foundations",
-  "current_feature_status": "done",
+  "current_feature": "002-engine-core",
+  "current_feature_status": "in_progress",
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "P1 is complete; read specs/002-engine-core and create branch 002-engine-core from main to start P2.",
+  "next_action": "After the T-002-01 PR merges, create branch 002-engine-clock from main and start T-002-02 (explicit clocks).",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -59,6 +59,9 @@
       "T-001-12 done: language/timezone/theme/haptics/number format settings, tenant-scoped JSON/CSV export, soft-delete with data purge, About page and themed app boot; migration 1c69d7d8deae; 60 backend + 38 frontend tests pass; export/delete browser flow and en/fa screenshots verified; PR #13 merged at fe48535",
       "T-001-13 done: recursive secret scrubber in JSON logs, redacted append-only audit table with DB trigger, audit entries for login/consent/settings/export/delete; migration 84c5cd579073; 67 backend tests pass; PR #14 merged at bddc085",
       "T-001-14 done: Redis fixed-window limits (auth/read/write), CORS, security headers, /readyz and the P1 gate walkthrough; 71 backend tests + 38 frontend tests; 429 Retry-After and header/CORS evidence recorded; PR #15 merged at c3bd8b6; P1 complete"
+    ],
+    "p2": [
+      "T-002-01 done: centralized Decimal money policy, frozen Candle/Timeframe/SymbolSpec/Order/Fill/Position/AccountSnapshot types and 8 unit tests"
     ]
   }
 }
