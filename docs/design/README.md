@@ -1,0 +1,35 @@
+# Design system review
+
+Status: design tokens and base primitives implemented in T-001-07. Feature screens remain gated
+until the review is complete.
+
+## How to review
+
+1. Run `npm --prefix apps/web run dev`.
+2. Open `/design`.
+3. Check every component in **dark/light × fa/en** at **360 px and 430 px**.
+4. Verify:
+   - 44 px touch targets and visible focus
+   - RTL/LTR mirroring and LTR financial numbers
+   - tabular numerals and correct currency/unit
+   - no clipping, no horizontal scroll, no raw keys
+   - reduced-motion behavior
+5. Capture screenshots into `docs/design/screenshots/` (manual or Playwright) when the
+   screenshot tooling task runs. This repository currently records the checklist and component
+   coverage; screenshots are not fabricated.
+
+## Source of truth
+
+- SRS 16.8 tokens are authoritative; `apps/web/src/design/tokens.css` mirrors them.
+- `ui-ux-pro-max` was used only for UX checks (labels, touch targets, focus, contrast); its generic
+  palette/font suggestions do not override the SRS.
+- The `/design` route is developer-facing and intentionally minimal; the Mini App shell and feature
+  screens are T-001-09 and later.
+
+## Base primitives
+
+Button, IconButton, Card, ListRow, Badge, Chip, Switch, Slider, NumberStepper, Select, Tabs,
+Segmented, ProgressRing, Banner, LanguageSwitch, ThemeToggle.
+
+Charts, SchemaForm, sheets, skeletons, empty/error states and motion components are scheduled in
+their own tasks (T-DS-08..T-DS-14, T-001-08, T-003-11).
