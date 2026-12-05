@@ -4,9 +4,10 @@ from __future__ import annotations
 
 from smart_core.db import Base
 
+from smart_api.models.audit import AuditLog
 from smart_api.models.consent import Consent
 from smart_api.models.notification import Notification
 from smart_api.models.user import User
 from smart_api.models.user_settings import UserSettings
 
-__all__ = ["Base", "Consent", "Notification", "User", "UserSettings"]
+__all__ = ["AuditLog", "Base", "Consent", "Notification", "User", "UserSettings"]

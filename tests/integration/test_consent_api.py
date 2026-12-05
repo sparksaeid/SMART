@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import os
+from uuid import UUID
 
 import pytest
 from alembic import command
@@ -68,6 +69,19 @@ async def _delete_users(database_url: str, telegram_ids: list[int]) -> None:
                     text("DELETE FROM users WHERE telegram_id = :telegram_id"),
                     {"telegram_id": telegram_id},
                 )
+    finally:
+        await engine.dispose()
+
+
+async def _audit_actions(database_url: str, actor_id: str) -> set[str]:
+    engine = create_async_engine(database_url, poolclass=NullPool)
+    try:
+        async with engine.connect() as connection:
+            result = await connection.execute(
+                text("SELECT DISTINCT action FROM audit_log WHERE actor_id = :actor_id"),
+                {"actor_id": UUID(actor_id)},
+            )
+            return {str(row.action) for row in result}
     finally:
         await engine.dispose()
 
@@ -165,6 +179,9 @@ def test_risk_disclosure_consent_flow() -> None:
 
             anonymous = client.get("/api/v1/consent")
             assert anonymous.status_code == 401
+
+            actions = asyncio.run(_audit_actions(database_url, user_a_id))
+            assert "consent.accepted" in actions
     finally:
         asyncio.run(_delete_users(database_url, TEST_IDS))
 

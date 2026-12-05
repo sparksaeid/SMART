@@ -5,11 +5,12 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Request
 from pydantic import BaseModel, Field
 from smart_core.errors import AppError, ErrorCode
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from smart_api.audit import write_audit
 from smart_api.auth.dependencies import get_current_user, get_tenant_context
 from smart_api.content.risk_disclosure import Disclosure, get_disclosure
 from smart_api.deps import get_session
@@ -68,6 +69,7 @@ async def get_consent(
 @router.post("", response_model=ConsentResponse)
 async def accept_consent(
     payload: ConsentAcceptRequest,
+    request: Request,
     tenant: Annotated[TenantContext, Depends(get_tenant_context)],
     session: Annotated[AsyncSession, Depends(get_session)],
 ) -> ConsentResponse:
@@ -106,4 +108,14 @@ async def accept_consent(
         text_hash=disclosure.text_hash,
         language=disclosure.language,
     )
+    await write_audit(
+        session,
+        actor_id=tenant.user_id,
+        action="consent.accepted",
+        entity="consent",
+        entity_id=str(consent.id),
+        diff={"version": disclosure.version, "language": disclosure.language},
+        request=request,
+    )
+    await session.commit()
     return _response(disclosure, consent)

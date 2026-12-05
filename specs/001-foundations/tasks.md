@@ -122,10 +122,11 @@
 - **Depends**: T-001-05
 
 ### T-001-13 - Add audit log and secret scrubbing
+- **Status**: done 2026-12-05
 - **Goal**: Append-only redacted audit entries and a scrubber tested against every secret type.
-- **Files**: `packages/core/src/smart_core/scrub.py`, `apps/api/src/smart_api/audit.py`.
+- **Files**: `packages/core/src/smart_core/{scrub.py,logging.py}`, `apps/api/src/smart_api/{audit.py,models/audit.py}`, `migrations/versions/84c5cd579073_*`, auth/consent/settings/me routers.
 - **Acceptance**: tokens/passwords/initData/JWT/keys never appear in logs or error responses.
-- **Test**: `tests/security/test_log_scrubbing.py`
+- **Test**: `tests/security/test_log_scrubbing.py`, `tests/integration/test_audit.py`
 - **Requirements**: SEC-003, SEC-010
 - **Depends**: T-001-04
 

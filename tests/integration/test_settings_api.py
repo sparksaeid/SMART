@@ -7,6 +7,7 @@ import io
 import json
 import os
 import zipfile
+from uuid import UUID
 
 import pytest
 from alembic import command
@@ -114,6 +115,19 @@ async def _user_state(database_url: str, telegram_id: int) -> tuple[str, str | N
             )
             row = result.one()
             return str(row.status), row.username
+    finally:
+        await engine.dispose()
+
+
+async def _audit_actions(database_url: str, actor_id: str) -> set[str]:
+    engine = create_async_engine(database_url, poolclass=NullPool)
+    try:
+        async with engine.connect() as connection:
+            result = await connection.execute(
+                text("SELECT DISTINCT action FROM audit_log WHERE actor_id = :actor_id"),
+                {"actor_id": UUID(actor_id)},
+            )
+            return {str(row.action) for row in result}
     finally:
         await engine.dispose()
 
@@ -283,5 +297,8 @@ def test_settings_export_and_delete_flow() -> None:
             assert status == "deleted"
             assert username is None
             assert asyncio.run(_owned_counts(database_url, 4001)) == (0, 0, 0)
+
+            actions = asyncio.run(_audit_actions(database_url, user_a_id))
+            assert {"settings.updated", "account.exported", "account.deleted"} <= actions
     finally:
         asyncio.run(_delete_users(database_url, TEST_IDS))
