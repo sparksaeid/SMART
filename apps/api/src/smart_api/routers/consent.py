@@ -55,8 +55,9 @@ async def get_consent(
     user: Annotated[User, Depends(get_current_user)],
     tenant: Annotated[TenantContext, Depends(get_tenant_context)],
     session: Annotated[AsyncSession, Depends(get_session)],
+    language: Literal["fa", "en"] | None = None,
 ) -> ConsentResponse:
-    disclosure = get_disclosure(user.language)
+    disclosure = get_disclosure(language or user.language)
     consent = await ConsentRepository(session, tenant).get_for_version(
         disclosure.kind,
         disclosure.version,

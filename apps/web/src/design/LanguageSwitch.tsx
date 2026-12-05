@@ -26,7 +26,7 @@ export function LanguageSwitch() {
               selected ? "bg-accent text-white" : "text-ink-3 hover:text-ink-1",
             )}
           >
-            {value === "en" ? "English" : "فارسی"}
+            {t(value === "en" ? "language.english" : "language.persian")}
           </button>
         );
       })}

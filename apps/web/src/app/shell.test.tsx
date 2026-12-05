@@ -4,12 +4,15 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { MemoryRouter } from "react-router-dom";
 
 import i18n from "../lib/i18n";
+import { ReadyAuth } from "../test/auth";
 import { AppRoutes } from "./router";
 
 function renderAt(path: string) {
   return render(
     <MemoryRouter initialEntries={[path]}>
-      <AppRoutes />
+      <ReadyAuth>
+        <AppRoutes />
+      </ReadyAuth>
     </MemoryRouter>,
   );
 }

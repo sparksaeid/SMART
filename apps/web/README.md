@@ -22,8 +22,24 @@ npm run format:check
 - Base primitives and a `/design` showcase route
 - Motion tokens, shaped skeletons, empty/error/offline states and reduced-motion support
 - React Router shell with five tabs, deep links, Telegram BackButton/haptics and designed empty pages
+- Telegram auth gate, three-step first launch, versioned risk disclosure and consent persistence
+- Bilingual API client with an in-memory JWT and one automatic re-auth on an expired token
 
 Feature screens come next; the `/design` review route remains available.
+
+## Local authenticated review
+
+The app authenticates with `Telegram.WebApp.initData`; a normal browser has none, so the gate shows
+the designed "Open Smart in Telegram" state. For local UI review, a signed initData can be supplied
+to the dev server only:
+
+```powershell
+# apps/web/.env.local (ignored)
+VITE_DEV_INIT_DATA="query_id=...&user=...&auth_date=...&hash=..."
+```
+
+Generate it with the bot token from the ignored root `.env` using the same HMAC algorithm as
+`apps/api/src/smart_api/auth/telegram.py`. Production builds never read this variable.
 
 Feature screens must wait for the design-system review gate. Keep this app small and route-level
 code-split as features arrive.

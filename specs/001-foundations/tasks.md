@@ -50,11 +50,11 @@
 - **Depends**: T-001-03, T-001-04
 
 ### T-001-05b - Build the first-launch consent UI
-- **Status**: planned
+- **Status**: done 2026-12-05
 - **Goal**: Language choice, versioned risk disclosure, three-step intro and accept flow in the Mini App.
-- **Files**: `apps/web/src/features/auth/*`.
+- **Files**: `apps/web/src/features/auth/*`, `apps/web/src/lib/api.ts`, `apps/web/src/app/router.tsx`, locale files.
 - **Acceptance**: first launch shows language, disclosure and intro; accept calls `/consent`; a reload skips consent when the current version is accepted; fa/RTL and en/LTR both pass.
-- **Test**: `apps/web/src/features/auth/*.test.tsx`
+- **Test**: `apps/web/src/features/auth/auth.test.tsx`
 - **Requirements**: FR-003, FR-110, FR-111, UX-011, UX-017
 - **Depends**: T-001-05, T-001-07, T-001-09
 

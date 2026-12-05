@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 
 import { DesignRoute } from "../design/DesignRoute";
+import { ConsentGate } from "../features/auth/ConsentGate";
 import { BacktestPage } from "./pages/BacktestPage";
 import { HomePage } from "./pages/HomePage";
 import { MorePage } from "./pages/MorePage";
@@ -12,7 +13,13 @@ export function AppRoutes() {
   return (
     <Routes>
       <Route path="/design" element={<DesignRoute />} />
-      <Route element={<Shell />}>
+      <Route
+        element={
+          <ConsentGate>
+            <Shell />
+          </ConsentGate>
+        }
+      >
         <Route index element={<HomePage />} />
         <Route path="positions" element={<PositionsPage />} />
         <Route path="strategies" element={<StrategiesPage />} />
