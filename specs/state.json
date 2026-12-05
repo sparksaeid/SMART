@@ -12,7 +12,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Create branch 001-foundations-consent from main and start T-001-05 (users, consents and first-launch flow); T-001-04 is merged.",
+  "next_action": "Continue T-001-06 (i18n bootstrap and RTL shell) on branch 001-foundations-consent; T-001-05 backend is done and its UI is T-001-05b after the design-system gate.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -46,7 +46,8 @@
       "T-001-01 done: typed Pydantic settings with fail-fast secrets, JSON structlog logging and the standard error envelope; 19 tests pass",
       "T-001-02 done: SQLAlchemy async base/session, UUID v7 ids and reversible users migration; upgrade/downgrade integration test passes",
       "T-001-03 done: Telegram initData HMAC/freshness verification, short-lived JWT and POST /api/v1/auth/telegram with user upsert; unit + integration tests pass",
-      "T-001-04 done: TenantContext/TenantScopedMixin, current-user dependency, /api/v1/me and an IDOR matrix that blocks uncovered parameterized API routes"
+      "T-001-04 done: TenantContext/TenantScopedMixin, current-user dependency, /api/v1/me and an IDOR matrix that blocks uncovered parameterized API routes",
+      "T-001-05 backend done: versioned fa/en risk-disclosure content, consents table/migration, GET+POST /api/v1/consent; first-launch UI split to T-001-05b"
     ]
   }
 }

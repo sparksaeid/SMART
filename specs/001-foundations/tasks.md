@@ -40,13 +40,23 @@
 - **Requirements**: SEC-005, NFR-003
 - **Depends**: T-001-03
 
-### T-001-05 - Add users, consents and first-launch flow
-- **Goal**: Persist profile/consent versions and expose `/me` and `/consent`.
-- **Files**: `apps/api/src/smart_api/routers/me.py`, `apps/web/src/features/auth/*`.
-- **Acceptance**: first launch shows language, disclosure, intro; consent is versioned.
-- **Test**: `tests/integration/test_consent_api.py`, `apps/web/src/features/auth/*.test.tsx`
+### T-001-05 - Add the versioned consent API
+- **Status**: backend done 2026-12-05; UI split to T-001-05b
+- **Goal**: Persist versioned risk-disclosure acceptance and expose `/consent`; `/me` already exists.
+- **Files**: `apps/api/src/smart_api/content/*`, `models/consent.py`, `repositories/consents.py`, `routers/consent.py`, migration.
+- **Acceptance**: the API returns the current fa/en text and hash, accepts a matching version/hash idempotently, rejects stale text with 409, and never shows another user's consent.
+- **Test**: `tests/unit/test_consent_content.py`, `tests/integration/test_consent_api.py`
 - **Requirements**: FR-001, FR-003, FR-110, FR-111, SEC-010
-- **Depends**: T-001-03
+- **Depends**: T-001-03, T-001-04
+
+### T-001-05b - Build the first-launch consent UI
+- **Status**: planned
+- **Goal**: Language choice, versioned risk disclosure, three-step intro and accept flow in the Mini App.
+- **Files**: `apps/web/src/features/auth/*`.
+- **Acceptance**: first launch shows language, disclosure and intro; accept calls `/consent`; a reload skips consent when the current version is accepted; fa/RTL and en/LTR both pass.
+- **Test**: `apps/web/src/features/auth/*.test.tsx`
+- **Requirements**: FR-003, FR-110, FR-111, UX-011, UX-017
+- **Depends**: T-001-05, T-001-07, T-001-09
 
 ### T-001-06 - Add i18n bootstrap and RTL shell
 - **Goal**: react-i18next with fa/en, logical CSS properties, persisted language.
