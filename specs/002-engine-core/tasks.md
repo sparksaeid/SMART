@@ -59,6 +59,7 @@
 - **Depends**: T-002-05
 
 ### T-002-07 - Add the cost model
+- **Status**: done 2026-12-05
 - **Goal**: Spread, commission, swap, slippage and contract-spec math per symbol.
 - **Files**: `packages/engine/src/smart_engine/costs.py`.
 - **Acceptance**: a known trade reproduces the hand-calculated net P&L exactly.
