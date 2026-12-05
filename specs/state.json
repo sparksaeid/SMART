@@ -12,7 +12,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Continue T-001-06 (i18n bootstrap and RTL shell) on branch 001-foundations-consent; T-001-05 backend is done and its UI is T-001-05b after the design-system gate.",
+  "next_action": "Create branch 001-foundations-i18n from main and start T-001-06 (i18n bootstrap and RTL shell); T-001-05 backend is merged and its UI remains T-001-05b after the design-system gate.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -31,8 +31,8 @@
     "telegram_commands": "/start, /app, /help set",
     "admin_telegram_ids": "pending owner numeric id",
     "github": "https://github.com/sparksaeid/SMART (private; default branch main)",
-    "pull_request": "PR #1 ecc4b9d; PR #2 e6079eb; PR #3 15a23aa; PR #4 f687a79 (all merged)",
-    "ci": "main runs 47485856893, 47488490638, 47493964773 and 47496497021 green; PR #4 run 47496311283 green (43 tests)"
+    "pull_request": "PR #1 ecc4b9d; PR #2 e6079eb; PR #3 15a23aa; PR #4 f687a79; PR #5 6e41641 (all merged)",
+    "ci": "main runs 47485856893, 47488490638, 47493964773, 47496497021 and 47498337864 green; PR #5 run 47498201055 green (46 tests)"
   },
   "evidence": {
     "phase0": [
