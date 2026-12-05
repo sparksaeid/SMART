@@ -14,6 +14,7 @@
 - **Depends**: none
 
 ### T-001-02 - Add database session, base model and Alembic
+- **Status**: done 2026-12-05
 - **Goal**: Async engine/session, naming conventions and the first reversible migration.
 - **Files**: `packages/core/src/smart_core/db.py`, `apps/api/src/smart_api/db.py`, `migrations/`.
 - **Acceptance**: `alembic upgrade head` and `downgrade base` both pass on disposable Postgres.
