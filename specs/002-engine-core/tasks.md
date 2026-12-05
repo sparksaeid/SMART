@@ -68,6 +68,7 @@
 - **Depends**: T-002-01
 
 ### T-002-08 - Add sizing, margin and lot rounding
+- **Status**: done 2026-12-05
 - **Goal**: Risk/fixed sizing modes, margin checks and step/min/max rounding (always down).
 - **Files**: `packages/engine/src/smart_engine/sizing.py`.
 - **Acceptance**: 0.013 rounds to 0.01; unfunded minimums are rejected, never raised.
