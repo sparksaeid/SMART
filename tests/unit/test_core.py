@@ -6,6 +6,7 @@ import json
 
 import pytest
 from pydantic import ValidationError
+from pydantic_settings import SettingsConfigDict
 from smart_core.config import Settings
 from smart_core.errors import AppError, ErrorCode, ErrorDetail, ErrorResponse
 from smart_core.logging import configure_logging, get_logger
@@ -13,10 +14,16 @@ from smart_core.logging import configure_logging, get_logger
 STRONG_SECRET = "x" * 32
 
 
+class IsolatedSettings(Settings):
+    """Settings that ignore the developer's .env file during unit tests."""
+
+    model_config = SettingsConfigDict(env_file=None, extra="forbid")
+
+
 def settings(**overrides: object) -> Settings:
     values: dict[str, object] = {"jwt_secret": STRONG_SECRET}
     values.update(overrides)
-    return Settings.model_validate(values)
+    return IsolatedSettings.model_validate(values)
 
 
 def test_dev_defaults_are_explicit() -> None:
@@ -29,7 +36,7 @@ def test_dev_defaults_are_explicit() -> None:
 
 def test_short_jwt_secret_is_rejected() -> None:
     with pytest.raises(ValidationError, match="JWT_SECRET"):
-        Settings.model_validate({"jwt_secret": "too-short"})
+        IsolatedSettings.model_validate({"jwt_secret": "too-short"})
 
 
 def test_comma_separated_values_are_parsed() -> None:
@@ -45,9 +52,9 @@ def test_comma_separated_values_are_parsed() -> None:
 
 def test_production_requires_credential_key() -> None:
     with pytest.raises(ValidationError, match="CREDENTIAL_MASTER_KEY"):
-        Settings.model_validate({"app_env": "prod", "jwt_secret": STRONG_SECRET})
+        IsolatedSettings.model_validate({"app_env": "prod", "jwt_secret": STRONG_SECRET})
 
-    config = Settings.model_validate(
+    config = IsolatedSettings.model_validate(
         {
             "app_env": "prod",
             "jwt_secret": STRONG_SECRET,
@@ -59,7 +66,7 @@ def test_production_requires_credential_key() -> None:
 
 def test_unknown_setting_is_rejected() -> None:
     with pytest.raises(ValidationError):
-        Settings.model_validate({"jwt_secret": STRONG_SECRET, "unexpected": "value"})
+        IsolatedSettings.model_validate({"jwt_secret": STRONG_SECRET, "unexpected": "value"})
 
 
 def test_error_envelope_shape() -> None:

@@ -12,7 +12,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Create branch 001-foundations-db from main and start T-001-02 (DB session, base model and Alembic); T-001-01 is merged.",
+  "next_action": "Continue T-001-03 (Telegram initData verification and JWT) on branch 001-foundations-db; T-001-02 is done.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -43,7 +43,8 @@
       "Gates: ruff, format, mypy, pytest (11 passed), pip-audit clean; see docs/verification/p0.md"
     ],
     "p1": [
-      "T-001-01 done: typed Pydantic settings with fail-fast secrets, JSON structlog logging and the standard error envelope; 19 tests pass"
+      "T-001-01 done: typed Pydantic settings with fail-fast secrets, JSON structlog logging and the standard error envelope; 19 tests pass",
+      "T-001-02 done: SQLAlchemy async base/session, UUID v7 ids and reversible users migration; upgrade/downgrade integration test passes"
     ]
   }
 }
