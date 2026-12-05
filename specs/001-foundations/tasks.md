@@ -23,6 +23,7 @@
 - **Depends**: T-001-01
 
 ### T-001-03 - Implement Telegram initData verification and JWT
+- **Status**: done 2026-12-05
 - **Goal**: Verify signed initData, reject stale/forged data, upsert the user, issue JWT.
 - **Files**: `apps/api/src/smart_api/auth/{telegram,jwt}.py`, `apps/api/src/smart_api/routers/auth.py`.
 - **Acceptance**: valid fixture gets a 15-min token; tampered/old data gets 401; no user is created.

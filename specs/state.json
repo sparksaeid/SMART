@@ -12,7 +12,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Create branch 001-foundations-auth from main and start T-001-03 (Telegram initData verification and JWT); T-001-02 is merged.",
+  "next_action": "After the T-001-03 PR merges, create a new branch for T-001-04 (tenant-scoped repositories and IDOR matrix).",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -44,7 +44,8 @@
     ],
     "p1": [
       "T-001-01 done: typed Pydantic settings with fail-fast secrets, JSON structlog logging and the standard error envelope; 19 tests pass",
-      "T-001-02 done: SQLAlchemy async base/session, UUID v7 ids and reversible users migration; upgrade/downgrade integration test passes"
+      "T-001-02 done: SQLAlchemy async base/session, UUID v7 ids and reversible users migration; upgrade/downgrade integration test passes",
+      "T-001-03 done: Telegram initData HMAC/freshness verification, short-lived JWT and POST /api/v1/auth/telegram with user upsert; unit + integration tests pass"
     ]
   }
 }
