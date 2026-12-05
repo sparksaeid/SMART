@@ -18,8 +18,9 @@ npm run format:check
 
 - i18n bootstrap (fa/en), runtime language switch, persisted preference
 - RTL/LTR direction flip and locale-aware number/date formatting
-- Minimal foundation screen only; design tokens/components (T-001-07) and the Mini App shell
-  (T-001-09) come next.
+- SRS design tokens, Tailwind mapping, self-hosted Inter/Vazirmatn, dark/light themes
+- Base primitives and a `/design` showcase route
+- The Mini App shell (T-001-09) and feature screens come next.
 
 Feature screens must wait for the design-system review gate. Keep this app small and route-level
 code-split as features arrive.

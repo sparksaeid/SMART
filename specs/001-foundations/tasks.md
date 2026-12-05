@@ -68,10 +68,11 @@
 - **Depends**: T-001-01
 
 ### T-001-07 - Build design tokens and base components
+- **Status**: done 2026-12-05; visual screenshot matrix remains in T-DS-14
 - **Goal**: SRS 16.8 tokens, typography, dark/light themes and the primitive component set.
-- **Files**: `apps/web/src/design/tokens.css`, `apps/web/src/design/primitives/*`, `apps/web/src/design/DesignRoute.tsx`.
+- **Files**: `apps/web/src/design/tokens.css`, `apps/web/src/design/primitives/*`, `apps/web/src/design/DesignRoute.tsx`, `apps/web/tailwind.config.ts`, `apps/web/src/styles/tailwind.css`.
 - **Acceptance**: every base component renders in dark/light x fa/en at 360/430 px.
-- **Test**: `apps/web/src/design/*.test.tsx`, `docs/design/README.md`
+- **Test**: `apps/web/src/design/DesignRoute.test.tsx`, `apps/web/src/app/i18n.test.tsx`, `docs/design/README.md`
 - **Requirements**: UX-001, UX-002, UX-003, UX-005
 - **Depends**: T-001-06
 

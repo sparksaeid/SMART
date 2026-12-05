@@ -1,0 +1,102 @@
+/* Smart design tokens - SRS 16.8. Dark is the default; light is the polished override. */
+:root {
+  --color-bg: #0a0d14;
+  --color-surface-1: #111623;
+  --color-surface-2: #181f30;
+  --color-surface-3: #212a40;
+  --color-border: rgba(255, 255, 255, 0.07);
+  --color-text-1: #f2f5fb;
+  --color-text-2: #a5b0c5;
+  --color-text-3: #6c7890;
+  --color-accent: #2f7bff;
+  --color-accent-soft: rgba(47, 123, 255, 0.14);
+  --color-positive: #21c48a;
+  --color-positive-soft: rgba(33, 196, 138, 0.14);
+  --color-negative: #ff5a6a;
+  --color-negative-soft: rgba(255, 90, 106, 0.14);
+  --color-warning: #ffb020;
+  --color-warning-soft: rgba(255, 176, 32, 0.14);
+  --color-info: #46c2ff;
+  --color-info-soft: rgba(70, 194, 255, 0.14);
+  --color-chart-1: #2f7bff;
+  --color-chart-2: #21c48a;
+  --color-chart-3: #ffb020;
+  --color-chart-4: #ff5a6a;
+  --color-chart-5: #8b9bff;
+  --color-chart-6: #46c2ff;
+  --color-sheet-backdrop: rgba(0, 0, 0, 0.4);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --radius-chip: 999px;
+  --radius-button: 14px;
+  --radius-card: 20px;
+  --radius-input: 14px;
+  --radius-sheet: 28px;
+
+  --shadow-sheet: 0 -8px 40px rgba(0, 0, 0, 0.5);
+  --blur-sheet: 20px;
+
+  --duration-tap: 120ms;
+  --duration-small: 200ms;
+  --duration-screen: 300ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --z-header: 10;
+  --z-sheet: 40;
+  --z-toast: 50;
+
+  --font-sans: "Inter Variable", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-fa: "Vazirmatn Variable", "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --text-large-title: 32px;
+  --leading-large-title: 38px;
+  --weight-large-title: 700;
+  --text-title: 22px;
+  --leading-title: 28px;
+  --weight-title: 650;
+  --text-headline: 17px;
+  --leading-headline: 22px;
+  --weight-headline: 600;
+  --text-body: 15px;
+  --leading-body: 22px;
+  --weight-body: 400;
+  --text-caption: 12px;
+  --leading-caption: 16px;
+  --weight-caption: 500;
+  --text-number-hero: 40px;
+  --leading-number-hero: 44px;
+  --weight-number-hero: 650;
+  --text-number-md: 20px;
+  --leading-number-md: 24px;
+  --weight-number-md: 600;
+}
+
+[data-theme="light"] {
+  --color-bg: #f3f5f9;
+  --color-surface-1: #ffffff;
+  --color-surface-2: #f7f9fc;
+  --color-surface-3: #eceff5;
+  --color-border: rgba(10, 20, 40, 0.08);
+  --color-text-1: #0c1220;
+  --color-text-2: #4a566c;
+  --color-text-3: #7c879b;
+  --color-accent: #1f6bee;
+  --color-accent-soft: rgba(31, 107, 238, 0.1);
+  --color-positive: #12a672;
+  --color-positive-soft: rgba(18, 166, 114, 0.1);
+  --color-negative: #e5384a;
+  --color-negative-soft: rgba(229, 56, 74, 0.1);
+  --color-warning: #d9910a;
+  --color-warning-soft: rgba(217, 145, 10, 0.1);
+  --color-info: #1a9fe0;
+  --color-info-soft: rgba(26, 159, 224, 0.1);
+  --color-sheet-backdrop: rgba(10, 20, 40, 0.28);
+}
