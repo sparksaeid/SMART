@@ -77,8 +77,9 @@
 - **Depends**: T-001-06
 
 ### T-001-08 - Add motion, skeletons and state components
+- **Status**: done 2026-12-05
 - **Goal**: Motion tokens, skeletons, empty/error/offline states and reduced-motion support.
-- **Files**: `apps/web/src/design/{motion.ts,Skeleton.tsx,EmptyState.tsx,StateView.tsx}`.
+- **Files**: `apps/web/src/design/{motion.ts,Skeleton.tsx,EmptyState.tsx,StateView.tsx}`, `apps/web/src/design/states.test.tsx`, `apps/web/src/design/DesignRoute.tsx`.
 - **Acceptance**: reduced-motion disables non-essential animation; all states are designed.
 - **Test**: `apps/web/src/design/states.test.tsx`
 - **Requirements**: UX-006, UX-007, UX-008, UX-009

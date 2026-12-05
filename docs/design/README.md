@@ -18,6 +18,18 @@ until the review is complete.
    screenshot tooling task runs. This repository currently records the checklist and component
    coverage; screenshots are not fabricated.
 
+## Captured screenshots (2026-12-05)
+
+Desktop full-page captures from the running `/design` route via the in-app browser:
+
+- [Dark / English](screenshots/design-dark-en.png)
+- [Light / English](screenshots/design-light-en.png)
+- [Light / Persian](screenshots/design-light-fa.png)
+- [Dark / Persian](screenshots/design-dark-fa.png)
+
+The required **360 px and 430 px mobile matrix** is still owned by T-DS-14/T-I18N-06; these
+desktop captures are not a substitute and no mobile screenshot is claimed.
+
 ## Source of truth
 
 - SRS 16.8 tokens are authoritative; `apps/web/src/design/tokens.css` mirrors them.
