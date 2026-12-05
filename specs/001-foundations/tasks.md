@@ -131,8 +131,9 @@
 - **Depends**: T-001-04
 
 ### T-001-14 - Add rate limits, headers and the P1 evidence gate
+- **Status**: done 2026-12-05
 - **Goal**: Redis-backed limits, CORS/security headers and a recorded P1 walkthrough.
-- **Files**: `apps/api/src/smart_api/middleware/*`, `docs/verification/p1.md`.
+- **Files**: `apps/api/src/smart_api/middleware/*`, `apps/api/src/smart_api/main.py`, `packages/core/src/smart_core/config.py`, `.env.example`, `compose.yaml`, `docs/verification/p1.md`.
 - **Acceptance**: limits return 429 with Retry-After; headers pass a scan; evidence is recorded.
 - **Test**: `tests/integration/test_rate_limits.py`
 - **Requirements**: SEC-006, SEC-007, NFR-004

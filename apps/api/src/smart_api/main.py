@@ -10,12 +10,17 @@ from uuid import uuid4
 from fastapi import FastAPI, Request
 from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response
+from redis.asyncio import Redis
 from smart_core.config import Settings, get_settings
 from smart_core.errors import AppError, ErrorDetail, ErrorResponse
 from smart_core.logging import configure_logging
+from sqlalchemy import text
 
 from smart_api.db import create_engine, create_session_factory
+from smart_api.middleware.rate_limit import RateLimitMiddleware
+from smart_api.middleware.security import SecurityHeadersMiddleware
 from smart_api.routers.auth import router as auth_router
 from smart_api.routers.consent import router as consent_router
 from smart_api.routers.me import router as me_router
@@ -29,9 +34,12 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     engine = create_engine(settings)
     app.state.engine = engine
     app.state.session_factory = create_session_factory(engine)
+    redis = Redis.from_url(settings.redis_url, decode_responses=True)
+    app.state.redis = redis
     try:
         yield
     finally:
+        await redis.aclose()
         await engine.dispose()
 
 
@@ -93,6 +101,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_exception_handler(AppError, _app_error_handler)
     app.add_exception_handler(RequestValidationError, _validation_error_handler)
 
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=list(resolved.cors_origin_list),
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+        max_age=600,
+    )
+    app.add_middleware(RateLimitMiddleware, settings=resolved)
+    app.add_middleware(SecurityHeadersMiddleware)
+
     @app.middleware("http")
     async def request_id_middleware(
         request: Request,
@@ -116,5 +135,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.get("/healthz", tags=["ops"])
     async def healthz() -> dict[str, str]:
         return {"status": "ok", "version": "1.0.0"}
+
+    @app.get("/readyz", tags=["ops"])
+    async def readyz(request: Request) -> Response:
+        try:
+            async with request.app.state.session_factory() as session:
+                await session.execute(text("SELECT 1"))
+        except Exception:
+            return JSONResponse(status_code=503, content={"status": "not_ready"})
+        return JSONResponse(content={"status": "ready"})
 
     return app
