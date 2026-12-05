@@ -95,6 +95,7 @@
 - **Depends**: T-002-04, T-002-09
 
 ### T-002-11 - Add property, golden and parity harnesses
+- **Status**: done 2026-12-05
 - **Goal**: Hypothesis invariants, a stored golden fixture and a replay-vs-backtest harness.
 - **Files**: `tests/property/test_engine_invariants.py`, `tests/parity/test_replay_parity.py`.
 - **Acceptance**: invariants hold for 10k generated cases; parity fixture has zero diffs.
