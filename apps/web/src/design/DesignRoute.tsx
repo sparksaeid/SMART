@@ -20,6 +20,7 @@ import { Select } from "./primitives/Select";
 import { Slider } from "./primitives/Slider";
 import { Switch } from "./primitives/Switch";
 import { Tabs } from "./primitives/Tabs";
+import { StateView, type ViewState } from "./StateView";
 
 const SYMBOLS = ["EURUSD", "XAUUSD"];
 
@@ -45,6 +46,7 @@ export function DesignRoute() {
   const [tab, setTab] = useState("overview");
   const [period, setPeriod] = useState("1W");
   const [symbol, setSymbol] = useState(SYMBOLS[0]);
+  const [viewState, setViewState] = useState<ViewState>("empty");
 
   useDirection(language);
 
@@ -190,6 +192,32 @@ export function DesignRoute() {
           <h2 className="text-headline text-ink-1">{t("design.progress")}</h2>
           <div className="mt-4">
             <ProgressRing value={64} label={t("design.progressLabel")} />
+          </div>
+        </Card>
+
+        <Card>
+          <h2 className="text-headline text-ink-1">{t("design.states")}</h2>
+          <div className="mt-4">
+            <Segmented
+              label={t("design.state")}
+              value={viewState}
+              onChange={(value) => setViewState(value as ViewState)}
+              options={[
+                { value: "loading", label: t("design.loading") },
+                { value: "empty", label: t("design.empty") },
+                { value: "error", label: t("design.error") },
+                { value: "offline", label: t("design.offline") },
+              ]}
+            />
+          </div>
+          <div className="mt-4 overflow-hidden rounded-card border border-line">
+            <StateView
+              state={viewState}
+              title={t(`design.stateTitles.${viewState}`)}
+              description={t("design.stateBody")}
+              actionLabel={t("design.retry")}
+              onAction={() => setViewState("loading")}
+            />
           </div>
         </Card>
 

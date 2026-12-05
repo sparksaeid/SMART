@@ -53,6 +53,23 @@
     "bannerBody": "Orders are simulated until live eligibility is confirmed.",
     "progress": "Progress",
     "progressLabel": "Backtest progress",
+    "states": "States",
+    "state": "State",
+    "loading": "Loading",
+    "empty": "Empty",
+    "error": "Error",
+    "offline": "Offline",
+    "maintenance": "Maintenance",
+    "stateTitles": {
+      "loading": "Loading data",
+      "empty": "Nothing here yet",
+      "error": "Something went wrong",
+      "offline": "You are offline",
+      "maintenance": "Under maintenance",
+      "forbidden": "Access denied"
+    },
+    "stateBody": "Designed states keep the screen useful instead of blank.",
+    "retry": "Try again",
     "list": "List rows",
     "listTitle": "EURUSD long",
     "listSubtitle": "0.10 lot · +$12.40"
