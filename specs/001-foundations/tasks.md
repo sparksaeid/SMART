@@ -95,8 +95,9 @@
 - **Depends**: T-001-07
 
 ### T-001-10 - Wire the Telegram bot entry point
+- **Status**: done 2026-12-05
 - **Goal**: `/start`, `/app`, `/help`, localized greeting, menu button and deep links.
-- **Files**: `apps/bot/src/smart_bot/{main,handlers,keyboards}.py`, `apps/bot/pyproject.toml`.
+- **Files**: `apps/bot/src/smart_bot/{main,handlers,keyboards,i18n}.py`, `apps/bot/pyproject.toml`.
 - **Acceptance**: a signed test update gets a localized reply with a `startapp` button.
 - **Test**: `tests/integration/test_bot_start.py`
 - **Requirements**: FR-001, FR-121
