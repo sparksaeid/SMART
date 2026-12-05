@@ -5,10 +5,11 @@ from __future__ import annotations
 from typing import Annotated, Literal
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Request
 from smart_core.errors import AppError, ErrorCode
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from smart_api.audit import write_audit
 from smart_api.auth.dependencies import get_current_user, get_tenant_context
 from smart_api.deps import get_session
 from smart_api.models.user import User
@@ -57,6 +58,7 @@ async def get_settings(
 @router.patch("", response_model=SettingsResponse)
 async def update_settings(
     payload: SettingsUpdate,
+    request: Request,
     user: Annotated[User, Depends(get_current_user)],
     tenant: Annotated[TenantContext, Depends(get_tenant_context)],
     session: Annotated[AsyncSession, Depends(get_session)],
@@ -82,6 +84,15 @@ async def update_settings(
     if payload.number_format is not None:
         settings.number_format = payload.number_format
 
+    await write_audit(
+        session,
+        actor_id=user.id,
+        action="settings.updated",
+        entity="user",
+        entity_id=str(user.id),
+        diff=payload.model_dump(exclude_unset=True),
+        request=request,
+    )
     await session.commit()
     await session.refresh(user)
     await session.refresh(settings)

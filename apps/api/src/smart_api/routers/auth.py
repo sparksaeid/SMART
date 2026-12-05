@@ -10,6 +10,7 @@ from smart_core.config import Settings
 from smart_core.errors import AppError, ErrorCode
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from smart_api.audit import write_audit
 from smart_api.auth.jwt import create_access_token
 from smart_api.auth.telegram import InitDataError, verify_init_data
 from smart_api.deps import get_session
@@ -54,6 +55,17 @@ async def telegram_auth(
     user = await UserRepository(session).upsert_telegram_user(identity, settings.admin_ids)
     if user.status != "active" or user.deleted_at is not None:
         raise AppError(ErrorCode.FORBIDDEN, "Account is not active", status_code=403)
+
+    await write_audit(
+        session,
+        actor_id=user.id,
+        action="auth.login",
+        entity="user",
+        entity_id=str(user.id),
+        diff={"telegram_id": user.telegram_id},
+        request=request,
+    )
+    await session.commit()
 
     token = create_access_token(
         user.id,

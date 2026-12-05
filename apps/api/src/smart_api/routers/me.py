@@ -5,10 +5,11 @@ from __future__ import annotations
 import json
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, Response
+from fastapi import APIRouter, Depends, Request, Response
 from pydantic import BaseModel
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from smart_api.audit import write_audit
 from smart_api.auth.dependencies import get_current_user
 from smart_api.deps import get_session
 from smart_api.models.user import User
@@ -36,10 +37,21 @@ async def get_me(
 @router.post("/export")
 async def export_me(
     payload: ExportRequest,
+    request: Request,
     user: Annotated[User, Depends(get_current_user)],
     session: Annotated[AsyncSession, Depends(get_session)],
 ) -> Response:
     data = await export_data(session, user)
+    await write_audit(
+        session,
+        actor_id=user.id,
+        action="account.exported",
+        entity="user",
+        entity_id=str(user.id),
+        diff={"format": payload.format},
+        request=request,
+    )
+    await session.commit()
     if payload.format == "csv":
         return Response(
             content=export_csv(data),
@@ -56,9 +68,19 @@ async def export_me(
 @router.delete("", status_code=204)
 async def delete_me(
     payload: DeleteAccountRequest,
+    request: Request,
     user: Annotated[User, Depends(get_current_user)],
     session: Annotated[AsyncSession, Depends(get_session)],
 ) -> Response:
     del payload
     await delete_account(session, user)
+    await write_audit(
+        session,
+        actor_id=user.id,
+        action="account.deleted",
+        entity="user",
+        entity_id=str(user.id),
+        request=request,
+    )
+    await session.commit()
     return Response(status_code=204)

@@ -9,6 +9,7 @@ import json
 import os
 import time
 from urllib.parse import urlencode
+from uuid import UUID
 
 import pytest
 from alembic import command
@@ -75,6 +76,19 @@ async def _delete_users(url: str, telegram_ids: list[int]) -> None:
                     text("DELETE FROM users WHERE telegram_id = :telegram_id"),
                     {"telegram_id": telegram_id},
                 )
+    finally:
+        await engine.dispose()
+
+
+async def _audit_actions(url: str, actor_id: str) -> set[str]:
+    engine = create_async_engine(url, poolclass=NullPool)
+    try:
+        async with engine.connect() as connection:
+            result = await connection.execute(
+                text("SELECT DISTINCT action FROM audit_log WHERE actor_id = :actor_id"),
+                {"actor_id": UUID(actor_id)},
+            )
+            return {str(row.action) for row in result}
     finally:
         await engine.dispose()
 
@@ -164,6 +178,9 @@ def test_telegram_auth_flow() -> None:
             health = client.get("/healthz")
             assert health.status_code == 200
             assert health.json()["status"] == "ok"
+
+            actions = asyncio.run(_audit_actions(url, body["user"]["id"]))
+            assert "auth.login" in actions
     finally:
         asyncio.run(_delete_users(url, TEST_IDS))
 

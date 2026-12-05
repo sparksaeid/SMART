@@ -9,6 +9,8 @@ from typing import cast
 import structlog
 from structlog.typing import FilteringBoundLogger, Processor
 
+from smart_core.scrub import scrub_processor
+
 _LEVELS = {
     "CRITICAL": logging.CRITICAL,
     "ERROR": logging.ERROR,
@@ -27,6 +29,8 @@ def configure_logging(level: str = "INFO", *, json_logs: bool = True) -> None:
         structlog.contextvars.merge_contextvars,
         structlog.processors.add_log_level,
         structlog.processors.TimeStamper(fmt="iso", utc=True),
+        structlog.processors.format_exc_info,
+        scrub_processor,
     ]
     processors.append(
         structlog.processors.JSONRenderer()
