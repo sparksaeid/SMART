@@ -5,6 +5,7 @@
 **Rule**: one task at a time; tests first for schema, strategy logic and publishing.
 
 ### T-003-01 - Define the strategy SDK contract
+- **Status**: done 2026-12-05
 - **Goal**: `Strategy`, `Context`, `Intent` union, params base, state and migrate hooks.
 - **Files**: `packages/strategy_sdk/src/smart_strategy_sdk/{strategy,context,intents,params}.py`.
 - **Acceptance**: a dummy strategy implements the contract; mypy strict passes; no I/O imports.

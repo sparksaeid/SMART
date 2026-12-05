@@ -1359,6 +1359,16 @@ source = { editable = "packages/strategies" }
 name = "smart-strategy-sdk"
 version = "1.0.0"
 source = { editable = "packages/strategy_sdk" }
+dependencies = [
+    { name = "smart-core" },
+    { name = "smart-engine" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "smart-core", editable = "packages/core" },
+    { name = "smart-engine", editable = "packages/engine" },
+]
 
 [[package]]
 name = "smart-worker"

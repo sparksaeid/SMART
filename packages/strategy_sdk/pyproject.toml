@@ -3,7 +3,11 @@ name = "smart-strategy-sdk"
 version = "1.0.0"
 description = "Public strategy authoring contracts."
 requires-python = ">=3.12,<3.13"
-dependencies = []
+dependencies = ["smart-core", "smart-engine"]
+
+[tool.uv.sources]
+smart-core = { workspace = true }
+smart-engine = { workspace = true }
 
 [build-system]
 requires = ["hatchling>=1.27"]
