@@ -56,6 +56,9 @@ All user tables carry `user_id`; migrations are reversible. UUID v7 is generated
 
 Error envelope: `{"error":{"code","message","details","request_id"}}`.
 
+The consent API is T-001-05; the first-launch UI is split into T-001-05b and starts only
+after the design-system review gate (T-001-07) and the Mini App shell (T-001-09).
+
 ## Frontend structure
 
 ```
