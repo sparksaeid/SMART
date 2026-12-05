@@ -12,7 +12,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "After the T-001-04 PR merges, create a new branch for T-001-05 (users, consents and first-launch flow).",
+  "next_action": "Create branch 001-foundations-consent from main and start T-001-05 (users, consents and first-launch flow); T-001-04 is merged.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -31,8 +31,8 @@
     "telegram_commands": "/start, /app, /help set",
     "admin_telegram_ids": "pending owner numeric id",
     "github": "https://github.com/sparksaeid/SMART (private; default branch main)",
-    "pull_request": "PR #1 merged (ecc4b9d); PR #2 merged (e6079eb); PR #3 merged (15a23aa)",
-    "ci": "main runs 47485856893, 47488490638 and 47493964773 green; PR #3 run 47493793490 green (39 tests)"
+    "pull_request": "PR #1 ecc4b9d; PR #2 e6079eb; PR #3 15a23aa; PR #4 f687a79 (all merged)",
+    "ci": "main runs 47485856893, 47488490638, 47493964773 and 47496497021 green; PR #4 run 47496311283 green (43 tests)"
   },
   "evidence": {
     "phase0": [
