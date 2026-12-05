@@ -14,6 +14,7 @@
 - **Depends**: none
 
 ### T-002-02 - Implement the explicit clocks
+- **Status**: done 2026-12-05
 - **Goal**: `SimClock` and `LiveClock` protocols with deterministic advancement.
 - **Files**: `packages/engine/src/smart_engine/clock.py`.
 - **Acceptance**: no engine code reads wall time; a test clock can jump gaps and weekends.
