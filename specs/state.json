@@ -12,7 +12,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Create branch 001-foundations-bot from main and start T-001-10 (Telegram bot entry point); T-001-09 is merged.",
+  "next_action": "After the T-001-10 PR merges, create branch 001-foundations-notifications from main and start T-001-11 (notification center and preferences).",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -51,7 +51,8 @@
       "T-001-06 done: Vite/React/TS foundation, react-i18next fa/en, RTL/LTR switch, locale number/date formatting, key-parity script and frontend CI; npm audit clean",
       "T-001-07 done: SRS 16.8 tokens, Tailwind mapping, self-hosted Inter/Vazirmatn, dark/light theme, 15 base primitives and /design showcase; 7 frontend tests pass; desktop dark/light x fa/en screenshots stored",
       "T-001-08 done: motion tokens/reduced-motion, skeletons, empty/error/offline/maintenance/forbidden states and /design state selector; 13 frontend tests pass",
-      "T-001-09 done: React Router shell, 5-tab navigation, 5 designed pages, Telegram BackButton/haptics and deep links; 16 frontend tests pass; shell dark/fa screenshots stored"
+      "T-001-09 done: React Router shell, 5-tab navigation, 5 designed pages, Telegram BackButton/haptics and deep links; 16 frontend tests pass; shell dark/fa screenshots stored",
+      "T-001-10 done: aiogram 3 bot with localized /start /app /help, WebApp entry button, menu button and commands; 3 bot tests pass"
     ]
   }
 }
