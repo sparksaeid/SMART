@@ -23,13 +23,14 @@
   "owner_decisions": {
     "live_trading": "approved 2026-12-05",
     "metaapi": "not used in 1.0.0; VPS + self-hosted Wine MT5 terminals only (2026-12-05)",
-    "github": "private remote authorized 2026-12-05; CLI authentication pending",
+    "github": "private repo created 2026-12-05; old SMART repo deleted by owner request; local SMART 2 untouched",
     "domain": "owner will buy a .ir domain and point its A record to 185.110.189.121; pending"
   },
   "environment": {
     "telegram_bot": "@s_m_a_r_t_trader_bot (getMe verified 2026-12-05; token only in ignored .env)",
     "telegram_commands": "/start, /app, /help set",
-    "admin_telegram_ids": "pending owner numeric id"
+    "admin_telegram_ids": "pending owner numeric id",
+    "github": "https://github.com/sparksaeid/SMART (private; default branch main)"
   },
   "evidence": {
     "phase0": [
