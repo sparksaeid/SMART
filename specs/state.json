@@ -13,7 +13,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "After the T-002-01 PR merges, create branch 002-engine-clock from main and start T-002-02 (explicit clocks).",
+  "next_action": "Create branch 002-engine-clock from main and start T-002-02 (explicit clocks); T-002-01 is merged.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -32,8 +32,8 @@
     "telegram_commands": "/start, /app, /help set",
     "admin_telegram_ids": "pending owner numeric id",
     "github": "https://github.com/sparksaeid/SMART (private; default branch main)",
-    "pull_request": "PR #1 ecc4b9d; PR #2 e6079eb; PR #3 15a23aa; PR #4 f687a79; PR #5 6e41641; PR #6 c317212; PR #7 3492e4b; PR #8 e7c582e; PR #9 d218b4e; PR #10 45ffe9e; PR #11 576b1e9; PR #12 fa75753; PR #13 fe48535; PR #14 bddc085; PR #15 c3bd8b6 (all merged)",
-    "ci": "main runs 47485856893, 47488490638, 47493964773, 47496497021, 47498337864, 47509868495, 47528623234, 47534835142, 47538313185, 47539264829, 47547873686, 47551459730, 47554955080, 47556469529 and 47557691285 green; PR #15 run 47557525181 green (68 Python + 3 skipped + 38 frontend tests; local services added the 3 rate-limit tests)"
+    "pull_request": "PR #1 ecc4b9d; PR #2 e6079eb; PR #3 15a23aa; PR #4 f687a79; PR #5 6e41641; PR #6 c317212; PR #7 3492e4b; PR #8 e7c582e; PR #9 d218b4e; PR #10 45ffe9e; PR #11 576b1e9; PR #12 fa75753; PR #13 fe48535; PR #14 bddc085; PR #15 c3bd8b6; PR #16 f1c9956 (all merged)",
+    "ci": "main runs 47485856893, 47488490638, 47493964773, 47496497021, 47498337864, 47509868495, 47528623234, 47534835142, 47538313185, 47539264829, 47547873686, 47551459730, 47554955080, 47556469529, 47557691285 and 47558473686 green; PR #16 run 47558332993 green (76 Python + 3 skipped + 38 frontend tests; 79 backend tests locally with services)"
   },
   "evidence": {
     "phase0": [
@@ -61,7 +61,7 @@
       "T-001-14 done: Redis fixed-window limits (auth/read/write), CORS, security headers, /readyz and the P1 gate walkthrough; 71 backend tests + 38 frontend tests; 429 Retry-After and header/CORS evidence recorded; PR #15 merged at c3bd8b6; P1 complete"
     ],
     "p2": [
-      "T-002-01 done: centralized Decimal money policy, frozen Candle/Timeframe/SymbolSpec/Order/Fill/Position/AccountSnapshot types and 8 unit tests"
+      "T-002-01 done: centralized Decimal money policy, frozen Candle/Timeframe/SymbolSpec/Order/Fill/Position/AccountSnapshot types and 8 unit tests; PR #16 merged at f1c9956"
     ]
   }
 }
