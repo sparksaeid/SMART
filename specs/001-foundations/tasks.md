@@ -32,6 +32,7 @@
 - **Depends**: T-001-02
 
 ### T-001-04 - Add tenant-scoped repositories and IDOR matrix
+- **Status**: done 2026-12-05
 - **Goal**: Every repository requires a tenant context; prove cross-tenant denial.
 - **Files**: `apps/api/src/smart_api/repositories/base.py`, `tests/security/test_tenant_isolation.py`.
 - **Acceptance**: a user cannot read/update another user's row through any endpoint.

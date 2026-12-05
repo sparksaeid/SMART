@@ -2,38 +2,25 @@
 
 from __future__ import annotations
 
-from collections.abc import AsyncIterator
 from typing import Annotated, Literal
-from uuid import UUID
 
 from fastapi import APIRouter, Depends, Request
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, Field
 from smart_core.config import Settings
 from smart_core.errors import AppError, ErrorCode
-from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from smart_api.auth.jwt import create_access_token
 from smart_api.auth.telegram import InitDataError, verify_init_data
+from smart_api.deps import get_session
 from smart_api.repositories.users import UserRepository
+from smart_api.schemas.user import AuthUser
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
 
 class TelegramAuthRequest(BaseModel):
     init_data: str = Field(min_length=1, max_length=8_192)
-
-
-class AuthUser(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-
-    id: UUID
-    telegram_id: int
-    username: str | None
-    language: str
-    timezone: str
-    theme: str
-    role: str
-    plan: str
 
 
 class TokenResponse(BaseModel):
@@ -43,17 +30,11 @@ class TokenResponse(BaseModel):
     user: AuthUser
 
 
-async def _session(request: Request) -> AsyncIterator[AsyncSession]:
-    factory: async_sessionmaker[AsyncSession] = request.app.state.session_factory
-    async with factory() as session:
-        yield session
-
-
 @router.post("/telegram", response_model=TokenResponse)
 async def telegram_auth(
     payload: TelegramAuthRequest,
     request: Request,
-    session: Annotated[AsyncSession, Depends(_session)],
+    session: Annotated[AsyncSession, Depends(get_session)],
 ) -> TokenResponse:
     settings: Settings = request.app.state.settings
     try:
