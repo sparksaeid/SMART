@@ -73,5 +73,46 @@
     "list": "List rows",
     "listTitle": "EURUSD long",
     "listSubtitle": "0.10 lot · +$12.40"
+  },
+  "shell": {
+    "navigation": "Primary navigation",
+    "back": "Back",
+    "soon": "Soon",
+    "tabs": {
+      "home": "Home",
+      "positions": "Positions",
+      "strategies": "Strategies",
+      "backtest": "Backtest",
+      "more": "More"
+    },
+    "equity": "Total equity",
+    "noAccount": "No account",
+    "homeEmptyBody": "Connect an MT5 account to see equity, positions and strategy activity.",
+    "connectAccount": "Connect account",
+    "newBacktest": "New backtest",
+    "exploreStrategies": "Strategies",
+    "noPositions": "No open positions",
+    "noPositionsBody": "Positions will appear here after an account and strategy are active.",
+    "openPositions": "Open positions",
+    "positionsEmpty": "No positions yet",
+    "positionsEmptyBody": "Connect an account and start a strategy to see live positions.",
+    "strategiesEmpty": "No strategies yet",
+    "strategiesEmptyBody": "The strategy catalog arrives with the next product phase.",
+    "backHome": "Back to home",
+    "backtestEmpty": "No backtests yet",
+    "backtestEmptyBody": "Run a backtest from a strategy to see results here.",
+    "openStrategies": "Open strategies",
+    "more": {
+      "accounts": "Accounts",
+      "accountsHint": "Connect and monitor MT5 accounts",
+      "news": "News",
+      "newsHint": "Economic calendar and filters",
+      "sessions": "Sessions",
+      "sessionsHint": "Trading windows and timezones",
+      "settings": "Settings",
+      "settingsHint": "Language, theme and notifications",
+      "help": "Help",
+      "helpHint": "FAQ and glossary"
+    }
   }
 }

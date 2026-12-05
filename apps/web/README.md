@@ -21,7 +21,9 @@ npm run format:check
 - SRS design tokens, Tailwind mapping, self-hosted Inter/Vazirmatn, dark/light themes
 - Base primitives and a `/design` showcase route
 - Motion tokens, shaped skeletons, empty/error/offline states and reduced-motion support
-- The Mini App shell (T-001-09) and feature screens come next.
+- React Router shell with five tabs, deep links, Telegram BackButton/haptics and designed empty pages
+
+Feature screens come next; the `/design` review route remains available.
 
 Feature screens must wait for the design-system review gate. Keep this app small and route-level
 code-split as features arrive.

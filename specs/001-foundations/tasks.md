@@ -86,10 +86,11 @@
 - **Depends**: T-001-07
 
 ### T-001-09 - Build the Mini App shell and tab bar
+- **Status**: done 2026-12-05
 - **Goal**: Router, 5-tab navigation, Telegram MainButton/BackButton, deep-link params.
-- **Files**: `apps/web/src/app/{router.tsx,Shell.tsx,TabBar.tsx}`, `apps/web/src/lib/telegram.ts`.
+- **Files**: `apps/web/src/app/{router.tsx,Shell.tsx,TabBar.tsx,pages/*}`, `apps/web/src/lib/telegram.ts`.
 - **Acceptance**: all tabs render; deep links land on the right route; back button works.
-- **Test**: `apps/web/src/app/shell.test.tsx`
+- **Test**: `apps/web/src/app/shell.test.tsx`, `apps/web/src/app/i18n.test.tsx`
 - **Requirements**: FR-130, FR-131, UX-004
 - **Depends**: T-001-07
 
