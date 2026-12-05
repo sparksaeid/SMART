@@ -41,6 +41,7 @@
 - **Depends**: T-002-02, T-002-03
 
 ### T-002-05 - Implement intents and the order lifecycle
+- **Status**: done 2026-12-05
 - **Goal**: Open/Modify/Close/Nothing intents and the transition state machine.
 - **Files**: `packages/engine/src/smart_engine/{intents,orders}.py`.
 - **Acceptance**: illegal transitions raise; every order has a client id and a state trail.
