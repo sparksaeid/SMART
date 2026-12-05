@@ -13,7 +13,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Create branch 002-engine-invariants from main and start T-002-11 (property, golden and parity harnesses); T-002-10 is merged.",
+  "next_action": "After the T-002-11 PR merges, create branch 002-engine-performance from main and start T-002-12 (performance budget).",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -70,7 +70,8 @@
       "T-002-07 done: Decimal spread/commission/swap/slippage cost model, gross and net P&L with hand-calculated buy/sell fixtures; 4 unit tests; PR #22 merged at 774f0e8",
       "T-002-08 done: risk sizing, margin checks and down-only lot rounding (0.013 -> 0.01), unfunded minimums rejected; 4 unit tests; PR #23 merged at 4ddfb03",
       "T-002-09 done: typed ordered event stream, single fill mutation path, weighted positions, partial/full close, floating P&L and equity identity; 3 unit tests",
-      "T-002-10 done: deterministic single-symbol event loop tying clock/context/strategy/risk/execution/portfolio, risk rejection and repeat-run event/trade equality; 3 unit tests; PR #25 merged at f0d2153"
+      "T-002-10 done: deterministic single-symbol event loop tying clock/context/strategy/risk/execution/portfolio, risk rejection and repeat-run event/trade equality; 3 unit tests; PR #25 merged at f0d2153",
+      "T-002-11 done: 10k Hypothesis equity/volume invariants, golden simulator signature and replay-vs-backtest zero-diff parity via an injected execution adapter"
     ]
   }
 }

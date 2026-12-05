@@ -13,7 +13,7 @@ from smart_core.money import ZERO, decimal_value
 from smart_engine.clock import SimClock
 from smart_engine.context import Context, MarketDataView
 from smart_engine.events import Event, EventStream, EventType
-from smart_engine.execution import Rejected, SimulatedExecution, Unknown
+from smart_engine.execution import ExecutionModel, Rejected, SimulatedExecution, Unknown
 from smart_engine.intents import Close, Intent, Modify, Nothing, Open
 from smart_engine.orders import OrderLifecycle
 from smart_engine.portfolio import Portfolio
@@ -60,6 +60,7 @@ class Simulator:
         spread: Decimal | int | str = ZERO,
         slippage: Decimal | int | str = ZERO,
         risk: RiskApprover | None = None,
+        execution: ExecutionModel | None = None,
     ) -> None:
         self.spec = spec
         self.strategy = strategy
@@ -75,7 +76,7 @@ class Simulator:
             balance=initial_balance,
             events=self.events,
         )
-        self.execution = SimulatedExecution(spec)
+        self.execution: ExecutionModel = execution or SimulatedExecution(spec)
         self.risk: RiskApprover = risk or AllowAllRisk()
         self.view = MarketDataView.from_candles(self.candles)
         self._orders: list[OrderLifecycle] = []
