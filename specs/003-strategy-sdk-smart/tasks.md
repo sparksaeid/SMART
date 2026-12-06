@@ -32,6 +32,7 @@
 - **Depends**: T-003-02
 
 ### T-003-04 - Implement Smart indicators and signals
+- **Status**: done 2026-12-06
 - **Goal**: EMA crossover, trend filter, direction filter and one-position-per-symbol rule.
 - **Files**: `packages/strategies/smart/v1_0_0/strategy.py`.
 - **Acceptance**: hand-built crossovers produce the expected long/short intents; filters apply.
