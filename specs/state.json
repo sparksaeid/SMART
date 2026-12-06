@@ -14,7 +14,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Create branch 003-smart-risk from main and start T-003-05 (Smart stops, targets and management); T-003-04 is merged.",
+  "next_action": "After the T-003-05 PR merges, create branch 003-simulator-intents from main and start T-003-05b (consume list[Intent], add a position-level protection intent and apply it in the simulator).",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -79,7 +79,8 @@
       "T-003-01 done: Strategy ABC/StrategyParams, re-exported Context/Intent facade, state/migrate hooks and no-I/O AST contract test; 4 unit tests; PR #28 merged at 7f5b6b0",
       "T-003-02 done: flat JSON Schema exporter with ui/widget validation, bounds/step/unit and fa/en title/description enforcement; 7 unit tests; PR #29 merged at 00e2350",
       "T-003-03 done: 14 Smart params with bounds/fa-en schema hints, fast<slow/trend validation and Conservative/Balanced/Aggressive presets; 4 unit tests; PR #30 merged at 66eeac3",
-      "T-003-04 done: Smart EMA crossover with trend/direction filters, one-position rule and stateful crossover memory; 5 unit tests; PR #31 merged at 0e92b8f"
+      "T-003-04 done: Smart EMA crossover with trend/direction filters, one-position rule and stateful crossover memory; 5 unit tests; PR #31 merged at 0e92b8f",
+      "T-003-05 done: ATR SL, R-multiple TP, spread gating, ATR trailing and breakeven management with safe-direction checks; 5 risk tests; engine end-to-end intent integration deferred to T-003-05b"
     ]
   }
 }

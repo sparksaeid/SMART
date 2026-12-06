@@ -155,6 +155,7 @@ class Simulator:
                 at=self.clock.now,
             ),
             position=self.portfolio.position(self.spec.symbol),
+            symbol_spec=self.spec,
         )
 
     def run(self) -> SimulationResult:
