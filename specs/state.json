@@ -15,7 +15,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Create branch 004-coverage-api from main and start T-004-09 (coverage service and backtest validator endpoint).",
+  "next_action": "After the T-004-09 PR merges, create branch 004-admin-data from main and start T-004-10 (CSV gap fill and sync/quality health surface).",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -100,7 +100,8 @@
       "T-004-05 done: YAML broker registry with canonical <-> broker suffixes/overrides, case-preserving broker symbols, typed unknown/ambiguous errors; 5 unit tests; full suite 204 passed; PR #46 merged at e515004",
       "T-004-06 done: half-open UTC coverage ranges with overlap/adjacent merging and canonical SHA-256 data_version over a sorted manifest; 6 unit tests; full suite 210 passed; PR #47 merged at 98cca97",
       "T-004-07 done: quality report with gap/duplicate/outlier/zero-volume/missing-or-wide-spread/unsorted reason codes, ranges and counts; 5 unit tests; full suite 215 passed; PR #48 merged at d1adc29",
-      "T-004-08 done: async incremental sync job with lock, incremental coverage start, provider retries, Parquet write, quality flags, manifest/data_version and success/failure health; 5 integration tests; full suite 220 passed; PR #49 merged at 4cf4f78"
+      "T-004-08 done: async incremental sync job with lock, incremental coverage start, provider retries, Parquet write, quality flags, manifest/data_version and success/failure health; 5 integration tests; full suite 220 passed; PR #49 merged at 4cf4f78",
+      "T-004-09 done: manifest-backed coverage service and authenticated /data/coverage endpoint return covered+data_version or the available overlap range; 2 integration tests; full suite 222 passed"
     ]
   }
 }
