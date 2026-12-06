@@ -204,8 +204,18 @@ export function RunningBacktest({ client, token, runId }: RunningBacktestProps) 
         </Card>
       )}
 
+      {status === "done" && (
+        <Button fullWidth onClick={() => navigate(`/backtest/${runId}/result`)}>
+          {t("backtest.openResult")}
+        </Button>
+      )}
+
       {!active && (
-        <Button fullWidth onClick={() => navigate("/backtest")}>
+        <Button
+          variant={status === "done" ? "secondary" : "primary"}
+          fullWidth
+          onClick={() => navigate("/backtest")}
+        >
           {t("backtest.newRun")}
         </Button>
       )}

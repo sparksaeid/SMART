@@ -1,0 +1,64 @@
+/** Result screen contracts for finished backtests. */
+
+export interface BreakdownDto {
+  trades: number;
+  wins: number;
+  net_pnl: string;
+  win_rate: string;
+}
+
+export interface BacktestSummaryDto {
+  initial_balance: string;
+  final_equity: string;
+  net_profit: string;
+  return_pct: string;
+  max_drawdown: string;
+  max_drawdown_pct: string;
+  sharpe: string;
+  sortino: string;
+  profit_factor: string | null;
+  expectancy: string;
+  win_rate: string;
+  avg_win: string;
+  avg_loss: string;
+  trade_count: number;
+  avg_holding_minutes: string;
+  exposure: string;
+  monthly: Record<string, string>;
+  r_distribution: Record<string, number>;
+  long: BreakdownDto;
+  short: BreakdownDto;
+  weekdays: Record<string, BreakdownDto>;
+  sessions: Record<string, BreakdownDto>;
+  final_balance: string;
+  symbol: string;
+  timeframe: string;
+  bars: number;
+}
+
+export interface EquityPointDto {
+  time: string;
+  equity: string;
+}
+
+export interface EquitySeriesDto {
+  points: EquityPointDto[];
+  total_points: number;
+  stride: number;
+  downsampled: boolean;
+}
+
+export interface BacktestResultDto {
+  run_id: string;
+  status: string;
+  schema_version: number;
+  summary: BacktestSummaryDto;
+  data_version: string | null;
+  equity: EquitySeriesDto;
+  trades_total: number;
+  finished_at: string | null;
+}
+
+export interface ResultClient {
+  result(token: string, runId: string, maxPoints?: number): Promise<BacktestResultDto>;
+}
