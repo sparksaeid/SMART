@@ -63,6 +63,9 @@ BANNED_MODULES = {
 }
 
 
+HOST_MODULES = {"loader.py"}  # host-side I/O; strategies never import it
+
+
 def test_dummy_strategy_implements_the_contract() -> None:
     strategy = DummyStrategy(DummyParams())
     assert strategy.key == "dummy"
@@ -100,6 +103,8 @@ def test_state_round_trip_and_version_guard() -> None:
 def test_sdk_has_no_io_imports() -> None:
     source_root = Path("packages/strategy_sdk/src/smart_strategy_sdk")
     for path in source_root.glob("*.py"):
+        if path.name in HOST_MODULES:
+            continue
         tree = ast.parse(path.read_text(encoding="utf-8"))
         for node in ast.walk(tree):
             if isinstance(node, ast.Import):

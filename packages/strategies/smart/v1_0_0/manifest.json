@@ -1,0 +1,10 @@
+{
+  "key": "smart",
+  "name": "Smart",
+  "version": "1.0.0",
+  "engine": ">=1.0.0,<2.0.0",
+  "entrypoint": "strategy:SmartStrategy",
+  "content_hash": "sha256:52798ec6a90db906447fc2a791a30ab2c7a4a7f41a0757aeee36e7fa455bbf3c",
+  "created_at": "2026-12-06T00:00:00Z",
+  "changelog": "CHANGELOG.md"
+}
