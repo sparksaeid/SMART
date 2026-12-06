@@ -200,6 +200,9 @@ export function NewBacktest({ client, token }: NewBacktestProps) {
             </p>
           </div>
         </Card>
+        <Button fullWidth onClick={() => navigate(`/backtest/${submitted.run_id}`)}>
+          {t("backtest.openRun")}
+        </Button>
         <Button
           variant="secondary"
           fullWidth
