@@ -77,6 +77,7 @@
 - **Depends**: T-004-03, T-004-06, T-004-07
 
 ### T-004-09 - Expose coverage to the backtest validator
+- **Status**: done 2026-12-06
 - **Goal**: Internal coverage endpoint/service used before queueing a backtest.
 - **Files**: `packages/marketdata/src/smart_marketdata/service.py`, `apps/api/src/smart_api/services/data_coverage.py`.
 - **Acceptance**: insufficient coverage returns available range; sufficient coverage returns the
