@@ -1284,6 +1284,7 @@ dependencies = [
     { name = "pyjwt" },
     { name = "redis" },
     { name = "smart-core" },
+    { name = "smart-marketdata" },
     { name = "sqlalchemy", extra = ["asyncio"] },
     { name = "uvicorn", extra = ["standard"] },
 ]
@@ -1296,6 +1297,7 @@ requires-dist = [
     { name = "pyjwt", specifier = ">=2.9" },
     { name = "redis", specifier = ">=5.2" },
     { name = "smart-core", editable = "packages/core" },
+    { name = "smart-marketdata", editable = "packages/marketdata" },
     { name = "sqlalchemy", extras = ["asyncio"], specifier = ">=2.0.36" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.32" },
 ]

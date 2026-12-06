@@ -14,6 +14,7 @@
 - **Depends**: T-001-02
 
 ### T-005-02 - Validate the backtest request and build the snapshot
+- **Status**: done 2026-12-06
 - **Goal**: Strict request schema, instance snapshot, balance/leverage/risk validation.
 - **Files**: `apps/api/src/smart_api/schemas/backtest.py`, `apps/api/src/smart_api/services/backtest_preflight.py`.
 - **Acceptance**: invalid/extra fields are rejected; the snapshot is immutable and auditable.
