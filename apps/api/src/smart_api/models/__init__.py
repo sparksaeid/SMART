@@ -5,6 +5,7 @@ from __future__ import annotations
 from smart_core.db import Base
 
 from smart_api.models.audit import AuditLog
+from smart_api.models.backtest import BacktestArtifact, BacktestIdempotency, BacktestRun
 from smart_api.models.consent import Consent
 from smart_api.models.notification import Notification
 from smart_api.models.strategy import Strategy, StrategyVersion
@@ -14,6 +15,9 @@ from smart_api.models.user_settings import UserSettings
 
 __all__ = [
     "AuditLog",
+    "BacktestArtifact",
+    "BacktestIdempotency",
+    "BacktestRun",
     "Base",
     "Consent",
     "Notification",

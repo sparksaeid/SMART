@@ -5,6 +5,7 @@
 **Rule**: one task at a time; every API endpoint gets an IDOR test.
 
 ### T-005-01 - Add backtest run models and migration
+- **Status**: done 2026-12-06
 - **Goal**: Run, artifact and idempotency tables with tenant-scoped indexes.
 - **Files**: `apps/api/src/smart_api/models/backtest.py`, `migrations/versions/*_backtest.py`.
 - **Acceptance**: migration up/down passes; duplicate idempotency key is rejected by a constraint.
