@@ -1,7 +1,7 @@
 # Tasks: Strategy SDK and Smart v1.0.0
 
 **Feature**: `003-strategy-sdk-smart`
-**Status**: In progress
+**Status**: Done
 **Rule**: one task at a time; tests first for schema, strategy logic and publishing.
 
 ### T-003-01 - Define the strategy SDK contract

@@ -1,7 +1,7 @@
 # Tasks: Market Data
 
 **Feature**: `004-market-data`
-**Status**: Planned
+**Status**: In progress
 **Rule**: synthetic fixtures only; no network or broker in tests.
 
 ### T-004-01 - Define candle, quote and symbol-spec models

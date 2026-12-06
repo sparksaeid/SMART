@@ -2,7 +2,7 @@
 
 **Feature**: `003-strategy-sdk-smart`
 **Phase**: P3
-**Status**: Planned
+**Status**: Done
 **Source**: SRS 8.4, 8.5, 9; FR-030..FR-032, FR-040..FR-046, D14
 **Input**: A safe strategy plugin contract, the first strategy (Smart), and the flat schema-driven
 settings experience.
