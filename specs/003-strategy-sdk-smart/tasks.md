@@ -23,6 +23,7 @@
 - **Depends**: T-003-01
 
 ### T-003-03 - Implement Smart parameters and presets
+- **Status**: done 2026-12-06
 - **Goal**: Flat Smart params with defaults, bounds, i18n and the three presets.
 - **Files**: `packages/strategies/smart/v1_0_0/{params.py,presets.py}`.
 - **Acceptance**: defaults validate; presets merge and re-validate; labels exist in fa/en.
