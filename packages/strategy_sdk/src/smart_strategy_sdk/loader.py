@@ -47,6 +47,7 @@ class StrategyManifest(BaseModel):
     content_hash: str = Field(pattern=r"^sha256:[0-9a-f]{64}$")
     created_at: datetime
     changelog: str = Field(min_length=1)
+    changelog_fa: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -121,9 +122,10 @@ def _read_manifest(root: Path) -> StrategyManifest:
         manifest = StrategyManifest.model_validate(payload)
     except ValidationError as exc:
         raise StrategyManifestError(f"invalid manifest fields: {exc}") from exc
-    changelog = (root / manifest.changelog).resolve()
-    if not changelog.is_relative_to(root) or not changelog.is_file():
-        raise StrategyManifestError(f"changelog not found: {manifest.changelog}")
+    for name in filter(None, (manifest.changelog, manifest.changelog_fa)):
+        candidate = (root / name).resolve()
+        if not candidate.is_relative_to(root) or not candidate.is_file():
+            raise StrategyManifestError(f"changelog not found: {name}")
     return manifest
 
 

@@ -93,6 +93,7 @@
 - **Depends**: T-003-05
 
 ### T-003-09 - Add the publish CLI
+- **Status**: done 2026-12-06
 - **Goal**: `smartctl strategy publish` runs tests + golden, computes the hash and inserts a row.
 - **Files**: `apps/api/src/smart_api/cli/strategy.py`, `tests/integration/test_publish_cli.py`.
 - **Acceptance**: dirty/mismatched versions fail; a successful publish is immutable and audited.
