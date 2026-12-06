@@ -5,10 +5,11 @@
 **Rule**: synthetic fixtures only; no network or broker in tests.
 
 ### T-004-01 - Define candle, quote and symbol-spec models
+- **Status**: done 2026-12-06
 - **Goal**: Shared immutable data types with UTC timestamps and Decimal money fields.
 - **Files**: `packages/marketdata/src/smart_marketdata/types.py`, `packages/core/src/smart_core/money.py`.
 - **Acceptance**: invalid OHLC/spread/time values are rejected; round-trip preserves values.
-- **Test**: `tests/unit/marketdata/test_types.py`
+- **Test**: `tests/unit/marketdata/test_market_types.py`
 - **Requirements**: FR-055, NFR-010
 - **Depends**: T-002-01
 

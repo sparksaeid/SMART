@@ -1356,6 +1356,12 @@ requires-dist = [{ name = "smart-core", editable = "packages/core" }]
 name = "smart-marketdata"
 version = "1.0.0"
 source = { editable = "packages/marketdata" }
+dependencies = [
+    { name = "smart-core" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "smart-core", editable = "packages/core" }]
 
 [[package]]
 name = "smart-news"
