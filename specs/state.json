@@ -15,7 +15,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Create branch 004-market-data and start T-004-01 (candle, quote and symbol-spec models).",
+  "next_action": "After the T-004-01 PR merges, create branch 004-provider from main and start T-004-02 (MarketDataProvider port and deterministic fixture adapter).",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -91,6 +91,9 @@
       "T-003-11 done: generic SchemaForm renders all eight widgets in schema order with fa/en labels, live validation, per-field reset, search, presets, diff panel and sticky Save; 8 frontend tests",
       "T-003-12 done: catalog/detail/setup UI wired to the published strategy and instance APIs; runtime symbols/timeframe merge into the flat SchemaForm, disclaimer visible, Save creates a version-pinned draft; 6 strategy UI tests",
       "P3 complete 2026-12-06: Smart v1.0.0 SDK, publisher, immutable catalog, SchemaForm and instance draft flow; 169 Python + 3 skipped and 52 frontend tests green in CI; PR #41 merged at c8d7ac3"
+    ],
+    "p4": [
+      "T-004-01 done: frozen Candle/Quote/SymbolSpec with UTC/Decimal validation, OHLC/crossed-quote/spec limits and asdict round-trip; 7 unit tests; full suite 178 passed"
     ]
   }
 }
