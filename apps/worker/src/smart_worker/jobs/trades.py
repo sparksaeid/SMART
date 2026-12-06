@@ -115,6 +115,7 @@ def _trade(
     quantity = Decimal(str(entry_payload["quantity"]))
     entry_price = Decimal(str(entry_payload["price"]))
     exit_price = Decimal(str(exit_payload["price"]))
+    quantum = Decimal(1).scaleb(-spec.digits)
     direction = Decimal(1) if side is Side.BUY else Decimal(-1)
     gross = (exit_price - entry_price) * quantity * spec.contract_size * direction
     costs = (
@@ -131,6 +132,8 @@ def _trade(
         # shortcut: entry stop-loss is not in ORDER events yet; R buckets stay empty.
         r_multiple=None,
         symbol=str(entry_payload["symbol"]),
+        entry_price=entry_price.quantize(quantum),
+        exit_price=exit_price.quantize(quantum),
     )
 
 

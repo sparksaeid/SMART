@@ -32,8 +32,25 @@ def equity() -> list[EquityPoint]:
 
 def trades() -> list[Trade]:
     return [
-        Trade(Side.BUY, NOW, NOW + timedelta(minutes=30), Decimal("10.5"), Decimal("1.5")),
-        Trade(Side.SELL, NOW + timedelta(hours=1), NOW + timedelta(hours=2), Decimal("-2")),
+        Trade(
+            Side.BUY,
+            NOW,
+            NOW + timedelta(minutes=30),
+            Decimal("10.5"),
+            Decimal("1.5"),
+            "EURUSD",
+            Decimal("1.1000"),
+            Decimal("1.1007"),
+        ),
+        Trade(
+            Side.SELL,
+            NOW + timedelta(hours=1),
+            NOW + timedelta(hours=2),
+            Decimal("-2"),
+            symbol="EURUSD",
+            entry_price=Decimal("1.1010"),
+            exit_price=Decimal("1.1012"),
+        ),
     ]
 
 

@@ -17,6 +17,7 @@ import { ApiError } from "../../../lib/api";
 import { AnalysisTab } from "./AnalysisTab";
 import { EquityChart } from "./EquityChart";
 import { money, percent, ratio, signedMoney, toNumber } from "./metrics";
+import { PriceSection } from "./PriceSection";
 import { TradesTab } from "./TradesTab";
 import type { BacktestResultDto, ResultClient } from "./types";
 
@@ -240,6 +241,8 @@ export function BacktestResult({ client, token, runId }: BacktestResultProps) {
                 </p>
               )}
             </Card>
+
+            <PriceSection client={client} token={token} runId={runId} language={language} />
 
             <Card className="space-y-3">
               <div>

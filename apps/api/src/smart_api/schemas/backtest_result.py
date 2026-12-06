@@ -48,6 +48,8 @@ class TradeOut(BaseModel):
     pnl: Decimal
     r_multiple: Decimal | None
     symbol: str
+    entry_price: Decimal | None
+    exit_price: Decimal | None
 
 
 class BacktestTradesResponse(BaseModel):

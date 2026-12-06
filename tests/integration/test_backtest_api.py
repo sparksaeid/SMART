@@ -18,10 +18,17 @@ from smart_api.auth.jwt import create_access_token
 from smart_api.main import create_app
 from smart_api.models.backtest import BacktestArtifact, BacktestRun
 from smart_api.models.user import User
-from smart_api.services.backtest_results import BacktestArtifactError, resolve_artifact
+from smart_api.services.backtest_results import (
+    SCHEMA_VERSION,
+    BacktestArtifactError,
+    resolve_artifact,
+)
 from smart_core.config import Settings
 from smart_engine.metrics import EquityPoint, Trade
 from smart_engine.types import Side
+from smart_marketdata.store import ParquetCandleStore
+from smart_marketdata.types import Candle as MarketCandle
+from smart_marketdata.types import Timeframe as MarketTimeframe
 from smart_worker.artifacts import ArtifactWriter
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
@@ -39,7 +46,16 @@ POINTS = [
     for index in range(120)
 ]
 TRADES = [
-    Trade(Side.BUY, NOW, NOW + timedelta(minutes=30), Decimal("10.5"), Decimal("1.5"), "EURUSD"),
+    Trade(
+        Side.BUY,
+        NOW,
+        NOW + timedelta(minutes=30),
+        Decimal("10.5"),
+        Decimal("1.5"),
+        "EURUSD",
+        Decimal("1.1000"),
+        Decimal("1.1007"),
+    ),
     Trade(
         Side.SELL, NOW + timedelta(hours=1), NOW + timedelta(hours=2), Decimal("-2"), None, "GBPUSD"
     ),
@@ -50,6 +66,8 @@ TRADES = [
         Decimal("4.25"),
         Decimal("0.5"),
         "EURUSD",
+        Decimal("1.1010"),
+        Decimal("1.1014"),
     ),
 ]
 SUMMARY = {"net_profit": "12.75", "trades": 3}
@@ -100,7 +118,12 @@ async def seed(url: str, root: Path) -> tuple[UUID, UUID, str, str]:
             await session.flush()
             run = BacktestRun(
                 user_id=owner.id,
-                request_snapshot={"symbols": ["EURUSD"]},
+                request_snapshot={
+                    "symbols": ["EURUSD"],
+                    "timeframe": "M15",
+                    "start": NOW.isoformat(),
+                    "end": (NOW + timedelta(hours=15)).isoformat(),
+                },
                 status="done",
                 summary=SUMMARY,
                 data_version="sha256:" + "b" * 64,
@@ -108,6 +131,24 @@ async def seed(url: str, root: Path) -> tuple[UUID, UUID, str, str]:
             )
             session.add(run)
             await session.flush()
+
+            store = ParquetCandleStore(root.parent / "candles", broker="paper")
+            store.write(
+                "EURUSD",
+                MarketTimeframe.M15,
+                [
+                    MarketCandle(
+                        symbol="EURUSD",
+                        timeframe=MarketTimeframe.M15,
+                        open_time=NOW + timedelta(minutes=15 * index),
+                        open=Decimal("1.1000") + Decimal(index) / Decimal("10000"),
+                        high=Decimal("1.1005") + Decimal(index) / Decimal("10000"),
+                        low=Decimal("1.0995") + Decimal(index) / Decimal("10000"),
+                        close=Decimal("1.1002") + Decimal(index) / Decimal("10000"),
+                    )
+                    for index in range(60)
+                ],
+            )
 
             writer = ArtifactWriter(root, run.id, now=lambda: NOW)
             paths = writer.write(POINTS, TRADES, SUMMARY)
@@ -174,7 +215,7 @@ def test_result_matches_artifacts_and_downsamples(tmp_path: Path) -> None:
             assert full.status_code == 200
             body = full.json()
             assert body["summary"] == SUMMARY
-            assert body["schema_version"] == 1
+            assert body["schema_version"] == SCHEMA_VERSION
             assert body["status"] == "done"
             assert body["trades_total"] == 3
             assert body["equity"]["total_points"] == 120
@@ -218,7 +259,10 @@ def test_trades_paginate_with_cursors(tmp_path: Path) -> None:
             assert body["next_cursor"] == 2
             assert [item["pnl"] for item in body["items"]] == ["10.5", "-2"]
             assert body["items"][0]["r_multiple"] == "1.5"
+            assert body["items"][0]["entry_price"] == "1.1000"
+            assert body["items"][0]["exit_price"] == "1.1007"
             assert body["items"][1]["r_multiple"] is None
+            assert body["items"][1]["entry_price"] is None
 
             second = client.get(
                 f"/api/v1/backtests/{run_id}/trades?cursor=2&limit=2",
@@ -227,6 +271,46 @@ def test_trades_paginate_with_cursors(tmp_path: Path) -> None:
             assert second["total"] == 3
             assert second["next_cursor"] is None
             assert [item["symbol"] for item in second["items"]] == ["EURUSD"]
+    finally:
+        asyncio.run(delete_users(url))
+
+
+def test_candles_are_owned_and_downsampled(tmp_path: Path) -> None:
+    url = os.environ.get("SMART_DATABASE_URL")
+    if not url:
+        pytest.skip("SMART_DATABASE_URL is not set; start compose Postgres and export it")
+    upgrade(url)
+    asyncio.run(delete_users(url))
+    root = tmp_path / "artifacts"
+    run_id, queued_id, token, other_token = asyncio.run(seed(url, root))
+
+    try:
+        app = create_app(settings(url, tmp_path))
+        with TestClient(app) as client:
+            response = client.get(
+                f"/api/v1/backtests/{run_id}/candles?max_points=50",
+                headers=headers(token),
+            )
+            assert response.status_code == 200
+            body = response.json()
+            assert body["symbol"] == "EURUSD"
+            assert body["timeframe"] == "M15"
+            assert body["total_points"] == 60
+            assert body["stride"] == 2
+            assert body["downsampled"] is True
+            assert len(body["candles"]) == 31
+            assert body["candles"][-1]["close"] == "1.1061"
+
+            foreign = client.get(
+                f"/api/v1/backtests/{run_id}/candles",
+                headers=headers(other_token),
+            )
+            assert foreign.status_code == 404
+            unfinished = client.get(
+                f"/api/v1/backtests/{queued_id}/candles",
+                headers=headers(token),
+            )
+            assert unfinished.status_code == 409
     finally:
         asyncio.run(delete_users(url))
 

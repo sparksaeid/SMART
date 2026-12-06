@@ -190,17 +190,26 @@
 - **Requirements**: FR-054, UX-009
 - **Depends**: T-005-14
 
-### T-005-14c - Add price markers and the share card
-- **Goal**: A candles endpoint for a finished run plus an SVG price chart with entry/exit markers,
-  and a shareable result image.
+### T-005-14c - Add price markers and the candles endpoint
+- **Status**: done 2026-12-06
+- **Goal**: A candles endpoint for a finished run plus an SVG price chart with entry/exit markers.
 - **Files**: `apps/api/src/smart_api/routers/backtests.py`, `.../result/PriceChart.tsx`,
-  `.../result/share.ts`.
-- **Acceptance**: markers match the trade list; a foreign run gets 404; the share image contains
-  the headline metrics and works on a phone.
-- **Test**: `tests/integration/test_backtest_candles_api.py`,
+  `.../result/PriceSection.tsx`.
+- **Acceptance**: markers match the trade list; a foreign run gets 404; the chart is tokenized.
+- **Test**: `tests/integration/test_backtest_api.py`,
   `apps/web/src/features/backtest/result/price.test.tsx`.
 - **Requirements**: FR-054, SEC-005
 - **Depends**: T-005-14b, T-005-11
+
+### T-005-14d - Share the result as an image
+- **Goal**: Draw a branded share card with the headline metrics and use Web Share, falling back to
+  a PNG download.
+- **Files**: `apps/web/src/features/backtest/result/share.ts`, `.../result/ShareButton.tsx`.
+- **Acceptance**: the card contains net profit, return, drawdown, win rate and trades; canceling
+  share is a no-op; unsupported browsers download.
+- **Test**: `apps/web/src/features/backtest/result/share.test.ts`
+- **Requirements**: FR-054
+- **Depends**: T-005-14
 
 ### T-005-15 - Add compare mode and the E2E smoke
 - **Goal**: Compare API/UI plus the setup -> result -> compare Playwright flow.
@@ -208,4 +217,4 @@
 - **Acceptance**: deltas match summaries; the E2E flow passes at 360 px in fa and en.
 - **Test**: `apps/web/e2e/backtest.spec.ts`
 - **Requirements**: FR-056, NFR-002
-- **Depends**: T-005-14c
+- **Depends**: T-005-14d

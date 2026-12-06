@@ -62,6 +62,7 @@ export interface BacktestResultDto {
 export interface ResultClient {
   result(token: string, runId: string, maxPoints?: number): Promise<BacktestResultDto>;
   trades(token: string, runId: string, cursor?: number, limit?: number): Promise<TradesPageDto>;
+  candles(token: string, runId: string, maxPoints?: number): Promise<CandlesPageDto>;
 }
 
 export interface TradeDto {
@@ -71,10 +72,30 @@ export interface TradeDto {
   pnl: string;
   r_multiple: string | null;
   symbol: string;
+  entry_price: string | null;
+  exit_price: string | null;
 }
 
 export interface TradesPageDto {
   items: TradeDto[];
   total: number;
   next_cursor: number | null;
+}
+
+export interface CandleDto {
+  time: string;
+  open: string;
+  high: string;
+  low: string;
+  close: string;
+}
+
+export interface CandlesPageDto {
+  run_id: string;
+  symbol: string;
+  timeframe: string;
+  candles: CandleDto[];
+  total_points: number;
+  stride: number;
+  downsampled: boolean;
 }

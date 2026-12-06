@@ -18,8 +18,9 @@ import pyarrow.parquet as pq
 from smart_engine.metrics import EquityPoint, Trade
 from smart_engine.types import Side
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 _VERSION = str(SCHEMA_VERSION).encode()
+_SUPPORTED_VERSIONS = {b"1", _VERSION}
 
 EQUITY_SCHEMA = pa.schema(
     [
@@ -36,6 +37,8 @@ TRADES_SCHEMA = pa.schema(
         pa.field("pnl", pa.string(), nullable=False),
         pa.field("r_multiple", pa.string(), nullable=True),
         pa.field("symbol", pa.string(), nullable=False),
+        pa.field("entry_price", pa.string(), nullable=True),
+        pa.field("exit_price", pa.string(), nullable=True),
     ],
     metadata={b"smart_schema_version": _VERSION},
 )
@@ -152,6 +155,8 @@ def read_trades(path: str | Path) -> list[Trade]:
             pnl=Decimal(row["pnl"]),
             r_multiple=Decimal(row["r_multiple"]) if row["r_multiple"] is not None else None,
             symbol=row["symbol"],
+            entry_price=_decimal_or_none(row.get("entry_price")),
+            exit_price=_decimal_or_none(row.get("exit_price")),
         )
         for row in table.to_pylist()
     ]
@@ -171,6 +176,8 @@ def _trades_table(trades: list[Trade]) -> pa.Table:
             "pnl": _encode(trade.pnl),
             "r_multiple": _encode(trade.r_multiple) if trade.r_multiple is not None else None,
             "symbol": trade.symbol,
+            "entry_price": _encode(trade.entry_price) if trade.entry_price is not None else None,
+            "exit_price": _encode(trade.exit_price) if trade.exit_price is not None else None,
         }
         for trade in trades
     ]
@@ -180,7 +187,7 @@ def _trades_table(trades: list[Trade]) -> pa.Table:
 def _read_table(path: str | Path) -> pa.Table:
     table = pq.read_table(path)
     metadata = table.schema.metadata or {}
-    if metadata.get(b"smart_schema_version") != _VERSION:
+    if metadata.get(b"smart_schema_version") not in _SUPPORTED_VERSIONS:
         raise ArtifactError(f"unsupported artifact schema: {path}")
     return table
 
@@ -205,6 +212,10 @@ def _write_json(path: Path, payload: dict[str, Any]) -> None:
 
 def _encode(value: Decimal) -> str:
     return format(value, "f")
+
+
+def _decimal_or_none(value: str | None) -> Decimal | None:
+    return Decimal(value) if value is not None else None
 
 
 def _hash(path: Path) -> str:
