@@ -1,7 +1,7 @@
 # Tasks: Backtest Product
 
 **Feature**: `005-backtest`
-**Status**: Planned
+**Status**: In progress
 **Rule**: one task at a time; every API endpoint gets an IDOR test.
 
 ### T-005-01 - Add backtest run models and migration

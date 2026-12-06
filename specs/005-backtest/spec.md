@@ -2,7 +2,7 @@
 
 **Feature**: `005-backtest`
 **Phase**: P5
-**Status**: Planned
+**Status**: In progress
 **Source**: SRS 8.6, 16.5, 17, 23; FR-050..FR-058
 **Input**: The user-facing backtest flow: configure a run, watch progress, inspect professional
 results, compare runs and respect quotas/caching.

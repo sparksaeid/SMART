@@ -2,7 +2,7 @@
 
 **Feature**: `004-market-data`
 **Phase**: P4
-**Status**: In progress
+**Status**: Done
 **Source**: SRS 12; D15; FR-051, FR-055
 **Input**: Platform-supplied M1 history from the broker feed, stored as versioned Parquet, with
 coverage/quality reporting and symbol normalization.

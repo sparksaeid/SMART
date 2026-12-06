@@ -11,8 +11,8 @@ This is the Spec Kit workspace for Smart. Every agent starts with `AGENTS.md`, t
 | 001 | [Foundations](001-foundations/spec.md) | P1 | done |
 | 002 | [Engine core](002-engine-core/spec.md) | P2 | done |
 | 003 | [Strategy SDK + Smart](003-strategy-sdk-smart/spec.md) | P3 | done |
-| 004 | [Market data](004-market-data/spec.md) | P4 | in progress |
-| 005 | [Backtest product](005-backtest/spec.md) | P5 | planned |
+| 004 | [Market data](004-market-data/spec.md) | P4 | done |
+| 005 | [Backtest product](005-backtest/spec.md) | P5 | in progress |
 | 006 | [Accounts + monitor](006-accounts-monitor/spec.md) | P6 | planned |
 | 007 | [Paper trading](007-paper-trading/spec.md) | P7 | planned |
 | 008 | [Risk, sessions, news](008-risk-sessions-news/spec.md) | P8 | planned |
