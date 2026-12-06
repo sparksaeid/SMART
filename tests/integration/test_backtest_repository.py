@@ -117,7 +117,7 @@ def test_repository_lifecycle_persists_progress_and_artifacts(tmp_path: Path) ->
 
         assert repository.mark_running(run_id) is True
         assert repository.mark_running(run_id) is False
-        repository.update_progress(run_id, 10, NOW)
+        repository.update_progress(run_id, 10, NOW, Decimal("1002.5"))
         repository.update_progress(run_id, 5, NOW + timedelta(minutes=1))
         repository.update_progress(run_id, 40, None)
 
@@ -154,6 +154,7 @@ def test_repository_lifecycle_persists_progress_and_artifacts(tmp_path: Path) ->
         messages = publisher.messages[run_id]
         assert messages[0]["status"] == "running"
         assert messages[0]["progress"] == 10
+        assert messages[0]["equity"] == "1002.5"
         assert messages[-1]["status"] == "done"
 
         with pytest.raises(JobNotRunnable):

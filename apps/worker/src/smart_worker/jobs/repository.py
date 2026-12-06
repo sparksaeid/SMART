@@ -7,6 +7,7 @@ import json
 import uuid
 from dataclasses import dataclass
 from datetime import datetime
+from decimal import Decimal
 from pathlib import Path
 from typing import Any, Protocol
 from uuid import UUID
@@ -110,6 +111,7 @@ class DatabaseBacktestRepository:
         run_id: UUID,
         percent: int,
         simulated_at: datetime | None,
+        equity: Decimal | None = None,
     ) -> None:
         with self._engine.begin() as connection:
             updated = self._update(
@@ -126,6 +128,7 @@ class DatabaseBacktestRepository:
                     "status": "running",
                     "progress": percent,
                     "simulated_at": simulated_at.isoformat() if simulated_at else None,
+                    "equity": format(equity, "f") if equity is not None else None,
                 },
             )
 

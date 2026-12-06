@@ -100,7 +100,7 @@ def test_executor_reproduces_the_golden_run(tmp_path: Path) -> None:
     store.write("EURUSD", MarketTimeframe.M15, candles)
     loaded = load_strategy(SMART_DIR)
     snapshot = WorkerSnapshot.model_validate(smart_snapshot(candles))
-    progress: list[tuple[int, datetime | None]] = []
+    progress: list[tuple[int, datetime | None, Decimal | None]] = []
     executor = StrategyExecutor(
         run_id=uuid4(),
         snapshot=snapshot,
@@ -111,7 +111,10 @@ def test_executor_reproduces_the_golden_run(tmp_path: Path) -> None:
         artifacts_root=tmp_path / "artifacts",
     )
 
-    outcome = executor.run(snapshot.model_dump(), lambda p, at: progress.append((p, at)))
+    def collect(p: int, at: datetime | None, equity: Decimal | None) -> None:
+        progress.append((p, at, equity))
+
+    outcome = executor.run(snapshot.model_dump(), collect)
 
     expected = json.loads((SMART_DIR / "golden" / "trades.json").read_text(encoding="utf-8"))
     assert outcome.summary["trade_count"] == len(expected["trades"]) == 15
@@ -122,6 +125,8 @@ def test_executor_reproduces_the_golden_run(tmp_path: Path) -> None:
     assert outcome.data_version == DATA_VERSION
     assert progress[-1][0] == 99
     assert progress[-1][1] is not None
+    assert progress[-1][2] is not None
+    assert progress[-1][2].quantize(Decimal("0.00001")) == Decimal(expected["final_equity"])
 
     trades = read_trades(tmp_path / "artifacts" / outcome.artifacts["trades"].path)
     assert [trade.side.value for trade in trades] == [item["side"] for item in expected["trades"]]
@@ -154,8 +159,12 @@ def test_executor_stops_when_canceled(tmp_path: Path) -> None:
         artifacts_root=tmp_path / "artifacts",
         cancel=cancel,
     )
+
+    def ignore(p: int, at: datetime | None, equity: Decimal | None) -> None:
+        del p, at, equity
+
     with pytest.raises(BacktestCanceled):
-        executor.run({}, lambda p, at: None)
+        executor.run({}, ignore)
 
     assert calls["count"] == 2
 

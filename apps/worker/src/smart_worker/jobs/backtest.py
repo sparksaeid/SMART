@@ -11,7 +11,7 @@ from typing import Any, Protocol, cast
 from uuid import UUID
 
 from smart_engine.simulator import Simulator
-from smart_engine.types import Candle, SymbolSpec
+from smart_engine.types import AccountSnapshot, Candle, SymbolSpec
 
 from smart_worker.artifacts import ArtifactFile
 
@@ -66,6 +66,7 @@ class BacktestRepository(Protocol):
         run_id: UUID,
         percent: int,
         simulated_at: datetime | None,
+        equity: Decimal | None = None,
     ) -> None: ...
 
     def finalize(
@@ -81,11 +82,14 @@ class BacktestRepository(Protocol):
     def mark_canceled(self, run_id: UUID) -> None: ...
 
 
+ProgressCallback = Callable[[int, datetime | None, Decimal | None], None]
+
+
 class BacktestExecutor(Protocol):
     def run(
         self,
         snapshot: dict[str, Any],
-        progress: Callable[[int, datetime | None], None],
+        progress: ProgressCallback,
     ) -> BacktestOutcome: ...
 
 
@@ -97,12 +101,17 @@ class ProgressTracker:
         self._run_id = run_id
         self._last = -1
 
-    def report(self, percent: int, simulated_at: datetime | None = None) -> None:
+    def report(
+        self,
+        percent: int,
+        simulated_at: datetime | None = None,
+        equity: Decimal | None = None,
+    ) -> None:
         value = max(0, min(99, int(percent)))
         if value <= self._last:
             return
         self._last = value
-        self._repository.update_progress(self._run_id, value, simulated_at)
+        self._repository.update_progress(self._run_id, value, simulated_at, equity)
 
 
 class BacktestJob:
@@ -166,21 +175,17 @@ class EngineExecutor:
     def run(
         self,
         snapshot: dict[str, Any],
-        progress: Callable[[int, datetime | None], None],
+        progress: ProgressCallback,
     ) -> BacktestOutcome:
         inner = self._strategy_factory()
-        strategy = wrap_with_progress(
-            inner,
-            total=len(self._candles),
-            progress=progress,
-            cancel=self._cancel,
-        )
+        strategy = guard_cancel(inner, self._cancel)
         balance = Decimal(str(snapshot.get("initial_balance", self._initial_balance)))
         result = Simulator(
             spec=self._spec,
             strategy=strategy,
             candles=self._candles,
             initial_balance=balance,
+            on_bar=progress_reporter(len(self._candles), progress),
         ).run()
         summary = {
             "final_balance": str(result.final.balance),
@@ -195,29 +200,34 @@ class EngineExecutor:
         )
 
 
-def wrap_with_progress(
-    inner: Any,
-    *,
-    total: int,
-    progress: Callable[[int, datetime | None], None],
-    cancel: Callable[[], bool] | None,
-) -> Any:
-    step = max(1, total // 20)
+def guard_cancel(inner: Any, cancel: Callable[[], bool] | None) -> Any:
+    if cancel is None:
+        return inner
+    check = cancel
 
-    class ReportingStrategy:
-        def __init__(self) -> None:
-            self.count = 0
-
+    class CancelGuard:
         def on_bar(self, context: Any) -> list[Any]:
-            if cancel is not None and cancel():
+            if check():
                 raise BacktestCanceled("run canceled")
-            intents = inner.on_bar(context)
-            self.count += 1
-            if self.count % step == 0 or self.count == total:
-                progress(min(99, int(self.count * 100 / total)), context.now)
-            return cast(list[Any], intents)
+            return cast(list[Any], inner.on_bar(context))
 
-    return ReportingStrategy()
+    return CancelGuard()
+
+
+def progress_reporter(
+    total: int,
+    progress: ProgressCallback,
+) -> Callable[[AccountSnapshot, datetime], None]:
+    step = max(1, total // 20)
+    count = 0
+
+    def on_bar(snapshot: AccountSnapshot, at: datetime) -> None:
+        nonlocal count
+        count += 1
+        if count % step == 0 or count == total:
+            progress(min(99, int(count * 100 / total)), at, snapshot.equity)
+
+    return on_bar
 
 
 async def backtest_task(

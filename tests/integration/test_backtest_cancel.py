@@ -55,8 +55,14 @@ class FakeRepository:
         self.status = "running"
         return True
 
-    def update_progress(self, run_id: Any, percent: int, simulated_at: Any) -> None:
-        del run_id, simulated_at
+    def update_progress(
+        self,
+        run_id: Any,
+        percent: int,
+        simulated_at: Any,
+        equity: Any = None,
+    ) -> None:
+        del run_id, simulated_at, equity
         self.progress.append(percent)
 
     def finalize(self, *args: Any) -> None:
