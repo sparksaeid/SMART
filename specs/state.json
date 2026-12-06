@@ -16,7 +16,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Create branch 005-backtest-artifacts from main and start T-005-07 (versioned equity/trade Parquet artifacts, summary JSON and manifest).",
+  "next_action": "After the T-005-07 PR merges, create branch 005-backtest-cancel from main and start T-005-08 (cancel flag, idempotent POST and safe retry).",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -112,7 +112,8 @@
       "T-005-03 done: canonical cache key over strategy/params/symbols/period/execution/data_version/costs and a coverage gate that returns the available range and blocks queueing when uncovered; 4 tests; full suite 235 passed; PR #54 merged at cbda311",
       "T-005-04 done: settings-driven concurrency/period/daily-quota policy with queue-or-reject overflow, UTC day counts and per-user admin overrides; 4 unit tests; full suite 239 passed; PR #55 merged at ae66444",
       "T-005-05 done: engine-replaying backtest job with clamped monotonic progress, single finalize with summary/artifacts/data_version, failure marking and an arq-compatible threaded entrypoint; 4 integration tests; full suite 243 passed; PR #56 merged at a4ce350",
-      "T-005-06 done: full FR-054 metric set (return/drawdown/Sharpe/Sortino/profit factor/expectancy/win-loss/holding/exposure, monthly, R distribution, long/short, weekday/session) with documented 4-decimal formulas; 3 unit tests; full suite 246 passed; PR #57 merged at a45b3be"
+      "T-005-06 done: full FR-054 metric set (return/drawdown/Sharpe/Sortino/profit factor/expectancy/win-loss/holding/exposure, monthly, R distribution, long/short, weekday/session) with documented 4-decimal formulas; 3 unit tests; full suite 246 passed; PR #57 merged at a45b3be",
+      "T-005-07 done: schema-v1 equity/trades Parquet + summary JSON with a manifest of sizes/SHA-256/retention; readers round-trip exactly and verification rejects missing/tampered files; 4 integration tests; full suite 250 passed"
     ]
   }
 }
