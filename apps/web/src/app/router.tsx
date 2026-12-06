@@ -8,6 +8,7 @@ import { AboutPage } from "../features/settings/AboutPage";
 import { SettingsPage } from "../features/settings/SettingsPage";
 import { BacktestPage } from "./pages/BacktestPage";
 import { BacktestResultPage } from "./pages/BacktestResultPage";
+import { ComparePage } from "./pages/ComparePage";
 import { HomePage } from "./pages/HomePage";
 import { InstanceSetupPage } from "./pages/InstanceSetupPage";
 import { MorePage } from "./pages/MorePage";
@@ -34,6 +35,7 @@ export function AppRoutes() {
         <Route path="strategies/:key" element={<StrategyDetailPage />} />
         <Route path="strategies/:key/:version/setup" element={<InstanceSetupPage />} />
         <Route path="backtest" element={<BacktestPage />} />
+        <Route path="backtest/compare" element={<ComparePage />} />
         <Route path="backtest/:runId" element={<RunningBacktestPage />} />
         <Route path="backtest/:runId/result" element={<BacktestResultPage />} />
         <Route path="more" element={<MorePage />} />

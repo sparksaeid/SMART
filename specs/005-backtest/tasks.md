@@ -222,6 +222,7 @@
 - **Depends**: T-005-11
 
 ### T-005-15b - Build the compare screen
+- **Status**: done 2026-12-07
 - **Goal**: Pick two done runs, overlay their equity and show a delta table.
 - **Files**: `apps/web/src/features/backtest/result/Compare.tsx`, `.../result/compare.test.tsx`.
 - **Acceptance**: the overlay and deltas match the API at 360 px in fa/en.

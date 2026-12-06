@@ -106,6 +106,13 @@ export function BacktestResult({ client, token, runId }: BacktestResultProps) {
           {t("backtest.resultBack")}
         </Button>
         <div className="flex items-center gap-2">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => navigate(`/backtest/compare?first=${runId}`)}
+          >
+            {t("backtest.compareTitle")}
+          </Button>
           <ShareButton summary={summary} runId={runId} language={language} />
           <Badge tone="positive">{t("backtest.resultBadge")}</Badge>
         </div>
