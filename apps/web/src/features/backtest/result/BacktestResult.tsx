@@ -10,11 +10,14 @@ import { StateView } from "../../../design/StateView";
 import { Badge } from "../../../design/primitives/Badge";
 import { Button } from "../../../design/primitives/Button";
 import { Card } from "../../../design/primitives/Card";
+import { Tabs } from "../../../design/primitives/Tabs";
 import { formatNumber } from "../../../lib/format";
 import type { Language } from "../../../lib/i18n";
 import { ApiError } from "../../../lib/api";
+import { AnalysisTab } from "./AnalysisTab";
 import { EquityChart } from "./EquityChart";
 import { money, percent, ratio, signedMoney, toNumber } from "./metrics";
+import { TradesTab } from "./TradesTab";
 import type { BacktestResultDto, ResultClient } from "./types";
 
 interface BacktestResultProps {
@@ -32,6 +35,7 @@ export function BacktestResult({ client, token, runId }: BacktestResultProps) {
   const [load, setLoad] = useState<LoadState>("loading");
   const [data, setData] = useState<BacktestResultDto | null>(null);
   const [reload, setReload] = useState(0);
+  const [tab, setTab] = useState("overview");
 
   useEffect(() => {
     let active = true;
@@ -143,68 +147,110 @@ export function BacktestResult({ client, token, runId }: BacktestResultProps) {
         </dl>
       </Card>
 
-      <section aria-label={t("backtest.kpiSection")} className="grid grid-cols-2 gap-3">
-        <Kpi
-          label={t("backtest.resultMaxDrawdown")}
-          value={percent(drawdownPct === null ? null : -Math.abs(drawdownPct), language)}
-          hint={money(drawdownAbs === null ? null : -Math.abs(drawdownAbs), language)}
-        />
-        <Kpi label={t("backtest.sharpe")} value={ratio(toNumber(summary.sharpe), language)} />
-        <Kpi label={t("backtest.sortino")} value={ratio(toNumber(summary.sortino), language)} />
-        <Kpi
-          label={t("backtest.profitFactor")}
-          value={ratio(toNumber(summary.profit_factor), language)}
-        />
-        <Kpi
-          label={t("backtest.expectancy")}
-          value={money(toNumber(summary.expectancy), language)}
-        />
-        <Kpi label={t("backtest.winRate")} value={percent(toNumber(summary.win_rate), language)} />
-        <Kpi label={t("backtest.avgWin")} value={money(toNumber(summary.avg_win), language)} />
-        <Kpi label={t("backtest.avgLoss")} value={money(toNumber(summary.avg_loss), language)} />
-        <Kpi
-          label={t("backtest.tradesLabel")}
-          value={formatNumber(summary.trade_count, language)}
-        />
-        <Kpi label={t("backtest.avgHolding")} value={durationLabel(holding, language, t)} />
-        <Kpi
-          label={t("backtest.exposure")}
-          value={percent(exposure === null ? null : exposure * 100, language)}
-        />
-      </section>
+      <Tabs
+        label={t("backtest.resultTabs")}
+        value={tab}
+        onChange={setTab}
+        items={[
+          { id: "overview", label: t("backtest.tabOverview") },
+          { id: "trades", label: t("backtest.tabTrades") },
+          { id: "analysis", label: t("backtest.tabAnalysis") },
+        ]}
+        className="w-full"
+      />
 
-      <Card className="space-y-3">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <h2 className="text-body font-semibold text-ink-1">{t("backtest.equityTitle")}</h2>
-            <p className="text-caption text-ink-3">{t("backtest.equitySubtitle")}</p>
-          </div>
-          <Badge tone="neutral">{t("backtest.drawdownBadge")}</Badge>
-        </div>
-        <EquityChart
-          points={points}
-          label={t("backtest.equityChartLabel")}
-          emptyLabel={t("backtest.equityEmpty")}
-          language={language}
-        />
-        {data.equity.downsampled && (
-          <p className="text-caption text-ink-3">
-            {t("backtest.downsampled", {
-              shown: formatNumber(points.length, language),
-              total: formatNumber(data.equity.total_points, language),
-              stride: formatNumber(data.equity.stride, language),
-            })}
-          </p>
+      <div role="tabpanel" aria-label={t("backtest.resultTabs")}>
+        {tab === "trades" ? (
+          <TradesTab
+            client={client}
+            token={token}
+            runId={runId}
+            language={language}
+            total={data.trades_total}
+          />
+        ) : tab === "analysis" ? (
+          <AnalysisTab summary={summary} language={language} />
+        ) : (
+          <>
+            <section aria-label={t("backtest.kpiSection")} className="grid grid-cols-2 gap-3">
+              <Kpi
+                label={t("backtest.resultMaxDrawdown")}
+                value={percent(drawdownPct === null ? null : -Math.abs(drawdownPct), language)}
+                hint={money(drawdownAbs === null ? null : -Math.abs(drawdownAbs), language)}
+              />
+              <Kpi label={t("backtest.sharpe")} value={ratio(toNumber(summary.sharpe), language)} />
+              <Kpi
+                label={t("backtest.sortino")}
+                value={ratio(toNumber(summary.sortino), language)}
+              />
+              <Kpi
+                label={t("backtest.profitFactor")}
+                value={ratio(toNumber(summary.profit_factor), language)}
+              />
+              <Kpi
+                label={t("backtest.expectancy")}
+                value={money(toNumber(summary.expectancy), language)}
+              />
+              <Kpi
+                label={t("backtest.winRate")}
+                value={percent(toNumber(summary.win_rate), language)}
+              />
+              <Kpi
+                label={t("backtest.avgWin")}
+                value={money(toNumber(summary.avg_win), language)}
+              />
+              <Kpi
+                label={t("backtest.avgLoss")}
+                value={money(toNumber(summary.avg_loss), language)}
+              />
+              <Kpi
+                label={t("backtest.tradesLabel")}
+                value={formatNumber(summary.trade_count, language)}
+              />
+              <Kpi label={t("backtest.avgHolding")} value={durationLabel(holding, language, t)} />
+              <Kpi
+                label={t("backtest.exposure")}
+                value={percent(exposure === null ? null : exposure * 100, language)}
+              />
+            </section>
+
+            <Card className="space-y-3">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <h2 className="text-body font-semibold text-ink-1">
+                    {t("backtest.equityTitle")}
+                  </h2>
+                  <p className="text-caption text-ink-3">{t("backtest.equitySubtitle")}</p>
+                </div>
+                <Badge tone="neutral">{t("backtest.drawdownBadge")}</Badge>
+              </div>
+              <EquityChart
+                points={points}
+                label={t("backtest.equityChartLabel")}
+                emptyLabel={t("backtest.equityEmpty")}
+                language={language}
+              />
+              {data.equity.downsampled && (
+                <p className="text-caption text-ink-3">
+                  {t("backtest.downsampled", {
+                    shown: formatNumber(points.length, language),
+                    total: formatNumber(data.equity.total_points, language),
+                    stride: formatNumber(data.equity.stride, language),
+                  })}
+                </p>
+              )}
+            </Card>
+
+            <Card className="space-y-3">
+              <div>
+                <h2 className="text-body font-semibold text-ink-1">{t("backtest.monthlyTitle")}</h2>
+                <p className="text-caption text-ink-3">{t("backtest.monthlySubtitle")}</p>
+              </div>
+              <MonthlyHeatmap monthly={summary.monthly ?? {}} language={language} />
+            </Card>
+          </>
         )}
-      </Card>
-
-      <Card className="space-y-3">
-        <div>
-          <h2 className="text-body font-semibold text-ink-1">{t("backtest.monthlyTitle")}</h2>
-          <p className="text-caption text-ink-3">{t("backtest.monthlySubtitle")}</p>
-        </div>
-        <MonthlyHeatmap monthly={summary.monthly ?? {}} language={language} />
-      </Card>
+      </div>
 
       <p className="break-all text-caption text-ink-3" dir="ltr">
         {t("backtest.dataVersion")} {data.data_version ?? "—"}

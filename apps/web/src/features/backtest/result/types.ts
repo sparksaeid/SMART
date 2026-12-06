@@ -61,4 +61,20 @@ export interface BacktestResultDto {
 
 export interface ResultClient {
   result(token: string, runId: string, maxPoints?: number): Promise<BacktestResultDto>;
+  trades(token: string, runId: string, cursor?: number, limit?: number): Promise<TradesPageDto>;
+}
+
+export interface TradeDto {
+  side: string;
+  entry_time: string;
+  exit_time: string;
+  pnl: string;
+  r_multiple: string | null;
+  symbol: string;
+}
+
+export interface TradesPageDto {
+  items: TradeDto[];
+  total: number;
+  next_cursor: number | null;
 }
