@@ -111,6 +111,7 @@
 - **Depends**: T-003-07
 
 ### T-003-11 - Build the generic SchemaForm
+- **Status**: done 2026-12-06
 - **Goal**: Flat schema-driven form with every widget, validation, search, presets and diff.
 - **Files**: `apps/web/src/design/schema-form/*`, `apps/web/src/features/strategies/setup/*`.
 - **Acceptance**: a fixture schema renders all widgets; invalid input blocks Save; RTL passes.
