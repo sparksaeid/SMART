@@ -68,6 +68,7 @@
 - **Depends**: T-005-05, T-005-06
 
 ### T-005-08 - Add cancel, retry and idempotency
+- **Status**: done 2026-12-06
 - **Goal**: Cancel via Redis flag, idempotent POST, safe retry after crash.
 - **Files**: `apps/worker/src/smart_worker/jobs/backtest.py`, `apps/api/src/smart_api/services/backtest_service.py`.
 - **Acceptance**: cancel stops within one batch; retry does not duplicate trades; repeated POST

@@ -18,6 +18,37 @@ class BacktestJobError(RuntimeError):
     """The run cannot be executed."""
 
 
+class BacktestCanceled(RuntimeError):
+    """The run was canceled before completion."""
+
+
+class Cancellation(Protocol):
+    def is_canceled(self, run_id: UUID) -> bool: ...
+
+
+class MemoryCancellation:
+    def __init__(self) -> None:
+        self._canceled: set[UUID] = set()
+
+    def cancel(self, run_id: UUID) -> None:
+        self._canceled.add(run_id)
+
+    def is_canceled(self, run_id: UUID) -> bool:
+        return run_id in self._canceled
+
+
+class RedisCancellation:
+    def __init__(self, redis: Any) -> None:
+        self._redis = redis
+
+    @staticmethod
+    def key(run_id: UUID) -> str:
+        return f"backtest:cancel:{run_id}"
+
+    def is_canceled(self, run_id: UUID) -> bool:
+        return bool(self._redis.exists(self.key(run_id)))
+
+
 @dataclass(frozen=True, slots=True)
 class BacktestOutcome:
     summary: dict[str, Any]
@@ -45,6 +76,8 @@ class BacktestRepository(Protocol):
 
     def mark_failed(self, run_id: UUID, error: str) -> None: ...
 
+    def mark_canceled(self, run_id: UUID) -> None: ...
+
 
 class BacktestExecutor(Protocol):
     def run(
@@ -71,8 +104,13 @@ class ProgressTracker:
 
 
 class BacktestJob:
-    def __init__(self, repository: BacktestRepository) -> None:
+    def __init__(
+        self,
+        repository: BacktestRepository,
+        cancellation: Cancellation | None = None,
+    ) -> None:
         self._repository = repository
+        self._cancellation = cancellation
 
     def run(
         self,
@@ -81,6 +119,9 @@ class BacktestJob:
         executor: BacktestExecutor,
     ) -> BacktestOutcome:
         self._repository.mark_running(run_id)
+        if self._cancellation is not None and self._cancellation.is_canceled(run_id):
+            self._repository.mark_canceled(run_id)
+            raise BacktestCanceled("run canceled")
         tracker = ProgressTracker(self._repository, run_id)
         try:
             outcome = executor.run(snapshot, tracker.report)
@@ -91,6 +132,9 @@ class BacktestJob:
                 outcome.data_version,
             )
             return outcome
+        except BacktestCanceled:
+            self._repository.mark_canceled(run_id)
+            raise
         except Exception as exc:
             self._repository.mark_failed(run_id, str(exc))
             raise
@@ -106,6 +150,7 @@ class EngineExecutor:
         candles: Sequence[Candle],
         spec: SymbolSpec,
         initial_balance: Decimal | int | str = Decimal("1000"),
+        cancel: Callable[[], bool] | None = None,
     ) -> None:
         if not candles:
             raise BacktestJobError("backtest requires at least one candle")
@@ -113,6 +158,7 @@ class EngineExecutor:
         self._candles = tuple(candles)
         self._spec = spec
         self._initial_balance = initial_balance
+        self._cancel = cancel
 
     def run(
         self,
@@ -122,12 +168,15 @@ class EngineExecutor:
         inner = self._strategy_factory()
         total = len(self._candles)
         step = max(1, total // 20)
+        cancel = self._cancel
 
         class ReportingStrategy:
             def __init__(self) -> None:
                 self.count = 0
 
             def on_bar(self, context: Any) -> list[Any]:
+                if cancel is not None and cancel():
+                    raise BacktestCanceled("run canceled")
                 intents = inner.on_bar(context)
                 self.count += 1
                 if self.count % step == 0 or self.count == total:

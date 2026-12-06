@@ -55,6 +55,10 @@ class FakeRepository:
         self.status = "failed"
         self.failed = error
 
+    def mark_canceled(self, run_id: Any) -> None:
+        del run_id
+        self.status = "canceled"
+
 
 class ScriptedExecutor:
     def __init__(self, reports: list[int], *, fail: bool = False) -> None:
