@@ -14,7 +14,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Create branch 003-strategy-api from main and start T-003-10 (catalog, detail and version endpoints with the params schema).",
+  "next_action": "Create branch 003-schema-form from main and start T-003-11 (generic SchemaForm with every widget, validation, presets and diff).",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -85,7 +85,8 @@
       "T-003-06 done: Smart manifest + changelog, canonical sha256 content hash excluding the manifest/caches, loader verifies hash and key/version and isolates sibling modules; 5 SDK tests",
       "T-003-07 done: strategies/strategy_versions migration with DB trigger blocking published updates/deletes, audited draft->published repository transition; 3 integration tests and 16 integration tests green with local Postgres+Redis",
       "T-003-08 done: 600-bar Parquet golden fixture and exact 15-trade output (8 take-profit, 7 stop-loss) through the verified manifest loader; 1 golden test",
-      "T-003-09 done: smartctl strategy publish validates path/version/dirty tree, runs strategy+golden checks, verifies the hash, upserts a draft and publishes it with audit; same hash is idempotent and a changed hash is rejected; 5 CLI tests"
+      "T-003-09 done: smartctl strategy publish validates path/version/dirty tree, runs strategy+golden checks, verifies the hash, upserts a draft and publishes it with audit; same hash is idempotent and a changed hash is rejected; 5 CLI tests",
+      "T-003-10 done: authenticated catalog/detail/version API hides drafts, returns fa/en changelogs, stored params schema and language-specific risk disclaimer; 3 integration tests"
     ]
   }
 }
