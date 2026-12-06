@@ -67,6 +67,7 @@ def test_period_and_daily_quota_are_enforced() -> None:
 
 def test_policy_comes_from_settings_and_user_override() -> None:
     settings = Settings(
+        jwt_secret="s" * 32,
         backtest_max_concurrent_per_user=3,
         backtest_max_years=2,
         backtest_daily_quota=7,
