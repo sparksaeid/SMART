@@ -3,7 +3,11 @@ name = "smart-worker"
 version = "1.0.0"
 description = "Smart arq background workers."
 requires-python = ">=3.12,<3.13"
-dependencies = []
+dependencies = ["redis>=5.2", "smart-core", "smart-marketdata"]
+
+[tool.uv.sources]
+smart-core = { workspace = true }
+smart-marketdata = { workspace = true }
 
 [build-system]
 requires = ["hatchling>=1.27"]

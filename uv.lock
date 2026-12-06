@@ -1403,6 +1403,18 @@ requires-dist = [
 name = "smart-worker"
 version = "1.0.0"
 source = { editable = "apps/worker" }
+dependencies = [
+    { name = "redis" },
+    { name = "smart-core" },
+    { name = "smart-marketdata" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "redis", specifier = ">=5.2" },
+    { name = "smart-core", editable = "packages/core" },
+    { name = "smart-marketdata", editable = "packages/marketdata" },
+]
 
 [[package]]
 name = "sortedcontainers"

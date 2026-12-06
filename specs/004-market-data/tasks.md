@@ -68,6 +68,7 @@
 - **Depends**: T-004-03, T-004-04
 
 ### T-004-08 - Build the data-sync worker
+- **Status**: done 2026-12-06
 - **Goal**: Incremental sync job with locks, retries, manifest update and health record.
 - **Files**: `apps/worker/src/smart_worker/jobs/data_sync.py`.
 - **Acceptance**: a fixture provider syncs twice without duplicates; a lock prevents overlap.
