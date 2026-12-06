@@ -181,15 +181,26 @@
 - **Requirements**: FR-054, UX-012, UX-008, UX-009
 - **Depends**: T-005-11, T-001-08
 
-### T-005-14b - Build trades, analysis and sharing
-- **Goal**: Trades tab with cursor pagination, long/short + weekday/session + R breakdowns,
-  price markers and share-as-image.
-- **Files**: `apps/web/src/features/backtest/result/trades.tsx`, `.../analysis.tsx`, `.../share.ts`.
-- **Acceptance**: trades paginate, breakdown numbers match the summary, share produces a readable
-  image and the empty states render.
+### T-005-14b - Build trades and analysis tabs
+- **Status**: done 2026-12-06
+- **Goal**: Trades tab with cursor pagination plus long/short, weekday/session and R breakdowns.
+- **Files**: `apps/web/src/features/backtest/result/{TradesTab.tsx,AnalysisTab.tsx}`.
+- **Acceptance**: trades paginate, breakdown numbers match the summary, and empty states render.
 - **Test**: `apps/web/src/features/backtest/result/details.test.tsx`
-- **Requirements**: FR-054, FR-055, UX-009
+- **Requirements**: FR-054, UX-009
 - **Depends**: T-005-14
+
+### T-005-14c - Add price markers and the share card
+- **Goal**: A candles endpoint for a finished run plus an SVG price chart with entry/exit markers,
+  and a shareable result image.
+- **Files**: `apps/api/src/smart_api/routers/backtests.py`, `.../result/PriceChart.tsx`,
+  `.../result/share.ts`.
+- **Acceptance**: markers match the trade list; a foreign run gets 404; the share image contains
+  the headline metrics and works on a phone.
+- **Test**: `tests/integration/test_backtest_candles_api.py`,
+  `apps/web/src/features/backtest/result/price.test.tsx`.
+- **Requirements**: FR-054, SEC-005
+- **Depends**: T-005-14b, T-005-11
 
 ### T-005-15 - Add compare mode and the E2E smoke
 - **Goal**: Compare API/UI plus the setup -> result -> compare Playwright flow.
@@ -197,4 +208,4 @@
 - **Acceptance**: deltas match summaries; the E2E flow passes at 360 px in fa and en.
 - **Test**: `apps/web/e2e/backtest.spec.ts`
 - **Requirements**: FR-056, NFR-002
-- **Depends**: T-005-14b
+- **Depends**: T-005-14c
