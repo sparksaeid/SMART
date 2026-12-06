@@ -31,6 +31,7 @@ from smart_api.routers.me import router as me_router
 from smart_api.routers.notifications import router as notifications_router
 from smart_api.routers.settings import router as settings_router
 from smart_api.routers.strategies import router as strategies_router
+from smart_api.services.backtest_queue import BacktestQueue, LazyArqQueue
 from smart_api.ws.backtest import router as ws_backtest_router
 from smart_api.ws.hub import ProgressHub, RedisProgressHub
 
@@ -45,9 +46,16 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     app.state.redis = redis
     if getattr(app.state, "progress_hub", None) is None:
         app.state.progress_hub = RedisProgressHub(redis)
+    if getattr(app.state, "backtest_queue", None) is None:
+        app.state.backtest_queue = LazyArqQueue(settings.redis_url)
     try:
         yield
     finally:
+        queue = getattr(app.state, "backtest_queue", None)
+        if queue is not None:
+            close = getattr(queue, "aclose", None)
+            if close is not None:
+                await close()
         await redis.aclose()
         await engine.dispose()
 
@@ -105,6 +113,7 @@ def create_app(
     settings: Settings | None = None,
     *,
     progress_hub: ProgressHub | None = None,
+    backtest_queue: BacktestQueue | None = None,
 ) -> FastAPI:
     resolved = settings or get_settings()
     configure_logging(resolved.log_level, json_logs=resolved.app_env != "dev")
@@ -112,6 +121,7 @@ def create_app(
     app = FastAPI(title="Smart API", version="1.0.0", lifespan=lifespan)
     app.state.settings = resolved
     app.state.progress_hub = progress_hub
+    app.state.backtest_queue = backtest_queue
     app.add_exception_handler(AppError, _app_error_handler)
     app.add_exception_handler(RequestValidationError, _validation_error_handler)
 
