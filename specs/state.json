@@ -16,7 +16,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Create branch 005-backtest-new-ui from main and start T-005-12 (new-backtest screen with period chips, single symbol, costs and submit).",
+  "next_action": "Create branch 005-backtest-running-ui from main and start T-005-13 (running screen: WS progress ring, simulated date, mini equity, ETA and cancel).",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -124,7 +124,8 @@
       "T-005-11c done: sync psycopg repository claims queued runs, keeps progress monotonic with simulated_at, upserts verified artifact rows in the finalize transaction, publishes Redis events only on transitions, and never marks tampered artifacts done; migration d4b8e2a61f13; 3 integration tests; full suite 269 passed; PR #64 merged at f82b8f4",
       "T-005-11d inserted for the real executor (strategy/candles/spec loading, trades/equity extraction, metrics, arq bootstrap) before the running-screen UI",
       "T-005-11d done: verified strategy code (hash checked against the catalog), paper specs, Parquet candles, dense reconstructed equity reconciled to the final snapshot, golden 15 trades/1032.65008 balance reproduced, arq task finalizes with 2 artifact rows and Redis running/done events, cancel stops after one bar; 4 integration tests; full suite 272 passed; PR #65 merged at c54be7b",
-      "Multi-symbol backtests are rejected (422 single_symbol_only) and recorded as open question Q22; data_version is now persisted at submission"
+      "Multi-symbol backtests are rejected (422 single_symbol_only) and recorded as open question Q22; data_version is now persisted at submission",
+      "T-005-12 done: new-backtest screen loads owned instances, 1M/3M/6M/1Y/custom periods, single-symbol chips, timeframe segmented, balance/leverage/risk steppers, cost/data summary, inline validation, localized coverage/limit errors and a queued panel; 5 frontend tests; 57 frontend tests total"
     ]
   }
 }
