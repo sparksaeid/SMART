@@ -59,6 +59,7 @@
 - **Depends**: T-004-03
 
 ### T-004-07 - Add quality checks and the report
+- **Status**: done 2026-12-06
 - **Goal**: Gap/duplicate/outlier/zero-volume/spread checks with reason codes and ranges.
 - **Files**: `packages/marketdata/src/smart_marketdata/quality.py`.
 - **Acceptance**: every injected defect is detected with the expected range and reason.
