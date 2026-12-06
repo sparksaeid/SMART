@@ -50,6 +50,7 @@
 - **Depends**: T-005-03, T-005-04, T-002-10
 
 ### T-005-06 - Compute result metrics
+- **Status**: done 2026-12-06
 - **Goal**: The full FR-054 metric set from trades/equity with documented formulas.
 - **Files**: `packages/engine/src/smart_engine/metrics.py`, `docs/engine/metrics.md`.
 - **Acceptance**: a hand-computed fixture matches every metric to the documented rounding.
