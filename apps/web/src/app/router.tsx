@@ -8,9 +8,11 @@ import { AboutPage } from "../features/settings/AboutPage";
 import { SettingsPage } from "../features/settings/SettingsPage";
 import { BacktestPage } from "./pages/BacktestPage";
 import { HomePage } from "./pages/HomePage";
+import { InstanceSetupPage } from "./pages/InstanceSetupPage";
 import { MorePage } from "./pages/MorePage";
 import { PositionsPage } from "./pages/PositionsPage";
 import { StrategiesPage } from "./pages/StrategiesPage";
+import { StrategyDetailPage } from "./pages/StrategyDetailPage";
 import { Shell } from "./Shell";
 
 export function AppRoutes() {
@@ -27,6 +29,8 @@ export function AppRoutes() {
         <Route index element={<HomePage />} />
         <Route path="positions" element={<PositionsPage />} />
         <Route path="strategies" element={<StrategiesPage />} />
+        <Route path="strategies/:key" element={<StrategyDetailPage />} />
+        <Route path="strategies/:key/:version/setup" element={<InstanceSetupPage />} />
         <Route path="backtest" element={<BacktestPage />} />
         <Route path="more" element={<MorePage />} />
         <Route path="notifications" element={<NotificationsPage />} />

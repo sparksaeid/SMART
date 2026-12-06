@@ -120,6 +120,7 @@
 - **Depends**: T-003-02, T-001-07
 
 ### T-003-12 - Build catalog, detail and instance creation UI
+- **Status**: done 2026-12-06
 - **Goal**: Catalog cards, detail/version history and the instance setup shell.
 - **Files**: `apps/web/src/features/strategies/{Catalog,Detail,InstanceSetup}.tsx`.
 - **Acceptance**: only published versions selectable; the disclaimer is visible; Save creates a
