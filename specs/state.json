@@ -131,7 +131,7 @@
       "T-005-14 done: result overview loads the result API, shows the signed net-profit hero, 10 KPI cards, a tokenized SVG equity chart with hatched drawdown and pointer crosshair, and a monthly P&L heatmap; error/missing/Persian states covered; 4 tests; 68 frontend tests total; PR #69 merged at 7f820a9",
       "T-005-14b done: Overview/Trades/Analysis tabs with cursor-paginated trade rows, long/short and weekday/session tables, R-distribution bars and empty/error states; 3 tests; 71 frontend tests total; PR #70 merged at 25a61aa",
       "T-005-14c added for price markers (candles endpoint) and the share card; T-005-15 now depends on it",
-      "T-005-14c done: trade artifacts v2 store entry/exit prices (v1 still readable), GET /candles returns owned downsampled OHLC, and the Overview renders a tokenized price chart with entry triangles and exit circles; 1 backend + 3 frontend tests; full suite 274 backend / 74 frontend; PR #71 merged at 2cc98ba",
+      "T-005-14c done: trade artifacts v2 store entry/exit prices (v1 still readable), GET /candles returns owned downsampled OHLC, and the Overview renders a tokenized price chart with entry triangles and exit circles; 1 backend + 3 frontend tests; full suite 274 backend / 74 frontend; PR #71 merged at 2cc98ba"
     ]
   }
 }
