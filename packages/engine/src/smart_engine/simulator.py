@@ -14,7 +14,8 @@ from smart_engine.clock import SimClock
 from smart_engine.context import Context, MarketDataView
 from smart_engine.events import Event, EventStream, EventType
 from smart_engine.execution import ExecutionModel, Rejected, SimulatedExecution, Unknown
-from smart_engine.intents import Close, Intent, Modify, Nothing, Open
+from smart_engine.fill import resolve_position_exit
+from smart_engine.intents import Close, Intent, Modify, ModifyPosition, Nothing, Open
 from smart_engine.orders import OrderLifecycle
 from smart_engine.portfolio import Portfolio
 from smart_engine.types import (
@@ -28,7 +29,7 @@ from smart_engine.types import (
 
 
 class Strategy(Protocol):
-    def on_bar(self, context: Context) -> Intent: ...
+    def on_bar(self, context: Context) -> list[Intent]: ...
 
 
 class RiskApprover(Protocol):
@@ -133,6 +134,14 @@ class Simulator:
             self._order_event(lifecycle, result.occurred_at, "filled")
             self._orders.append(lifecycle)
             self.portfolio.apply(result, mark_prices={self.spec.symbol: candle.close})
+            if intent.stop_loss is not None or intent.take_profit is not None:
+                position = self.portfolio.position(intent.symbol)
+                if position is not None:
+                    self.portfolio.protect(
+                        position.position_id,
+                        stop_loss=intent.stop_loss,
+                        take_profit=intent.take_profit,
+                    )
             return
 
         reason = result.reason if isinstance(result, (Rejected, Unknown)) else "rejected"
@@ -143,6 +152,86 @@ class Simulator:
         )
         self._order_event(lifecycle, self.clock.now, "rejected")
         self._orders.append(lifecycle)
+
+    def _close(self, intent: Close, candle: Candle) -> None:
+        position = self.portfolio.position(self.spec.symbol)
+        if position is None or position.position_id != intent.position_id:
+            return
+        quantity = intent.quantity or position.quantity
+        quantity = min(quantity, position.quantity)
+        self._execute(
+            Open(
+                symbol=self.spec.symbol,
+                side=Side.SELL if position.side is Side.BUY else Side.BUY,
+                quantity=quantity,
+            ),
+            candle,
+        )
+
+    def _resolve_exit(self, candle: Candle) -> None:
+        position = self.portfolio.position(self.spec.symbol)
+        if position is None:
+            return
+        exit = resolve_position_exit(position, candle)
+        if exit is None:
+            return
+        side = Side.SELL if position.side is Side.BUY else Side.BUY
+        fill = Fill(
+            order_id=f"exit-{position.position_id}",
+            symbol=self.spec.symbol,
+            side=side,
+            quantity=position.quantity,
+            price=exit.price,
+            occurred_at=exit.at,
+            commission=self.spec.commission_per_lot * position.quantity,
+        )
+        self.events.emit(
+            EventType.ORDER,
+            at=exit.at,
+            payload={
+                "client_order_id": fill.order_id,
+                "symbol": fill.symbol,
+                "side": side.value,
+                "quantity": fill.quantity,
+                "status": f"exit_{exit.reason}",
+            },
+        )
+        self.portfolio.apply(fill, mark_prices={self.spec.symbol: candle.close})
+
+    def _modify_position(self, intent: ModifyPosition, candle: Candle) -> None:
+        position = next(
+            (item for item in self.portfolio.positions if item.position_id == intent.position_id),
+            None,
+        )
+        if position is None:
+            return
+        long = position.side is Side.BUY
+        stop_ok = intent.stop_loss is None or (
+            intent.stop_loss < candle.close if long else intent.stop_loss > candle.close
+        )
+        target_ok = intent.take_profit is None or (
+            intent.take_profit > candle.close if long else intent.take_profit < candle.close
+        )
+        if not stop_ok or not target_ok:
+            return
+        updated = self.portfolio.protect(
+            intent.position_id,
+            stop_loss=intent.stop_loss,
+            take_profit=intent.take_profit,
+        )
+        if updated is None:
+            return
+        self.events.emit(
+            EventType.ORDER,
+            at=self.clock.now,
+            payload={
+                "client_order_id": f"modify-{updated.position_id}",
+                "symbol": updated.symbol,
+                "side": updated.side.value,
+                "quantity": updated.quantity,
+                "status": "modified",
+            },
+        )
 
     def _context(self, candle: Candle) -> Context:
         return Context(
@@ -161,31 +250,29 @@ class Simulator:
     def run(self) -> SimulationResult:
         for candle in self.candles:
             self.clock.advance_to(candle.close_time)
+            self._resolve_exit(candle)
             context = self._context(candle)
-            intent = self.strategy.on_bar(context)
-            self.events.emit(
-                EventType.SIGNAL,
-                at=self.clock.now,
-                payload={"intent": type(intent).__name__},
-            )
-
-            if isinstance(intent, Open):
-                self._execute(intent, candle)
-            elif isinstance(intent, Close):
-                position = self.portfolio.position(self.spec.symbol)
-                if position is not None and position.position_id == intent.position_id:
-                    quantity = intent.quantity or position.quantity
-                    quantity = min(quantity, position.quantity)
-                    self._execute(
-                        Open(
-                            symbol=self.spec.symbol,
-                            side=Side.SELL if position.side is Side.BUY else Side.BUY,
-                            quantity=quantity,
-                        ),
-                        candle,
-                    )
-            elif isinstance(intent, (Modify, Nothing)):
-                continue
+            intents = self.strategy.on_bar(context)
+            if not intents:
+                self.events.emit(
+                    EventType.SIGNAL,
+                    at=self.clock.now,
+                    payload={"intent": "Nothing"},
+                )
+            for intent in intents:
+                self.events.emit(
+                    EventType.SIGNAL,
+                    at=self.clock.now,
+                    payload={"intent": type(intent).__name__},
+                )
+                if isinstance(intent, Open):
+                    self._execute(intent, candle)
+                elif isinstance(intent, Close):
+                    self._close(intent, candle)
+                elif isinstance(intent, ModifyPosition):
+                    self._modify_position(intent, candle)
+                elif isinstance(intent, (Modify, Nothing)):
+                    continue
 
         final = self.portfolio.snapshot(
             {self.spec.symbol: self.candles[-1].close},

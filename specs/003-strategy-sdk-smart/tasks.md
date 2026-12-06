@@ -51,6 +51,7 @@
 - **Depends**: T-003-04
 
 ### T-003-05b - Align the simulator with SDK intents and apply stop management
+- **Status**: done 2026-12-06
 - **Goal**: Consume `list[Intent]`, add a position-level protection intent and apply it in the
   engine before the golden fixture.
 - **Files**: `packages/engine/src/smart_engine/{simulator.py,intents.py,portfolio.py}`,

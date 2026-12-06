@@ -9,7 +9,7 @@ from typing import Any
 
 import pytest
 from smart_engine.context import Context
-from smart_engine.intents import Close, Intent, Nothing, Open
+from smart_engine.intents import Close, Intent, Open
 from smart_engine.simulator import Simulator
 from smart_engine.types import Candle, Side, SymbolSpec, Timeframe
 
@@ -23,13 +23,13 @@ class Swing:
     def __init__(self) -> None:
         self.count = 0
 
-    def on_bar(self, context: Context) -> Intent:
+    def on_bar(self, context: Context) -> list[Intent]:
         self.count += 1
         if context.position is None and self.count % 8 == 1:
-            return Open(symbol=context.symbol, side=Side.BUY, quantity=Decimal("0.10"))
+            return [Open(symbol=context.symbol, side=Side.BUY, quantity=Decimal("0.10"))]
         if context.position is not None:
-            return Close(position_id=context.position.position_id)
-        return Nothing()
+            return [Close(position_id=context.position.position_id)]
+        return []
 
 
 def spec() -> SymbolSpec:

@@ -8,7 +8,7 @@ from typing import Any, ClassVar
 from params import SmartParams
 from smart_core.money import ZERO
 from smart_engine.types import Side
-from smart_strategy_sdk import Context, Intent, Modify, Nothing, Open, Strategy
+from smart_strategy_sdk import Context, Intent, ModifyPosition, Nothing, Open, Strategy
 
 MIN_LOT = Decimal("0.01")
 
@@ -105,8 +105,7 @@ class SmartStrategy(Strategy):
         valid = current < candidate < price if long else price < candidate < current
         if not valid or candidate == current:
             return Nothing()
-        # shortcut: Modify targets the position id until the SDK gains a position-level intent.
-        return Modify(order_id=position.position_id, stop_loss=candidate)
+        return ModifyPosition(position_id=position.position_id, stop_loss=candidate)
 
     def on_bar(self, ctx: Context) -> list[Intent]:
         fast = ctx.ema(self.params.fast_ema)

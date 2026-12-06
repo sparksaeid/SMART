@@ -59,6 +59,26 @@ class Portfolio:
             opened_at=fill.occurred_at,
         )
 
+    def protect(
+        self,
+        position_id: str,
+        *,
+        stop_loss: Decimal | None = None,
+        take_profit: Decimal | None = None,
+    ) -> Position | None:
+        """Update the protective levels of one open position; None means unchanged."""
+        for symbol, position in self._positions.items():
+            if position.position_id != position_id:
+                continue
+            updated = replace(
+                position,
+                stop_loss=position.stop_loss if stop_loss is None else stop_loss,
+                take_profit=position.take_profit if take_profit is None else take_profit,
+            )
+            self._positions[symbol] = updated
+            return updated
+        return None
+
     def apply(self, fill: Fill, *, mark_prices: Mapping[str, Decimal]) -> AccountSnapshot:
         spec = self._specs.get(fill.symbol)
         if spec is None:
@@ -103,6 +123,7 @@ class Portfolio:
             EventType.FILL,
             at=fill.occurred_at,
             payload={
+                "order_id": fill.order_id,
                 "symbol": fill.symbol,
                 "side": fill.side.value,
                 "quantity": fill.quantity,

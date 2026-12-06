@@ -30,6 +30,21 @@ This file records the P2 assumptions before simulator/portfolio work. All prices
 - `PositionExit.at` is the bar close time until M1/lowest-timeframe resolution is added.
 - Session/news gates and weekend behavior are separate P8 engine gates.
 
+## Simulator wiring
+
+- `Strategy.on_bar` returns `list[Intent]`; every intent is emitted and handled in order. An empty
+  list emits one `Nothing` signal so the per-bar event heartbeat is preserved.
+- An entry attaches the `Open` intent's SL/TP to the new position after the fill. The entry bar
+  itself is not checked for an exit because the position did not exist before its close.
+- From the next bar onward, `resolve_position_exit` runs before the strategy decision. An exit is
+  recorded as an `ORDER` event with status `exit_stop_loss` or `exit_take_profit` and filled at the
+  stop/target or the gapped open; `SL` still wins when both levels are touched.
+- `ModifyPosition` updates an open position's protection only when the new stop/target is on the
+  correct side of the bar close (long: stop below, target above; short mirrored). Invalid levels
+  are ignored.
+- `Modify` remains the order-level intent for resting orders; the simulator has no resting-order
+  book yet, so it is a no-op until P5.
+
 ## Unknown live state
 
 `Unknown` is part of the execution port for broker-backed adapters. The live runner must retain
