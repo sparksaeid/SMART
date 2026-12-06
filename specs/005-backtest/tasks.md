@@ -23,6 +23,7 @@
 - **Depends**: T-003-10, T-005-01
 
 ### T-005-03 - Add coverage checks and the cache key
+- **Status**: done 2026-12-06
 - **Goal**: Refuse uncovered periods and compute the canonical cache key.
 - **Files**: `apps/api/src/smart_api/services/backtest_cache.py`.
 - **Acceptance**: same inputs -> same key; coverage failure returns available range; no job.
