@@ -1,0 +1,144 @@
+"""Draft strategy instance creation and listing."""
+
+from __future__ import annotations
+
+import re
+from typing import Annotated, Any, cast
+from uuid import UUID
+
+from fastapi import APIRouter, Depends, Request
+from smart_core.errors import AppError, ErrorCode
+from sqlalchemy import Select, select
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
+
+from smart_api.audit import write_audit
+from smart_api.auth.dependencies import get_current_user
+from smart_api.deps import get_session
+from smart_api.models.strategy import Strategy, StrategyVersion
+from smart_api.models.strategy_instance import StrategyInstance
+from smart_api.models.user import User
+from smart_api.schemas.instance import InstanceCreate, InstanceListResponse, InstanceResponse
+from smart_api.services.strategy_params import merge_and_validate
+
+router = APIRouter(prefix="/instances", tags=["instances"])
+SYMBOL_RE = re.compile(r"^[A-Z0-9._-]{3,20}$")
+
+
+def _symbols(values: list[str]) -> list[str]:
+    cleaned = sorted({value.strip().upper() for value in values if value.strip()})
+    invalid = [value for value in cleaned if not SYMBOL_RE.fullmatch(value)]
+    if not cleaned or invalid:
+        raise AppError(
+            ErrorCode.VALIDATION_ERROR,
+            "Invalid symbols",
+            status_code=422,
+            details={"symbols": invalid or ["empty"]},
+        )
+    return cleaned
+
+
+def _response(instance: StrategyInstance, version: StrategyVersion) -> InstanceResponse:
+    return InstanceResponse(
+        id=instance.id,
+        name=instance.name,
+        strategy_key=version.strategy.key,
+        version=version.version,
+        params=instance.params,
+        symbols=instance.symbols,
+        timeframe=instance.timeframe,
+        status=instance.status,
+        created_at=instance.created_at,
+    )
+
+
+def _version_statement(key: str, version: str) -> Select[Any]:
+    return (
+        select(StrategyVersion)
+        .join(Strategy)
+        .options(selectinload(StrategyVersion.strategy))
+        .where(
+            Strategy.key == key,
+            Strategy.status == "active",
+            StrategyVersion.version == version,
+            StrategyVersion.status == "published",
+        )
+    )
+
+
+@router.post("", response_model=InstanceResponse, status_code=201)
+async def create_instance(
+    payload: InstanceCreate,
+    request: Request,
+    user: Annotated[User, Depends(get_current_user)],
+    session: Annotated[AsyncSession, Depends(get_session)],
+) -> InstanceResponse:
+    version = await session.scalar(_version_statement(payload.strategy_key, payload.version))
+    if version is None:
+        raise AppError(ErrorCode.NOT_FOUND, "Published version not found", status_code=404)
+    params = merge_and_validate(version.params_schema, payload.params)
+    name = (payload.name or "").strip() or f"{version.strategy.name} {version.version}"
+    instance = StrategyInstance(
+        user_id=user.id,
+        strategy_version_id=version.id,
+        name=name,
+        params=params,
+        symbols=_symbols(payload.symbols),
+        timeframe=payload.timeframe.upper(),
+        status="draft",
+    )
+    session.add(instance)
+    await session.flush()
+    await write_audit(
+        session,
+        actor_id=user.id,
+        action="instance.created",
+        entity="strategy_instance",
+        entity_id=str(instance.id),
+        diff={"strategy": version.strategy.key, "version": version.version},
+        request=request,
+    )
+    await session.commit()
+    await session.refresh(instance)
+    return _response(instance, version)
+
+
+@router.get("", response_model=InstanceListResponse)
+async def list_instances(
+    user: Annotated[User, Depends(get_current_user)],
+    session: Annotated[AsyncSession, Depends(get_session)],
+) -> InstanceListResponse:
+    statement = (
+        select(StrategyInstance)
+        .options(
+            selectinload(StrategyInstance.strategy_version).selectinload(StrategyVersion.strategy)
+        )
+        .where(StrategyInstance.user_id == user.id)
+        .order_by(StrategyInstance.created_at.desc())
+    )
+    rows = (await session.scalars(statement)).all()
+    return InstanceListResponse(
+        items=[_response(instance, instance.strategy_version) for instance in rows]
+    )
+
+
+@router.get("/{instance_id}", response_model=InstanceResponse)
+async def get_instance(
+    instance_id: UUID,
+    user: Annotated[User, Depends(get_current_user)],
+    session: Annotated[AsyncSession, Depends(get_session)],
+) -> InstanceResponse:
+    statement = (
+        select(StrategyInstance)
+        .options(
+            selectinload(StrategyInstance.strategy_version).selectinload(StrategyVersion.strategy)
+        )
+        .where(
+            StrategyInstance.id == instance_id,
+            StrategyInstance.user_id == user.id,
+        )
+    )
+    instance = cast(StrategyInstance | None, await session.scalar(statement))
+    if instance is None:
+        raise AppError(ErrorCode.NOT_FOUND, "Instance not found", status_code=404)
+    return _response(instance, instance.strategy_version)

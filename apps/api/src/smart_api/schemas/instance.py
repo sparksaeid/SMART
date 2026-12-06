@@ -1,0 +1,36 @@
+"""Strategy instance request and response models."""
+
+from __future__ import annotations
+
+from datetime import datetime
+from typing import Any
+from uuid import UUID
+
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class InstanceCreate(BaseModel):
+    strategy_key: str = Field(pattern=r"^[a-z][a-z0-9_]*$")
+    version: str = Field(pattern=r"^\d+\.\d+\.\d+$")
+    params: dict[str, Any]
+    symbols: list[str] = Field(min_length=1, max_length=20)
+    timeframe: str = Field(pattern=r"^[A-Za-z0-9]{2,8}$")
+    name: str | None = Field(default=None, max_length=64)
+
+
+class InstanceResponse(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    id: UUID
+    name: str
+    strategy_key: str
+    version: str
+    params: dict[str, Any]
+    symbols: list[str]
+    timeframe: str
+    status: str
+    created_at: datetime
+
+
+class InstanceListResponse(BaseModel):
+    items: list[InstanceResponse]
