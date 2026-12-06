@@ -17,6 +17,11 @@ from smart_api.models.backtest import BacktestArtifact, BacktestRun
 from smart_api.models.user import User
 from smart_api.schemas.backtest import BacktestRequest
 from smart_api.schemas.backtest_candles import BacktestCandlesResponse, CandleOut
+from smart_api.schemas.backtest_compare import (
+    BacktestCompareResponse,
+    CompareRequest,
+    CompareRun,
+)
 from smart_api.schemas.backtest_result import (
     BacktestResultResponse,
     BacktestTradesResponse,
@@ -31,6 +36,7 @@ from smart_api.schemas.backtest_run import (
     BacktestSubmitResponse,
 )
 from smart_api.services.backtest_candles import CandleReadError, read_run_candles
+from smart_api.services.backtest_compare import compare_summaries
 from smart_api.services.backtest_cursor import decode_cursor, encode_cursor
 from smart_api.services.backtest_queue import BacktestQueue
 from smart_api.services.backtest_results import (
@@ -109,6 +115,32 @@ async def list_runs(
     return BacktestRunListResponse(
         items=[_run_response(run) for run in items],
         next_cursor=next_cursor,
+    )
+
+
+@router.post("/compare", response_model=BacktestCompareResponse)
+async def compare(
+    payload: CompareRequest,
+    user: Annotated[User, Depends(get_current_user)],
+    session: Annotated[AsyncSession, Depends(get_session)],
+) -> BacktestCompareResponse:
+    rows = (
+        await session.scalars(
+            select(BacktestRun).where(
+                BacktestRun.id.in_(payload.run_ids),
+                BacktestRun.user_id == user.id,
+            )
+        )
+    ).all()
+    if len(rows) != 2:
+        raise AppError(ErrorCode.NOT_FOUND, "Backtest not found", status_code=404)
+    if any(run.status != "done" for run in rows):
+        raise AppError(ErrorCode.CONFLICT, "Backtest is not finished", status_code=409)
+    by_id = {run.id: run for run in rows}
+    first, second = (by_id[run_id] for run_id in payload.run_ids)
+    return BacktestCompareResponse(
+        runs=[_compare_run(first), _compare_run(second)],
+        deltas=compare_summaries(first.summary or {}, second.summary or {}),
     )
 
 
@@ -260,6 +292,16 @@ async def get_trades(
         ],
         total=len(trades),
         next_cursor=next_cursor,
+    )
+
+
+def _compare_run(run: BacktestRun) -> CompareRun:
+    snapshot = run.request_snapshot or {}
+    symbols = snapshot.get("symbols") or ["—"]
+    return CompareRun(
+        run_id=run.id,
+        symbol=str(symbols[0]),
+        timeframe=str(snapshot.get("timeframe") or "—"),
     )
 
 
