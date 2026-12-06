@@ -42,6 +42,7 @@ class Settings(BaseSettings):
     database_url: str = "postgresql+asyncpg://smart:smart@localhost:5432/smart"
     redis_url: str = "redis://localhost:6379/0"
     data_dir: Path = Path("./data")
+    strategies_dir: Path = Path("packages/strategies")
 
     rate_limit_auth_per_minute: int = Field(10, ge=1)
     rate_limit_read_per_minute: int = Field(120, ge=1)

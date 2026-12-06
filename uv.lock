@@ -1495,6 +1495,7 @@ dependencies = [
     { name = "smart-core" },
     { name = "smart-engine" },
     { name = "smart-marketdata" },
+    { name = "smart-strategy-sdk" },
     { name = "sqlalchemy" },
 ]
 
@@ -1506,6 +1507,7 @@ requires-dist = [
     { name = "smart-core", editable = "packages/core" },
     { name = "smart-engine", editable = "packages/engine" },
     { name = "smart-marketdata", editable = "packages/marketdata" },
+    { name = "smart-strategy-sdk", editable = "packages/strategy_sdk" },
     { name = "sqlalchemy", specifier = ">=2.0.36" },
 ]
 

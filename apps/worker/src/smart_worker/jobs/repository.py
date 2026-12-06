@@ -42,6 +42,7 @@ class WorkerRun:
     run_id: UUID
     status: str
     snapshot: dict[str, Any]
+    data_version: str | None = None
 
 
 class DatabaseBacktestRepository:
@@ -64,7 +65,10 @@ class DatabaseBacktestRepository:
         with self._engine.connect() as connection:
             row = (
                 connection.execute(
-                    text("SELECT id, status, request_snapshot FROM backtest_runs WHERE id = :id"),
+                    text(
+                        "SELECT id, status, request_snapshot, data_version "
+                        "FROM backtest_runs WHERE id = :id"
+                    ),
                     {"id": run_id},
                 )
                 .mappings()
@@ -76,6 +80,7 @@ class DatabaseBacktestRepository:
             run_id=row["id"],
             status=row["status"],
             snapshot=dict(row["request_snapshot"]),
+            data_version=row["data_version"],
         )
 
     def strategy_hash(self, strategy_key: str, version: str) -> str | None:

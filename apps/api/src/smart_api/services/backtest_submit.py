@@ -62,6 +62,13 @@ async def submit_backtest(
         snapshot = build_snapshot(instance, instance.strategy_version, payload, now=current)
     except PreflightError as exc:
         raise AppError(ErrorCode.VALIDATION_ERROR, str(exc), status_code=422) from exc
+    if len(snapshot.symbols) != 1:
+        raise AppError(
+            ErrorCode.VALIDATION_ERROR,
+            "One symbol per backtest is supported in this release",
+            status_code=422,
+            details={"reason": "single_symbol_only", "symbols": snapshot.symbols},
+        )
 
     plan = prepare_submission(
         snapshot,
@@ -96,6 +103,7 @@ async def submit_backtest(
         snapshot,
         cache_key=plan.cache_key,
         idempotency_key=payload.idempotency_key,
+        data_version=plan.coverage.data_version,
     )
     if not created:
         return SubmitOutcome(run, False)

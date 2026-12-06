@@ -16,7 +16,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Create branch 005-backtest-executor from main and start T-005-11d (real executor over stored candles, metrics, artifacts, arq bootstrap, progress/cancel wiring).",
+  "next_action": "Create branch 005-backtest-new-ui from main and start T-005-12 (new-backtest screen with period chips, single symbol, costs and submit).",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -122,7 +122,9 @@
       "T-005-11b done: POST/list/status/cancel with coverage 422 details, cache hits without a job, explained 409 limits, keyset cursor list, idempotent cancel and a lazy arq queue; migration f3a7c1d90b24 widens cache_key to 71; 3 integration tests; full suite 266 passed; PR #63 merged at b6f50a4",
       "Task gap found: no production worker bootstrap/wiring task existed; T-005-11c was inserted (arq worker, DB repository, strategy/data loading, artifacts, metrics, progress, notifications)",
       "T-005-11c done: sync psycopg repository claims queued runs, keeps progress monotonic with simulated_at, upserts verified artifact rows in the finalize transaction, publishes Redis events only on transitions, and never marks tampered artifacts done; migration d4b8e2a61f13; 3 integration tests; full suite 269 passed; PR #64 merged at f82b8f4",
-      "T-005-11d inserted for the real executor (strategy/candles/spec loading, trades/equity extraction, metrics, arq bootstrap) before the running-screen UI"
+      "T-005-11d inserted for the real executor (strategy/candles/spec loading, trades/equity extraction, metrics, arq bootstrap) before the running-screen UI",
+      "T-005-11d done: verified strategy code (hash checked against the catalog), paper specs, Parquet candles, dense reconstructed equity reconciled to the final snapshot, golden 15 trades/1032.65008 balance reproduced, arq task finalizes with 2 artifact rows and Redis running/done events, cancel stops after one bar; 4 integration tests; full suite 272 passed",
+      "Multi-symbol backtests are rejected (422 single_symbol_only) and recorded as open question Q22; data_version is now persisted at submission"
     ]
   }
 }

@@ -201,11 +201,16 @@ def headers(token: str) -> dict[str, str]:
 
 
 def body(
-    instance_id: UUID, *, start: datetime = JAN, end: datetime = FEB, key: str | None = None
+    instance_id: UUID,
+    *,
+    start: datetime = JAN,
+    end: datetime = FEB,
+    key: str | None = None,
+    symbols: list[str] | None = None,
 ) -> dict[str, Any]:
     payload: dict[str, Any] = {
         "instance_id": str(instance_id),
-        "symbols": ["EURUSD"],
+        "symbols": symbols or ["EURUSD"],
         "timeframe": "M15",
         "start": start.isoformat(),
         "end": end.isoformat(),
@@ -256,6 +261,8 @@ def test_submit_is_idempotent_and_lists_owned_runs(tmp_path: Path) -> None:
             status = client.get(f"/api/v1/backtests/{run_id}", headers=headers(token))
             assert status.status_code == 200
             assert status.json()["progress"] == 0
+            assert status.json()["data_version"].startswith("sha256:")
+            assert status.json()["simulated_at"] is None
 
             listing = client.get("/api/v1/backtests", headers=headers(token)).json()
             assert [item["id"] for item in listing["items"]] == [run_id]
@@ -290,6 +297,14 @@ def test_coverage_and_limits_are_explained(tmp_path: Path) -> None:
             assert details["available_to"].startswith("2026-02-01")
             assert queue.jobs == []
             assert asyncio.run(run_count(url)) == 0
+
+            multi = client.post(
+                "/api/v1/backtests",
+                json=body(instance_id, symbols=["EURUSD", "GBPUSD"]),
+                headers=headers(token),
+            )
+            assert multi.status_code == 422
+            assert multi.json()["error"]["details"]["reason"] == "single_symbol_only"
 
         limited = settings(url, tmp_path, backtest_max_concurrent_per_user=1)
         with TestClient(create_app(limited, backtest_queue=queue)) as client:

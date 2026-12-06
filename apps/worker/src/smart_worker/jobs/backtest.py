@@ -169,27 +169,16 @@ class EngineExecutor:
         progress: Callable[[int, datetime | None], None],
     ) -> BacktestOutcome:
         inner = self._strategy_factory()
-        total = len(self._candles)
-        step = max(1, total // 20)
-        cancel = self._cancel
-
-        class ReportingStrategy:
-            def __init__(self) -> None:
-                self.count = 0
-
-            def on_bar(self, context: Any) -> list[Any]:
-                if cancel is not None and cancel():
-                    raise BacktestCanceled("run canceled")
-                intents = inner.on_bar(context)
-                self.count += 1
-                if self.count % step == 0 or self.count == total:
-                    progress(min(99, int(self.count * 100 / total)), context.now)
-                return cast(list[Any], intents)
-
+        strategy = wrap_with_progress(
+            inner,
+            total=len(self._candles),
+            progress=progress,
+            cancel=self._cancel,
+        )
         balance = Decimal(str(snapshot.get("initial_balance", self._initial_balance)))
         result = Simulator(
             spec=self._spec,
-            strategy=ReportingStrategy(),
+            strategy=strategy,
             candles=self._candles,
             initial_balance=balance,
         ).run()
@@ -204,6 +193,31 @@ class EngineExecutor:
             artifacts={},
             data_version=snapshot.get("data_version"),
         )
+
+
+def wrap_with_progress(
+    inner: Any,
+    *,
+    total: int,
+    progress: Callable[[int, datetime | None], None],
+    cancel: Callable[[], bool] | None,
+) -> Any:
+    step = max(1, total // 20)
+
+    class ReportingStrategy:
+        def __init__(self) -> None:
+            self.count = 0
+
+        def on_bar(self, context: Any) -> list[Any]:
+            if cancel is not None and cancel():
+                raise BacktestCanceled("run canceled")
+            intents = inner.on_bar(context)
+            self.count += 1
+            if self.count % step == 0 or self.count == total:
+                progress(min(99, int(self.count * 100 / total)), context.now)
+            return cast(list[Any], intents)
+
+    return ReportingStrategy()
 
 
 async def backtest_task(
