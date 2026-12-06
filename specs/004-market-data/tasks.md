@@ -23,6 +23,7 @@
 - **Depends**: T-004-01
 
 ### T-004-03 - Build the Parquet candle store
+- **Status**: done 2026-12-06
 - **Goal**: Monthly partitioned read/write with a versioned schema and Decimal-safe encoding.
 - **Files**: `packages/marketdata/src/smart_marketdata/store.py`.
 - **Acceptance**: write/read round-trip is exact; schema version is recorded.
