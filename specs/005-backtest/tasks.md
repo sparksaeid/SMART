@@ -41,6 +41,7 @@
 - **Depends**: T-005-01
 
 ### T-005-05 - Add the arq backtest job with progress
+- **Status**: done 2026-12-06
 - **Goal**: Replay the engine, emit time-based progress and finalize atomically.
 - **Files**: `apps/worker/src/smart_worker/jobs/backtest.py`.
 - **Acceptance**: progress is monotonic; a crash never leaves a done run; finalize is atomic.
