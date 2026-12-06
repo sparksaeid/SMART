@@ -16,7 +16,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Create branch 005-backtest-ws from main and start T-005-09 (authenticated WebSocket progress channel with heartbeat and reconnect).",
+  "next_action": "After the T-005-09 PR merges, create branch 005-backtest-notify from main and start T-005-10 (localized completion/failure bot notifications with preferences).",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -114,7 +114,8 @@
       "T-005-05 done: engine-replaying backtest job with clamped monotonic progress, single finalize with summary/artifacts/data_version, failure marking and an arq-compatible threaded entrypoint; 4 integration tests; full suite 243 passed; PR #56 merged at a4ce350",
       "T-005-06 done: full FR-054 metric set (return/drawdown/Sharpe/Sortino/profit factor/expectancy/win-loss/holding/exposure, monthly, R distribution, long/short, weekday/session) with documented 4-decimal formulas; 3 unit tests; full suite 246 passed; PR #57 merged at a45b3be",
       "T-005-07 done: schema-v1 equity/trades Parquet + summary JSON with a manifest of sizes/SHA-256/retention; readers round-trip exactly and verification rejects missing/tampered files; 4 integration tests; full suite 250 passed; PR #58 merged at 5f3f3bd",
-      "T-005-08 done: memory/Redis cancellation checked per bar, canceled runs never done, idempotent POST returns the same run under a unique constraint, cancel sets a TTL flag with audit, and failed-run retry resets once; 5 integration tests; full suite 255 passed; PR #59 merged at e119a61"
+      "T-005-08 done: memory/Redis cancellation checked per bar, canceled runs never done, idempotent POST returns the same run under a unique constraint, cancel sets a TTL flag with audit, and failed-run retry resets once; 5 integration tests; full suite 255 passed; PR #59 merged at e119a61",
+      "T-005-09 done: token-authenticated backtest WebSocket with tenant ownership checks, memory/Redis hubs, 15s heartbeat, terminal close and progress fan-out; 1 integration test; full suite 256 passed"
     ]
   }
 }
