@@ -30,6 +30,7 @@
 - **Depends**: T-001-01
 
 ### T-006-04 - Add account and terminal models
+- **Status**: done 2026-12-07
 - **Goal**: Account/credential/terminal registry tables with tenant indexes and status.
 - **Files**: `apps/api/src/smart_api/models/account.py`, `migrations/versions/*_accounts.py`.
 - **Acceptance**: migration up/down passes; credentials are ciphertext columns only.

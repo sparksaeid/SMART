@@ -17,7 +17,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "P5 complete. T-006-01 (Wine/MT5 spike) is gated on the owner's Aron demo credentials and a VPS window. Create branch 006-account-models from main and start T-006-04 (account/credential/terminal models).",
+  "next_action": "P6 blocked at T-006-01: provide Aron demo investor credentials and an isolated VPS spike window. T-006-02/05/06 and the rest of P6 depend on the accepted spike ADR; no adapter code or deployment before that.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -141,7 +141,8 @@
       "PR #75 run 47707725551 green with the new E2E smoke job (8/8), 274 Python + 3 skipped and 79 frontend tests; merged at 3d0ce20"
     ],
     "p6": [
-      "T-006-03 done: AES-256-GCM envelope encryption with HKDF-derived per-key KEKs, random per-record data keys, key-id rotation, AAD context binding, typed failures and tail-only masking; 8 security tests; full suite 284 backend; PR #76 merged at 89ae257"
+      "T-006-03 done: AES-256-GCM envelope encryption with HKDF-derived per-key KEKs, random per-record data keys, key-id rotation, AAD context binding, typed failures and tail-only masking; 8 security tests; full suite 284 backend; PR #76 merged at 89ae257",
+      "T-006-04 done: broker_accounts, account_credentials (envelope JSONB, no plaintext columns) and terminals with tenant indexes, status/access/mode checks, one terminal and one credential per kind, cascades and a reversible migration; 3 integration tests; full suite 287 backend"
     ]
   }
 }
