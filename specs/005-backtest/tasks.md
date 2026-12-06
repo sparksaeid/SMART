@@ -141,6 +141,7 @@
 - **Depends**: T-005-11c, T-004-09, T-003-09
 
 ### T-005-12 - Build the new-backtest screen
+- **Status**: done 2026-12-06
 - **Goal**: Period chips/custom range, symbols/timeframe, balance/leverage, cost summary, Run.
 - **Files**: `apps/web/src/features/backtest/NewBacktest.tsx`, `.../useBacktestForm.ts`.
 - **Acceptance**: invalid ranges/limits are explained; submit shows queued state; RTL passes.

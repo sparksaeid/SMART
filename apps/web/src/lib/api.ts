@@ -5,6 +5,7 @@ export class ApiError extends Error {
     readonly status: number,
     readonly code: string,
     message: string,
+    readonly details: Record<string, unknown> | null = null,
   ) {
     super(message);
     this.name = "ApiError";
@@ -12,7 +13,11 @@ export class ApiError extends Error {
 }
 
 interface ErrorEnvelope {
-  error?: { code?: string; message?: string };
+  error?: {
+    code?: string;
+    message?: string;
+    details?: Record<string, unknown> | null;
+  };
 }
 
 export async function apiRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
@@ -29,14 +34,16 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}): Promi
     if (!response.ok) {
       let code = "request_failed";
       let message = `Request failed with status ${response.status}`;
+      let details: Record<string, unknown> | null = null;
       try {
         const body = (await response.json()) as ErrorEnvelope;
         code = body.error?.code ?? code;
         message = body.error?.message ?? message;
+        details = body.error?.details ?? null;
       } catch {
         // Non-JSON error bodies keep the safe defaults above.
       }
-      throw new ApiError(response.status, code, message);
+      throw new ApiError(response.status, code, message, details);
     }
 
     if (response.status === 204) {
