@@ -3,18 +3,19 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, cast
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Query, Request
 from smart_core.errors import AppError, ErrorCode
-from sqlalchemy import select
+from sqlalchemy import and_, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from smart_api.auth.dependencies import get_current_user
 from smart_api.deps import get_session
 from smart_api.models.backtest import BacktestArtifact, BacktestRun
 from smart_api.models.user import User
+from smart_api.schemas.backtest import BacktestRequest
 from smart_api.schemas.backtest_result import (
     BacktestResultResponse,
     BacktestTradesResponse,
@@ -22,6 +23,14 @@ from smart_api.schemas.backtest_result import (
     EquitySeries,
     TradeOut,
 )
+from smart_api.schemas.backtest_run import (
+    BacktestCancelResponse,
+    BacktestRunListResponse,
+    BacktestRunResponse,
+    BacktestSubmitResponse,
+)
+from smart_api.services.backtest_cursor import decode_cursor, encode_cursor
+from smart_api.services.backtest_queue import BacktestQueue
 from smart_api.services.backtest_results import (
     SCHEMA_VERSION,
     BacktestArtifactError,
@@ -32,8 +41,102 @@ from smart_api.services.backtest_results import (
     read_trades,
     resolve_artifact,
 )
+from smart_api.services.backtest_service import cancel_run
+from smart_api.services.backtest_submit import submit_backtest
 
 router = APIRouter(prefix="/backtests", tags=["backtests"])
+
+
+@router.post("", response_model=BacktestSubmitResponse, status_code=202)
+async def submit(
+    payload: BacktestRequest,
+    request: Request,
+    user: Annotated[User, Depends(get_current_user)],
+    session: Annotated[AsyncSession, Depends(get_session)],
+) -> BacktestSubmitResponse:
+    queue = cast(BacktestQueue, request.app.state.backtest_queue)
+    outcome = await submit_backtest(
+        session,
+        user,
+        payload,
+        settings=request.app.state.settings,
+        queue=queue,
+        request=request,
+    )
+    run = outcome.run
+    return BacktestSubmitResponse(
+        run_id=run.id,
+        status=run.status,
+        cached=outcome.cached,
+        cache_key=run.cache_key,
+        summary=run.summary if outcome.cached else None,
+    )
+
+
+@router.get("", response_model=BacktestRunListResponse)
+async def list_runs(
+    user: Annotated[User, Depends(get_current_user)],
+    session: Annotated[AsyncSession, Depends(get_session)],
+    limit: int = Query(default=20, ge=1, le=50),
+    cursor: str | None = Query(default=None, max_length=256),
+) -> BacktestRunListResponse:
+    statement = select(BacktestRun).where(BacktestRun.user_id == user.id)
+    if cursor:
+        try:
+            created_at, cursor_id = decode_cursor(cursor)
+        except ValueError as exc:
+            raise AppError(ErrorCode.VALIDATION_ERROR, "Invalid cursor", status_code=422) from exc
+        statement = statement.where(
+            or_(
+                BacktestRun.created_at < created_at,
+                and_(
+                    BacktestRun.created_at == created_at,
+                    BacktestRun.id < cursor_id,
+                ),
+            )
+        )
+    rows = (
+        await session.scalars(
+            statement.order_by(BacktestRun.created_at.desc(), BacktestRun.id.desc()).limit(
+                limit + 1
+            )
+        )
+    ).all()
+    items = rows[:limit]
+    next_cursor = encode_cursor(items[-1].created_at, items[-1].id) if len(rows) > limit else None
+    return BacktestRunListResponse(
+        items=[_run_response(run) for run in items],
+        next_cursor=next_cursor,
+    )
+
+
+@router.get("/{run_id}", response_model=BacktestRunResponse)
+async def get_run(
+    run_id: UUID,
+    user: Annotated[User, Depends(get_current_user)],
+    session: Annotated[AsyncSession, Depends(get_session)],
+) -> BacktestRunResponse:
+    return _run_response(await _owned_run(session, user, run_id))
+
+
+@router.post("/{run_id}/cancel", response_model=BacktestCancelResponse)
+async def cancel(
+    run_id: UUID,
+    request: Request,
+    user: Annotated[User, Depends(get_current_user)],
+    session: Annotated[AsyncSession, Depends(get_session)],
+) -> BacktestCancelResponse:
+    run = await _owned_run(session, user, run_id)
+    if run.status not in {"queued", "running"}:
+        return BacktestCancelResponse(run_id=run.id, status=run.status, accepted=False)
+    accepted = await cancel_run(
+        session,
+        request.app.state.redis,
+        user,
+        run.id,
+        request=request,
+    )
+    return BacktestCancelResponse(run_id=run.id, status=run.status, accepted=accepted)
 
 
 @router.get("/{run_id}/result", response_model=BacktestResultResponse)
@@ -110,6 +213,20 @@ async def get_trades(
         ],
         total=len(trades),
         next_cursor=next_cursor,
+    )
+
+
+def _run_response(run: BacktestRun) -> BacktestRunResponse:
+    return BacktestRunResponse(
+        id=run.id,
+        status=run.status,
+        progress=run.progress,
+        summary=run.summary,
+        error=run.error,
+        data_version=run.data_version,
+        created_at=run.created_at,
+        started_at=run.started_at,
+        finished_at=run.finished_at,
     )
 
 

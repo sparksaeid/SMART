@@ -16,7 +16,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Create branch 005-backtest-submit from main and start T-005-11b (submit, list, status and cancel APIs wired to the existing services).",
+  "next_action": "Create branch 005-backtest-worker from main and start T-005-11c (production arq worker: DB repository, strategy/data loading, artifacts, metrics, progress and notifications).",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -118,7 +118,9 @@
       "T-005-09 done: token-authenticated backtest WebSocket with tenant ownership checks, memory/Redis hubs, 15s heartbeat, terminal close and progress fan-out; 1 integration test; full suite 256 passed; PR #60 merged at 1eb4816",
       "T-005-10 done: fa/en backtest done/failed copy with URL button, notify-once claim, per-type suppression and quiet-hour deferral to the local quiet end; 3 integration tests; full suite 259 passed; PR #61 merged at 27db77b",
       "T-005-11 done: artifact-backed result/trade endpoints with stride downsampling metadata, immutable-artifact cursor pagination, ownership 404s, 409 for unfinished runs and a path-escape guard; 4 integration tests; full suite 263 passed; PR #62 merged at 79f3e7c",
-      "Task gap found: the task list skipped submit/list/status/cancel routes; T-005-11b was inserted before the UI tasks and T-005-12/13 now depend on it"
+      "Task gap found: the task list skipped submit/list/status/cancel routes; T-005-11b was inserted before the UI tasks and T-005-12/13 now depend on it",
+      "T-005-11b done: POST/list/status/cancel with coverage 422 details, cache hits without a job, explained 409 limits, keyset cursor list, idempotent cancel and a lazy arq queue; migration f3a7c1d90b24 widens cache_key to 71; 3 integration tests; full suite 266 passed",
+      "Task gap found: no production worker bootstrap/wiring task existed; T-005-11c was inserted (arq worker, DB repository, strategy/data loading, artifacts, metrics, progress, notifications)"
     ]
   }
 }

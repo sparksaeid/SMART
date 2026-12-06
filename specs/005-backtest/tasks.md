@@ -105,6 +105,7 @@
 - **Depends**: T-005-07
 
 ### T-005-11b - Expose submit, list, status and cancel APIs
+- **Status**: done 2026-12-06
 - **Goal**: Wire the existing preflight/limits/cache/idempotency services into `/backtests`
   endpoints (POST, list, status, cancel) and enqueue the arq job.
 - **Files**: `apps/api/src/smart_api/routers/backtests.py`, `apps/api/src/smart_api/services/backtest_submit.py`.
@@ -113,6 +114,17 @@
 - **Test**: `tests/integration/test_backtest_submit_api.py`
 - **Requirements**: FR-050, FR-051, FR-052, FR-057, SEC-005
 - **Depends**: T-005-03, T-005-04, T-005-08, T-005-11
+
+### T-005-11c - Wire the production backtest worker
+- **Goal**: Load the pinned strategy version and candles, run the engine through the DB
+  repository, write artifacts and metrics, publish progress and send notifications.
+- **Files**: `apps/worker/src/smart_worker/main.py`, `.../jobs/backtest_repository.py`,
+  `.../jobs/backtest_runner.py`.
+- **Acceptance**: an enqueued run progresses over Redis, finalizes once with artifacts and a full
+  summary, never marks a partial artifact done, and a retry is idempotent.
+- **Test**: `tests/integration/test_backtest_worker.py`
+- **Requirements**: FR-052, FR-053, FR-054, NFR-005
+- **Depends**: T-005-11b, T-005-07, T-004-09, T-003-09
 
 ### T-005-12 - Build the new-backtest screen
 - **Goal**: Period chips/custom range, symbols/timeframe, balance/leverage, cost summary, Run.
@@ -128,7 +140,7 @@
 - **Acceptance**: progress updates over WS; cancel is confirmed; leaving/reopening resumes state.
 - **Test**: `apps/web/src/features/backtest/RunningBacktest.test.tsx`
 - **Requirements**: FR-052, UX-007
-- **Depends**: T-005-09, T-005-12, T-005-11b
+- **Depends**: T-005-09, T-005-12, T-005-11b, T-005-11c
 
 ### T-005-14 - Build the result screen and charts
 - **Goal**: Hero, KPI grid, equity/drawdown, heatmap, tabs, trades, price markers, share.

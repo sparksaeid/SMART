@@ -55,7 +55,7 @@ class BacktestRun(UUIDPrimaryKeyMixin, TenantScopedMixin, TimestampMixin, Base):
         server_default=text("'{}'::jsonb"),
         nullable=False,
     )
-    cache_key: Mapped[str | None] = mapped_column(String(64))
+    cache_key: Mapped[str | None] = mapped_column(String(71))
     data_version: Mapped[str | None] = mapped_column(String(71))
     progress: Mapped[int] = mapped_column(default=0, server_default="0", nullable=False)
     error: Mapped[str | None] = mapped_column(Text)
