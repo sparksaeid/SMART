@@ -87,6 +87,7 @@
 - **Depends**: T-004-06
 
 ### T-004-10 - Add CSV import and the sync health surface
+- **Status**: done 2026-12-06
 - **Goal**: Admin CSV gap fill with provenance and a sync/quality health summary.
 - **Files**: `packages/marketdata/src/smart_marketdata/csv_import.py`, `apps/api/src/smart_api/routers/admin_data.py`.
 - **Acceptance**: imported rows are marked; health shows last sync, coverage and failures.
