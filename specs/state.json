@@ -14,7 +14,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Create branch 003-strategy-versions from main and start T-003-07 (strategy/version tables, immutable published rows and migration).",
+  "next_action": "After the T-003-07 PR merges, create branch 003-smart-golden from main and start T-003-08 (golden Smart fixture and exact trade assertion).",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -82,7 +82,8 @@
       "T-003-04 done: Smart EMA crossover with trend/direction filters, one-position rule and stateful crossover memory; 5 unit tests; PR #31 merged at 0e92b8f",
       "T-003-05 done: ATR SL, R-multiple TP, spread gating, ATR trailing and breakeven management with safe-direction checks; 5 risk tests; engine end-to-end intent integration deferred to T-003-05b",
       "T-003-05b done: engine consumes list[Intent], Open attaches SL/TP, ModifyPosition updates protection, intrabar exits resolve before the strategy; 4 engine tests and 152 functional tests",
-      "T-003-06 done: Smart manifest + changelog, canonical sha256 content hash excluding the manifest/caches, loader verifies hash and key/version and isolates sibling modules; 5 SDK tests"
+      "T-003-06 done: Smart manifest + changelog, canonical sha256 content hash excluding the manifest/caches, loader verifies hash and key/version and isolates sibling modules; 5 SDK tests",
+      "T-003-07 done: strategies/strategy_versions migration with DB trigger blocking published updates/deletes, audited draft->published repository transition; 3 integration tests and 16 integration tests green with local Postgres+Redis"
     ]
   }
 }

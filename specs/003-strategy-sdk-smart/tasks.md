@@ -75,6 +75,7 @@
 - **Depends**: T-003-02
 
 ### T-003-07 - Store and migrate strategy versions
+- **Status**: done 2026-12-06
 - **Goal**: Strategy/version tables, immutable published rows and migration.
 - **Files**: `migrations/versions/*_strategy_versions.py`, `apps/api/src/smart_api/models/strategy.py`.
 - **Acceptance**: published rows reject updates; draft -> published transition is audited.
