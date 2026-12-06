@@ -1358,12 +1358,14 @@ version = "1.0.0"
 source = { editable = "packages/marketdata" }
 dependencies = [
     { name = "pyarrow" },
+    { name = "pyyaml" },
     { name = "smart-core" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "pyarrow", specifier = ">=26.0.1" },
+    { name = "pyyaml", specifier = ">=6.0" },
     { name = "smart-core", editable = "packages/core" },
 ]
 
