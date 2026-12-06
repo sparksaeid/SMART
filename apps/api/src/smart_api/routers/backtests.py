@@ -16,6 +16,7 @@ from smart_api.deps import get_session
 from smart_api.models.backtest import BacktestArtifact, BacktestRun
 from smart_api.models.user import User
 from smart_api.schemas.backtest import BacktestRequest
+from smart_api.schemas.backtest_candles import BacktestCandlesResponse, CandleOut
 from smart_api.schemas.backtest_result import (
     BacktestResultResponse,
     BacktestTradesResponse,
@@ -29,6 +30,7 @@ from smart_api.schemas.backtest_run import (
     BacktestRunResponse,
     BacktestSubmitResponse,
 )
+from smart_api.services.backtest_candles import CandleReadError, read_run_candles
 from smart_api.services.backtest_cursor import decode_cursor, encode_cursor
 from smart_api.services.backtest_queue import BacktestQueue
 from smart_api.services.backtest_results import (
@@ -139,6 +141,49 @@ async def cancel(
     return BacktestCancelResponse(run_id=run.id, status=run.status, accepted=accepted)
 
 
+@router.get("/{run_id}/candles", response_model=BacktestCandlesResponse)
+async def get_candles(
+    run_id: UUID,
+    request: Request,
+    user: Annotated[User, Depends(get_current_user)],
+    session: Annotated[AsyncSession, Depends(get_session)],
+    max_points: int = Query(default=300, ge=50, le=1000),
+) -> BacktestCandlesResponse:
+    run = await _owned_run(session, user, run_id)
+    if run.status != "done":
+        raise AppError(ErrorCode.CONFLICT, "Backtest is not finished", status_code=409)
+    try:
+        data = read_run_candles(
+            request.app.state.settings,
+            run.request_snapshot,
+            max_points,
+        )
+    except CandleReadError as exc:
+        raise AppError(
+            ErrorCode.INTERNAL_ERROR,
+            "Candles are unavailable",
+            status_code=500,
+        ) from exc
+    return BacktestCandlesResponse(
+        run_id=run.id,
+        symbol=data.symbol,
+        timeframe=data.timeframe,
+        candles=[
+            CandleOut(
+                time=candle.open_time,
+                open=candle.open,
+                high=candle.high,
+                low=candle.low,
+                close=candle.close,
+            )
+            for candle in data.candles
+        ],
+        total_points=data.total_points,
+        stride=data.stride,
+        downsampled=len(data.candles) < data.total_points,
+    )
+
+
 @router.get("/{run_id}/result", response_model=BacktestResultResponse)
 async def get_result(
     run_id: UUID,
@@ -208,6 +253,8 @@ async def get_trades(
                 pnl=trade.pnl,
                 r_multiple=trade.r_multiple,
                 symbol=trade.symbol,
+                entry_price=trade.entry_price,
+                exit_price=trade.exit_price,
             )
             for trade in window
         ],

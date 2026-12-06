@@ -26,6 +26,8 @@ class Trade:
     pnl: Decimal
     r_multiple: Decimal | None = None
     symbol: str = ""
+    entry_price: Decimal | None = None
+    exit_price: Decimal | None = None
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "entry_time", _utc(self.entry_time, "entry_time"))
@@ -38,6 +40,18 @@ class Trade:
                 self,
                 "r_multiple",
                 decimal_value(self.r_multiple, field="r_multiple"),
+            )
+        if self.entry_price is not None:
+            object.__setattr__(
+                self,
+                "entry_price",
+                decimal_value(self.entry_price, field="entry_price"),
+            )
+        if self.exit_price is not None:
+            object.__setattr__(
+                self,
+                "exit_price",
+                decimal_value(self.exit_price, field="exit_price"),
             )
 
 

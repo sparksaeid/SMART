@@ -131,6 +131,12 @@ def test_executor_reproduces_the_golden_run(tmp_path: Path) -> None:
     trades = read_trades(tmp_path / "artifacts" / outcome.artifacts["trades"].path)
     assert [trade.side.value for trade in trades] == [item["side"] for item in expected["trades"]]
     assert [trade.pnl for trade in trades] == [Decimal(item["pnl"]) for item in expected["trades"]]
+    assert [trade.entry_price for trade in trades] == [
+        Decimal(item["entry_price"]) for item in expected["trades"]
+    ]
+    assert [trade.exit_price for trade in trades] == [
+        Decimal(item["exit_price"]) for item in expected["trades"]
+    ]
     equity = read_equity(tmp_path / "artifacts" / outcome.artifacts["equity"].path)
     assert len(equity) == 600
     assert equity[-1].equity.quantize(Decimal("0.00001")) == Decimal(expected["final_equity"])

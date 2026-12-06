@@ -52,6 +52,15 @@ describe("BacktestResult overview", () => {
         .mockRejectedValueOnce(new ApiError(500, "internal_error", "boom"))
         .mockResolvedValueOnce(RESULT),
       trades: vi.fn(async () => ({ items: [], total: 0, next_cursor: null })),
+      candles: vi.fn(async () => ({
+        run_id: "run-123",
+        symbol: "EURUSD",
+        timeframe: "M15",
+        candles: [],
+        total_points: 0,
+        stride: 1,
+        downsampled: false,
+      })),
     };
     renderResult(client);
 
@@ -68,6 +77,15 @@ describe("BacktestResult overview", () => {
         throw new ApiError(404, "not_found", "missing");
       }),
       trades: vi.fn(async () => ({ items: [], total: 0, next_cursor: null })),
+      candles: vi.fn(async () => ({
+        run_id: "run-123",
+        symbol: "EURUSD",
+        timeframe: "M15",
+        candles: [],
+        total_points: 0,
+        stride: 1,
+        downsampled: false,
+      })),
     };
     renderResult(client);
 

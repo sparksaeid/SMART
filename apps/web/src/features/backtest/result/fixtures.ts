@@ -2,7 +2,7 @@
 
 import { vi } from "vitest";
 
-import type { BacktestResultDto, ResultClient, TradeDto } from "./types";
+import type { BacktestResultDto, CandleDto, ResultClient, TradeDto } from "./types";
 
 export const RESULT: BacktestResultDto = {
   run_id: "run-123",
@@ -63,6 +63,8 @@ export const TRADES: TradeDto[] = [
     pnl: "10.5",
     r_multiple: "1.5",
     symbol: "EURUSD",
+    entry_price: "1.1000",
+    exit_price: "1.1007",
   },
   {
     side: "sell",
@@ -71,6 +73,8 @@ export const TRADES: TradeDto[] = [
     pnl: "-2",
     r_multiple: null,
     symbol: "GBPUSD",
+    entry_price: "1.1010",
+    exit_price: "1.1012",
   },
   {
     side: "buy",
@@ -79,12 +83,34 @@ export const TRADES: TradeDto[] = [
     pnl: "4.25",
     r_multiple: "0.5",
     symbol: "EURUSD",
+    entry_price: "1.1015",
+    exit_price: "1.1019",
   },
 ];
+
+export const CANDLES: CandleDto[] = Array.from({ length: 300 }, (_, index) => {
+  const base = 1.1 + index / 20000;
+  return {
+    time: new Date(Date.UTC(2025, 0, 2, 0, index * 15)).toISOString(),
+    open: base.toFixed(5),
+    high: (base + 0.0004).toFixed(5),
+    low: (base - 0.0004).toFixed(5),
+    close: (base + 0.0002).toFixed(5),
+  };
+});
 
 export function makeClient(result = RESULT): ResultClient {
   return {
     result: vi.fn(async () => result),
     trades: vi.fn(async () => ({ items: [], total: 0, next_cursor: null })),
+    candles: vi.fn(async () => ({
+      run_id: "run-123",
+      symbol: "EURUSD",
+      timeframe: "M15",
+      candles: CANDLES,
+      total_points: 600,
+      stride: 20,
+      downsampled: true,
+    })),
   };
 }

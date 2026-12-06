@@ -13,8 +13,9 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 from smart_core.config import Settings
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 _SCHEMA_VERSION_METADATA = str(SCHEMA_VERSION).encode()
+_SUPPORTED_VERSIONS = {b"1", _SCHEMA_VERSION_METADATA}
 
 
 class BacktestArtifactError(RuntimeError):
@@ -35,6 +36,8 @@ class Trade:
     pnl: Decimal
     r_multiple: Decimal | None
     symbol: str
+    entry_price: Decimal | None = None
+    exit_price: Decimal | None = None
 
 
 def artifact_root(settings: Settings) -> Path:
@@ -66,6 +69,8 @@ def read_trades(path: Path) -> list[Trade]:
             pnl=Decimal(row["pnl"]),
             r_multiple=(Decimal(row["r_multiple"]) if row["r_multiple"] is not None else None),
             symbol=row["symbol"],
+            entry_price=_decimal_or_none(row.get("entry_price")),
+            exit_price=_decimal_or_none(row.get("exit_price")),
         )
         for row in table.to_pylist()
     ]
@@ -99,5 +104,9 @@ def _read_table(path: Path) -> pa.Table:
 
 def _check_schema(schema: pa.Schema) -> None:
     metadata = schema.metadata or {}
-    if metadata.get(b"smart_schema_version") != _SCHEMA_VERSION_METADATA:
+    if metadata.get(b"smart_schema_version") not in _SUPPORTED_VERSIONS:
         raise BacktestArtifactError("unsupported artifact schema")
+
+
+def _decimal_or_none(value: str | None) -> Decimal | None:
+    return Decimal(value) if value is not None else None
