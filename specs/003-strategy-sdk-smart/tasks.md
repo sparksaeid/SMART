@@ -66,6 +66,7 @@
 - **Depends**: T-003-05
 
 ### T-003-06 - Add the manifest, changelog and content hash
+- **Status**: done 2026-12-06
 - **Goal**: Versioned directory metadata and a canonical content hash.
 - **Files**: `packages/strategies/smart/v1_0_0/{manifest.json,CHANGELOG.md}`, `packages/strategy_sdk/src/smart_strategy_sdk/loader.py`.
 - **Acceptance**: a modified file fails the hash check; a matching version imports.
