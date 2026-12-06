@@ -283,5 +283,33 @@
       "help": "Help",
       "helpHint": "FAQ and glossary"
     }
+  },
+  "schemaForm": {
+    "search": "Search fields",
+    "searchPlaceholder": "Search by name",
+    "empty": "No fields match",
+    "emptyBody": "Try another search.",
+    "presets": "Presets",
+    "changes": "{{count}} changes",
+    "save": "Save",
+    "saving": "Saving...",
+    "backtest": "Backtest",
+    "reset": "Reset",
+    "resetField": "Reset {{field}}",
+    "start": "Start",
+    "end": "End",
+    "on": "On",
+    "off": "Off",
+    "errorSave": "Could not save",
+    "errorSaveBody": "Check your connection and try again.",
+    "diffTitle": "Unsaved changes",
+    "errors": {
+      "required": "This field is required.",
+      "minimum": "Minimum is {{minimum}}.",
+      "maximum": "Maximum is {{maximum}}.",
+      "integer": "Enter a whole number.",
+      "invalid": "Enter a valid value.",
+      "time": "Enter a valid HH:MM time."
+    }
   }
 }
