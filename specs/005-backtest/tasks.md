@@ -170,13 +170,25 @@
 - **Requirements**: FR-052, FR-054
 - **Depends**: T-005-11d
 
-### T-005-14 - Build the result screen and charts
-- **Goal**: Hero, KPI grid, equity/drawdown, heatmap, tabs, trades, price markers, share.
+### T-005-14 - Build the result overview and equity chart
+- **Goal**: Hero, KPI grid, equity/drawdown chart, monthly heatmap and the Overview tab backed by
+  the result API.
 - **Files**: `apps/web/src/features/backtest/result/*`.
-- **Acceptance**: every number matches the API; charts use tokens; empty/error states exist.
-- **Test**: `apps/web/src/features/backtest/result/*.test.tsx`
+- **Acceptance**: every number matches the API; the chart uses tokens and a crosshair; empty/error
+  states exist.
+- **Test**: `apps/web/src/features/backtest/result/overview.test.tsx`
 - **Requirements**: FR-054, UX-012, UX-008, UX-009
 - **Depends**: T-005-11, T-001-08
+
+### T-005-14b - Build trades, analysis and sharing
+- **Goal**: Trades tab with cursor pagination, long/short + weekday/session + R breakdowns,
+  price markers and share-as-image.
+- **Files**: `apps/web/src/features/backtest/result/trades.tsx`, `.../analysis.tsx`, `.../share.ts`.
+- **Acceptance**: trades paginate, breakdown numbers match the summary, share produces a readable
+  image and the empty states render.
+- **Test**: `apps/web/src/features/backtest/result/details.test.tsx`
+- **Requirements**: FR-054, FR-055, UX-009
+- **Depends**: T-005-14
 
 ### T-005-15 - Add compare mode and the E2E smoke
 - **Goal**: Compare API/UI plus the setup -> result -> compare Playwright flow.
@@ -184,4 +196,4 @@
 - **Acceptance**: deltas match summaries; the E2E flow passes at 360 px in fa and en.
 - **Test**: `apps/web/e2e/backtest.spec.ts`
 - **Requirements**: FR-056, NFR-002
-- **Depends**: T-005-14
+- **Depends**: T-005-14b
