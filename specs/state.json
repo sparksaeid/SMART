@@ -16,7 +16,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Create branch 005-backtest-models and start T-005-01 (backtest run, artifact and idempotency tables with migration).",
+  "next_action": "After the T-005-01 PR merges, create branch 005-backtest-preflight from main and start T-005-02 (request schema, instance snapshot and preflight validation).",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -105,6 +105,9 @@
       "T-004-09 done: manifest-backed coverage service and authenticated /data/coverage endpoint return covered+data_version or the available overlap range; 2 integration tests; full suite 222 passed; PR #50 merged at a8ee44a",
       "T-004-10 done: admin CSV import validates/writes candles with provenance and a sync/quality health endpoint merges health JSON with manifest coverage/version; 3 integration tests; full suite 225 passed; PR #51 merged at 12cd118",
       "P4 complete 2026-12-06: market types, fixture provider, Parquet store, timeframe derivation, symbols, coverage/data_version, quality, sync worker, coverage API and admin CSV/health; 223 Python + 3 skipped and 52 frontend tests green in CI"
+    ],
+    "p5": [
+      "T-005-01 done: tenant-scoped backtest runs with status/progress checks and JSON snapshots, per-run/kind artifacts and database-enforced user idempotency; 2 integration tests; full suite 227 passed"
     ]
   }
 }
