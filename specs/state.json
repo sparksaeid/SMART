@@ -16,7 +16,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Create branch 005-backtest-running-ui from main and start T-005-13 (running screen: WS progress ring, simulated date, mini equity, ETA and cancel).",
+  "next_action": "Create branch 005-backtest-result-ui from main and start T-005-14 (result screen: hero, KPI grid, equity/drawdown, heatmap, tabs, trades, markers).",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -126,7 +126,8 @@
       "T-005-11d done: verified strategy code (hash checked against the catalog), paper specs, Parquet candles, dense reconstructed equity reconciled to the final snapshot, golden 15 trades/1032.65008 balance reproduced, arq task finalizes with 2 artifact rows and Redis running/done events, cancel stops after one bar; 4 integration tests; full suite 272 passed; PR #65 merged at c54be7b",
       "Multi-symbol backtests are rejected (422 single_symbol_only) and recorded as open question Q22; data_version is now persisted at submission",
       "T-005-12 done: new-backtest screen loads owned instances, 1M/3M/6M/1Y/custom periods, single-symbol chips, timeframe segmented, balance/leverage/risk steppers, cost/data summary, inline validation, localized coverage/limit errors and a queued panel; 5 frontend tests; 57 frontend tests total; PR #66 merged at aad7e68",
-      "T-005-13a done: simulator emits a per-bar account snapshot to an optional callback; worker progress messages now carry simulated_at and equity, while the final artifact still reconciles with the final equity; 273 backend tests; PR #67 merged at c2c0b10"
+      "T-005-13a done: simulator emits a per-bar account snapshot to an optional callback; worker progress messages now carry simulated_at and equity, while the final artifact still reconciles with the final equity; 273 backend tests; PR #67 merged at c2c0b10",
+      "T-005-13 done: running screen resumes from REST status, streams WS progress with a ring, simulated date, equity sparkline and ETA, reconnects on drops, confirms cancel and renders done/failed/canceled states plus a short summary; 7 frontend tests; 64 frontend tests total"
     ]
   }
 }

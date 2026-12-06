@@ -150,6 +150,7 @@
 - **Depends**: T-005-02, T-003-11, T-005-11b
 
 ### T-005-13 - Build the running screen
+- **Status**: done 2026-12-06
 - **Goal**: Progress ring, simulated date, mini equity, ETA and cancel.
 - **Files**: `apps/web/src/features/backtest/RunningBacktest.tsx`.
 - **Acceptance**: progress updates over WS; cancel is confirmed; leaving/reopening resumes state.
