@@ -21,6 +21,7 @@ from sqlalchemy import text
 from smart_api.db import create_engine, create_session_factory
 from smart_api.middleware.rate_limit import RateLimitMiddleware
 from smart_api.middleware.security import SecurityHeadersMiddleware
+from smart_api.routers.admin_data import router as admin_data_router
 from smart_api.routers.auth import router as auth_router
 from smart_api.routers.consent import router as consent_router
 from smart_api.routers.data import router as data_router
@@ -130,6 +131,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return response
 
     app.include_router(auth_router, prefix="/api/v1")
+    app.include_router(admin_data_router, prefix="/api/v1")
     app.include_router(consent_router, prefix="/api/v1")
     app.include_router(data_router, prefix="/api/v1")
     app.include_router(instances_router, prefix="/api/v1")
