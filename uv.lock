@@ -1408,6 +1408,7 @@ source = { editable = "apps/worker" }
 dependencies = [
     { name = "redis" },
     { name = "smart-core" },
+    { name = "smart-engine" },
     { name = "smart-marketdata" },
 ]
 
@@ -1415,6 +1416,7 @@ dependencies = [
 requires-dist = [
     { name = "redis", specifier = ">=5.2" },
     { name = "smart-core", editable = "packages/core" },
+    { name = "smart-engine", editable = "packages/engine" },
     { name = "smart-marketdata", editable = "packages/marketdata" },
 ]
 

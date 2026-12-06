@@ -16,7 +16,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Create branch 005-backtest-job from main and start T-005-05 (arq backtest job with monotonic progress, failure handling and atomic finalize).",
+  "next_action": "After the T-005-05 PR merges, create branch 005-backtest-metrics from main and start T-005-06 (full FR-054 metric set with documented formulas).",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -110,7 +110,8 @@
       "T-005-01 done: tenant-scoped backtest runs with status/progress checks and JSON snapshots, per-run/kind artifacts and database-enforced user idempotency; 2 integration tests; full suite 227 passed; PR #52 merged at fc33eb7",
       "T-005-02 done: strict extra-forbid request with normalized symbols/UTC/bounds, frozen instance+execution snapshot with stable SHA-256 hash, and preflight guards for version/instance/params; 4 unit tests; full suite 231 passed; PR #53 merged at de463b0",
       "T-005-03 done: canonical cache key over strategy/params/symbols/period/execution/data_version/costs and a coverage gate that returns the available range and blocks queueing when uncovered; 4 tests; full suite 235 passed; PR #54 merged at cbda311",
-      "T-005-04 done: settings-driven concurrency/period/daily-quota policy with queue-or-reject overflow, UTC day counts and per-user admin overrides; 4 unit tests; full suite 239 passed; PR #55 merged at ae66444"
+      "T-005-04 done: settings-driven concurrency/period/daily-quota policy with queue-or-reject overflow, UTC day counts and per-user admin overrides; 4 unit tests; full suite 239 passed; PR #55 merged at ae66444",
+      "T-005-05 done: engine-replaying backtest job with clamped monotonic progress, single finalize with summary/artifacts/data_version, failure marking and an arq-compatible threaded entrypoint; 4 integration tests; full suite 243 passed"
     ]
   }
 }

@@ -1,0 +1,170 @@
+"""Backtest orchestration with monotonic progress and guarded finalize."""
+
+from __future__ import annotations
+
+import asyncio
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass
+from datetime import datetime
+from decimal import Decimal
+from typing import Any, Protocol, cast
+from uuid import UUID
+
+from smart_engine.simulator import Simulator
+from smart_engine.types import Candle, SymbolSpec
+
+
+class BacktestJobError(RuntimeError):
+    """The run cannot be executed."""
+
+
+@dataclass(frozen=True, slots=True)
+class BacktestOutcome:
+    summary: dict[str, Any]
+    artifacts: dict[str, bytes]
+    data_version: str | None = None
+
+
+class BacktestRepository(Protocol):
+    def mark_running(self, run_id: UUID) -> None: ...
+
+    def update_progress(
+        self,
+        run_id: UUID,
+        percent: int,
+        simulated_at: datetime | None,
+    ) -> None: ...
+
+    def finalize(
+        self,
+        run_id: UUID,
+        summary: dict[str, Any],
+        artifacts: dict[str, bytes],
+        data_version: str | None,
+    ) -> None: ...
+
+    def mark_failed(self, run_id: UUID, error: str) -> None: ...
+
+
+class BacktestExecutor(Protocol):
+    def run(
+        self,
+        snapshot: dict[str, Any],
+        progress: Callable[[int, datetime | None], None],
+    ) -> BacktestOutcome: ...
+
+
+class ProgressTracker:
+    """Clamp progress to an increasing 0..99 range."""
+
+    def __init__(self, repository: BacktestRepository, run_id: UUID) -> None:
+        self._repository = repository
+        self._run_id = run_id
+        self._last = -1
+
+    def report(self, percent: int, simulated_at: datetime | None = None) -> None:
+        value = max(0, min(99, int(percent)))
+        if value <= self._last:
+            return
+        self._last = value
+        self._repository.update_progress(self._run_id, value, simulated_at)
+
+
+class BacktestJob:
+    def __init__(self, repository: BacktestRepository) -> None:
+        self._repository = repository
+
+    def run(
+        self,
+        run_id: UUID,
+        snapshot: dict[str, Any],
+        executor: BacktestExecutor,
+    ) -> BacktestOutcome:
+        self._repository.mark_running(run_id)
+        tracker = ProgressTracker(self._repository, run_id)
+        try:
+            outcome = executor.run(snapshot, tracker.report)
+            self._repository.finalize(
+                run_id,
+                outcome.summary,
+                outcome.artifacts,
+                outcome.data_version,
+            )
+            return outcome
+        except Exception as exc:
+            self._repository.mark_failed(run_id, str(exc))
+            raise
+
+
+class EngineExecutor:
+    """Run the deterministic engine and report progress as bars close."""
+
+    def __init__(
+        self,
+        *,
+        strategy_factory: Callable[[], Any],
+        candles: Sequence[Candle],
+        spec: SymbolSpec,
+        initial_balance: Decimal | int | str = Decimal("1000"),
+    ) -> None:
+        if not candles:
+            raise BacktestJobError("backtest requires at least one candle")
+        self._strategy_factory = strategy_factory
+        self._candles = tuple(candles)
+        self._spec = spec
+        self._initial_balance = initial_balance
+
+    def run(
+        self,
+        snapshot: dict[str, Any],
+        progress: Callable[[int, datetime | None], None],
+    ) -> BacktestOutcome:
+        inner = self._strategy_factory()
+        total = len(self._candles)
+        step = max(1, total // 20)
+
+        class ReportingStrategy:
+            def __init__(self) -> None:
+                self.count = 0
+
+            def on_bar(self, context: Any) -> list[Any]:
+                intents = inner.on_bar(context)
+                self.count += 1
+                if self.count % step == 0 or self.count == total:
+                    progress(min(99, int(self.count * 100 / total)), context.now)
+                return cast(list[Any], intents)
+
+        balance = Decimal(str(snapshot.get("initial_balance", self._initial_balance)))
+        result = Simulator(
+            spec=self._spec,
+            strategy=ReportingStrategy(),
+            candles=self._candles,
+            initial_balance=balance,
+        ).run()
+        summary = {
+            "final_balance": str(result.final.balance),
+            "final_equity": str(result.final.equity),
+            "orders": len(result.orders),
+            "events": len(result.events),
+        }
+        return BacktestOutcome(
+            summary=summary,
+            artifacts={},
+            data_version=snapshot.get("data_version"),
+        )
+
+
+async def backtest_task(
+    context: dict[str, Any],
+    run_id: str,
+    snapshot: dict[str, Any],
+) -> dict[str, Any]:
+    """arq-compatible entrypoint; the worker injects repository and executor."""
+    job = BacktestJob(context["backtest_repository"])
+    outcome = await asyncio.to_thread(
+        job.run,
+        UUID(run_id),
+        snapshot,
+        context["backtest_executor"],
+    )
+    return outcome.summary
