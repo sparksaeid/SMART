@@ -32,6 +32,7 @@
 - **Depends**: T-004-01
 
 ### T-004-04 - Derive higher timeframes deterministically
+- **Status**: done 2026-12-06
 - **Goal**: M5/M15/M30/H1/H4/D1 aggregation from M1 with correct boundaries.
 - **Files**: `packages/marketdata/src/smart_marketdata/timeframes.py`.
 - **Acceptance**: hand-computed H1/D1 fixtures match; partial buckets follow the documented rule.
