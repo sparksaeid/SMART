@@ -52,6 +52,8 @@ test-results/
 data/
 artifacts/
 *.parquet
+# The Smart golden fixture is committed test data, not a market-data artifact.
+!packages/strategies/smart/v1_0_0/golden/candles.parquet
 *.feather
 *.db
 *.sqlite

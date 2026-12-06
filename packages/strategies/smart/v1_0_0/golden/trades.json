@@ -1,0 +1,176 @@
+{
+  "bars": 600,
+  "event_count": 755,
+  "final_balance": "1032.65008",
+  "final_equity": "1033.77008",
+  "params": {
+    "atr_multiplier": 2.0,
+    "atr_period": 14,
+    "breakeven_trigger_rr": 1.0,
+    "direction": "both",
+    "fast_ema": 20,
+    "max_spread_pips": 2.0,
+    "risk_percent": 1.0,
+    "slow_ema": 50,
+    "tp_rr": 2.0,
+    "trailing_atr_multiplier": 1.5,
+    "trend_ema": 200,
+    "use_breakeven": true,
+    "use_trailing": true,
+    "use_trend_filter": true
+  },
+  "strategy_key": "smart",
+  "strategy_version": "1.0.0",
+  "trades": [
+    {
+      "entry_price": "1.11484",
+      "entry_time": "2025-01-03T03:45:00+00:00",
+      "exit_price": "1.11484",
+      "exit_reason": "stop_loss",
+      "exit_time": "2025-01-03T05:30:00+00:00",
+      "pnl": "0.00000",
+      "quantity": "0.01",
+      "side": "buy"
+    },
+    {
+      "entry_price": "1.10678",
+      "entry_time": "2025-01-03T07:45:00+00:00",
+      "exit_price": "1.10210",
+      "exit_reason": "take_profit",
+      "exit_time": "2025-01-03T09:45:00+00:00",
+      "pnl": "4.67870",
+      "quantity": "0.01",
+      "side": "sell"
+    },
+    {
+      "entry_price": "1.11211",
+      "entry_time": "2025-01-03T14:30:00+00:00",
+      "exit_price": "1.11029",
+      "exit_reason": "stop_loss",
+      "exit_time": "2025-01-03T15:45:00+00:00",
+      "pnl": "-1.82037",
+      "quantity": "0.01",
+      "side": "buy"
+    },
+    {
+      "entry_price": "1.10481",
+      "entry_time": "2025-01-03T17:15:00+00:00",
+      "exit_price": "1.10014",
+      "exit_reason": "take_profit",
+      "exit_time": "2025-01-03T18:30:00+00:00",
+      "pnl": "4.67113",
+      "quantity": "0.01",
+      "side": "sell"
+    },
+    {
+      "entry_price": "1.10198",
+      "entry_time": "2025-01-04T02:45:00+00:00",
+      "exit_price": "1.09744",
+      "exit_reason": "take_profit",
+      "exit_time": "2025-01-04T04:00:00+00:00",
+      "pnl": "4.54486",
+      "quantity": "0.01",
+      "side": "sell"
+    },
+    {
+      "entry_price": "1.09914",
+      "entry_time": "2025-01-04T12:15:00+00:00",
+      "exit_price": "1.09495",
+      "exit_reason": "take_profit",
+      "exit_time": "2025-01-04T13:15:00+00:00",
+      "pnl": "4.18962",
+      "quantity": "0.01",
+      "side": "sell"
+    },
+    {
+      "entry_price": "1.09298",
+      "entry_time": "2025-01-04T22:45:00+00:00",
+      "exit_price": "1.08828",
+      "exit_reason": "take_profit",
+      "exit_time": "2025-01-05T00:00:00+00:00",
+      "pnl": "4.69777",
+      "quantity": "0.01",
+      "side": "sell"
+    },
+    {
+      "entry_price": "1.08748",
+      "entry_time": "2025-01-05T09:30:00+00:00",
+      "exit_price": "1.08276",
+      "exit_reason": "take_profit",
+      "exit_time": "2025-01-05T11:00:00+00:00",
+      "pnl": "4.71743",
+      "quantity": "0.01",
+      "side": "sell"
+    },
+    {
+      "entry_price": "1.08531",
+      "entry_time": "2025-01-05T20:00:00+00:00",
+      "exit_price": "1.08400",
+      "exit_reason": "stop_loss",
+      "exit_time": "2025-01-05T23:00:00+00:00",
+      "pnl": "1.30665",
+      "quantity": "0.01",
+      "side": "sell"
+    },
+    {
+      "entry_price": "1.09319",
+      "entry_time": "2025-01-06T01:30:00+00:00",
+      "exit_price": "1.09325",
+      "exit_reason": "stop_loss",
+      "exit_time": "2025-01-06T04:15:00+00:00",
+      "pnl": "0.06426",
+      "quantity": "0.01",
+      "side": "buy"
+    },
+    {
+      "entry_price": "1.08509",
+      "entry_time": "2025-01-06T06:45:00+00:00",
+      "exit_price": "1.08601",
+      "exit_reason": "stop_loss",
+      "exit_time": "2025-01-06T09:00:00+00:00",
+      "pnl": "-0.91860",
+      "quantity": "0.01",
+      "side": "sell"
+    },
+    {
+      "entry_price": "1.09317",
+      "entry_time": "2025-01-06T10:45:00+00:00",
+      "exit_price": "1.09831",
+      "exit_reason": "take_profit",
+      "exit_time": "2025-01-06T13:00:00+00:00",
+      "pnl": "5.13622",
+      "quantity": "0.01",
+      "side": "buy"
+    },
+    {
+      "entry_price": "1.08796",
+      "entry_time": "2025-01-06T17:30:00+00:00",
+      "exit_price": "1.08949",
+      "exit_reason": "stop_loss",
+      "exit_time": "2025-01-06T18:45:00+00:00",
+      "pnl": "-1.52894",
+      "quantity": "0.01",
+      "side": "sell"
+    },
+    {
+      "entry_price": "1.09519",
+      "entry_time": "2025-01-06T20:15:00+00:00",
+      "exit_price": "1.09993",
+      "exit_reason": "take_profit",
+      "exit_time": "2025-01-06T21:30:00+00:00",
+      "pnl": "4.73671",
+      "quantity": "0.01",
+      "side": "buy"
+    },
+    {
+      "entry_price": "1.09295",
+      "entry_time": "2025-01-07T04:00:00+00:00",
+      "exit_price": "1.09478",
+      "exit_reason": "stop_loss",
+      "exit_time": "2025-01-07T05:00:00+00:00",
+      "pnl": "-1.82536",
+      "quantity": "0.01",
+      "side": "sell"
+    }
+  ]
+}

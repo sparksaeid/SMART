@@ -84,6 +84,7 @@
 - **Depends**: T-003-06
 
 ### T-003-08 - Add the golden Smart fixture
+- **Status**: done 2026-12-06
 - **Goal**: Fixed candles + expected trades so a change cannot silently alter behavior.
 - **Files**: `packages/strategies/smart/v1_0_0/golden/{candles.parquet,trades.json}`, `tests/golden/test_smart_golden.py`.
 - **Acceptance**: the golden run matches exactly; updating it requires a version bump decision.
