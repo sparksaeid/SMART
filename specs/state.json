@@ -17,7 +17,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "P5 complete. T-006-01 (Wine/MT5 spike) is gated on the owner's Aron demo credentials and a VPS window; create branch 006-credentials and start T-006-03 (credential envelope encryption).",
+  "next_action": "P5 complete. T-006-01 (Wine/MT5 spike) is gated on the owner's Aron demo credentials and a VPS window. Create branch 006-account-models from main and start T-006-04 (account/credential/terminal models).",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -139,6 +139,9 @@
       "T-005-15c done: Playwright intercepts the API and runs setup -> result -> compare at 360/430 px in fa/en x dark/light (8/8), captures 16 design screenshots and runs in CI; visual review stored in docs/design/p5-review.md",
       "P5 complete 2026-12-07: 276 backend tests + 79 frontend unit tests + 8 E2E scenarios; all T-005-01..15c done; release still unreleased and not deployed",
       "PR #75 run 47707725551 green with the new E2E smoke job (8/8), 274 Python + 3 skipped and 79 frontend tests; merged at 3d0ce20"
+    ],
+    "p6": [
+      "T-006-03 done: AES-256-GCM envelope encryption with HKDF-derived per-key KEKs, random per-record data keys, key-id rotation, AAD context binding, typed failures and tail-only masking; 8 security tests; full suite 284 backend"
     ]
   }
 }

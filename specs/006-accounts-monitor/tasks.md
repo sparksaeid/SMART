@@ -1,7 +1,7 @@
 # Tasks: Accounts and Monitoring
 
 **Feature**: `006-accounts-monitor`
-**Status**: Planned
+**Status**: In progress
 **Rule**: T-006-01 is a hard gate; no adapter code before the spike ADR is accepted.
 
 ### T-006-01 - Run the Wine/MT5 spike and record the ADR
@@ -21,6 +21,7 @@
 - **Depends**: T-006-01
 
 ### T-006-03 - Implement credential envelope encryption
+- **Status**: done 2026-12-07
 - **Goal**: AES-256-GCM per-record keys, KEK loading, masked output and rotation-ready key ids.
 - **Files**: `packages/core/src/smart_core/crypto.py`, `tests/security/test_credentials.py`.
 - **Acceptance**: round-trip works; ciphertext differs per record; no plaintext in DB/logs.
