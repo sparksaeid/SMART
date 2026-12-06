@@ -14,7 +14,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Create branch 003-strategy-ui from main and finish T-003-12: catalog, detail and instance setup UI wired to the strategy/instance API.",
+  "next_action": "After the T-003-12 PR merges, close P3 in state/docs and start P4 market data with T-004-01.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -88,7 +88,8 @@
       "T-003-09 done: smartctl strategy publish validates path/version/dirty tree, runs strategy+golden checks, verifies the hash, upserts a draft and publishes it with audit; same hash is idempotent and a changed hash is rejected; 5 CLI tests",
       "T-003-10 done: authenticated catalog/detail/version API hides drafts, returns fa/en changelogs, stored params schema and language-specific risk disclaimer; 3 integration tests",
       "T-003-11 done: generic SchemaForm renders all eight widgets in schema order with fa/en labels, live validation, per-field reset, search, presets, diff panel and sticky Save; 8 frontend tests",
-      "T-003-12 in progress: strategy_instances table and draft create/list/get API resolve only published versions, merge schema defaults, validate params/symbols, audit creation and scope by user; 2 integration tests"
+      "T-003-12 in progress: strategy_instances table and draft create/list/get API resolve only published versions, merge schema defaults, validate params/symbols, audit creation and scope by user; 2 integration tests",
+      "T-003-12 done: catalog/detail/setup UI wired to the published strategy and instance APIs; runtime symbols/timeframe merge into the flat SchemaForm, disclaimer visible, Save creates a version-pinned draft; 6 strategy UI tests"
     ]
   }
 }

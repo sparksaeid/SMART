@@ -284,6 +284,29 @@
       "helpHint": "FAQ and glossary"
     }
   },
+  "strategies": {
+    "title": "Strategies",
+    "subtitle": "Published versions, ready to configure.",
+    "loading": "Loading strategies",
+    "loadingSetup": "Loading setup",
+    "loadingVersion": "Loading...",
+    "error": "Could not load strategies",
+    "errorBody": "Check your connection and try again.",
+    "retry": "Try again",
+    "empty": "No strategies yet",
+    "emptyBody": "Published strategy versions will appear here.",
+    "minEngine": "Engine {{version}}",
+    "versions": "Version history",
+    "changelog": "Changelog",
+    "disclaimerTitle": "Performance and risk disclaimer",
+    "useVersion": "Use this version",
+    "back": "Back to strategies",
+    "setupTitle": "Set up {{name}}",
+    "setupBody": "Choose symbols, timeframe and parameters for this draft.",
+    "created": "Draft created",
+    "createdBody": "Your strategy instance is saved as a draft.",
+    "versionError": "Could not load this version"
+  },
   "schemaForm": {
     "search": "Search fields",
     "searchPlaceholder": "Search by name",
