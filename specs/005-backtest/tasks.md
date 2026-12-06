@@ -128,6 +128,7 @@
 - **Depends**: T-005-07, T-005-11b
 
 ### T-005-11d - Run the real strategy over stored candles
+- **Status**: done 2026-12-06
 - **Goal**: Build the executor from the snapshot (verified strategy code, Parquet candles,
   paper symbol spec), extract trades/equity, compute metrics, write artifacts and add the arq
   worker bootstrap with progress/cancel wiring.

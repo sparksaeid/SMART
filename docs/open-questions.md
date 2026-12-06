@@ -38,6 +38,7 @@ Owner decisions are recorded here and reflected in the relevant spec/ADR.
 | Q19 | Exact broker symbol suffixes and contract specs for Aron. | Config-driven mapping; verify in the P6 spike. | P4/P6 |
 | Q20 | Which free economic-calendar feed for v1? | Provider interface + caching; choose and record in an ADR during P8. | P8 |
 | Q21 | Should MetaAPI be implemented for 1.0.0? | **Resolved by owner 2026-12-05**: No. v1 uses the VPS and self-hosted MT5 terminals under Wine; MetaAPI remains a documented future adapter only. | P6/P13 |
+| Q22 | Multi-symbol backtests in 1.0.0? | The engine is single-symbol; the API rejects more than one symbol with 422 `single_symbol_only` and the UI must offer one symbol until a shared-portfolio engine lands. | P5/P6 |
 
 When an answer arrives: update this table, the relevant spec/plan/task, and the ADR if a
 technical decision changed. Do not silently re-decide.

@@ -7,9 +7,11 @@ from smart_marketdata.provider import (
     MarketDataProvider,
     UnknownSymbol,
 )
+from smart_marketdata.specs import PAPER_SPECS, paper_spec
 from smart_marketdata.types import Candle, Quote, SymbolSpec, Timeframe
 
 __all__ = [
+    "PAPER_SPECS",
     "Candle",
     "FixtureProvider",
     "InvalidRange",
@@ -19,6 +21,7 @@ __all__ = [
     "SymbolSpec",
     "Timeframe",
     "UnknownSymbol",
+    "paper_spec",
 ]
 
 __version__ = "1.0.0"

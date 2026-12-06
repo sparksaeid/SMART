@@ -23,6 +23,7 @@ async def create_run(
     *,
     cache_key: str,
     idempotency_key: str | None = None,
+    data_version: str | None = None,
 ) -> tuple[BacktestRun, bool]:
     if idempotency_key:
         existing = await _find_idempotent(session, user.id, idempotency_key)
@@ -34,6 +35,7 @@ async def create_run(
         strategy_instance_id=snapshot.strategy.instance_id,
         request_snapshot=snapshot.model_dump(mode="json"),
         cache_key=cache_key,
+        data_version=data_version,
         status="queued",
     )
     session.add(run)
