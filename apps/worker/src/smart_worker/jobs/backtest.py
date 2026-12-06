@@ -13,6 +13,8 @@ from uuid import UUID
 from smart_engine.simulator import Simulator
 from smart_engine.types import Candle, SymbolSpec
 
+from smart_worker.artifacts import ArtifactFile
+
 
 class BacktestJobError(RuntimeError):
     """The run cannot be executed."""
@@ -52,12 +54,12 @@ class RedisCancellation:
 @dataclass(frozen=True, slots=True)
 class BacktestOutcome:
     summary: dict[str, Any]
-    artifacts: dict[str, bytes]
+    artifacts: dict[str, ArtifactFile]
     data_version: str | None = None
 
 
 class BacktestRepository(Protocol):
-    def mark_running(self, run_id: UUID) -> None: ...
+    def mark_running(self, run_id: UUID) -> bool: ...
 
     def update_progress(
         self,
@@ -70,7 +72,7 @@ class BacktestRepository(Protocol):
         self,
         run_id: UUID,
         summary: dict[str, Any],
-        artifacts: dict[str, bytes],
+        artifacts: dict[str, ArtifactFile],
         data_version: str | None,
     ) -> None: ...
 
@@ -118,7 +120,8 @@ class BacktestJob:
         snapshot: dict[str, Any],
         executor: BacktestExecutor,
     ) -> BacktestOutcome:
-        self._repository.mark_running(run_id)
+        if not self._repository.mark_running(run_id):
+            raise BacktestJobError("run is not queued")
         if self._cancellation is not None and self._cancellation.is_canceled(run_id):
             self._repository.mark_canceled(run_id)
             raise BacktestCanceled("run canceled")

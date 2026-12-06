@@ -25,6 +25,7 @@ class BacktestRunResponse(BaseModel):
     id: UUID
     status: str
     progress: int
+    simulated_at: datetime | None
     summary: dict[str, Any] | None
     error: str | None
     data_version: str | None

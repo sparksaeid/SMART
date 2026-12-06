@@ -16,7 +16,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Create branch 005-backtest-worker from main and start T-005-11c (production arq worker: DB repository, strategy/data loading, artifacts, metrics, progress).",
+  "next_action": "Create branch 005-backtest-executor from main and start T-005-11d (real executor over stored candles, metrics, artifacts, arq bootstrap, progress/cancel wiring).",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -120,7 +120,9 @@
       "T-005-11 done: artifact-backed result/trade endpoints with stride downsampling metadata, immutable-artifact cursor pagination, ownership 404s, 409 for unfinished runs and a path-escape guard; 4 integration tests; full suite 263 passed; PR #62 merged at 79f3e7c",
       "Task gap found: the task list skipped submit/list/status/cancel routes; T-005-11b was inserted before the UI tasks and T-005-12/13 now depend on it",
       "T-005-11b done: POST/list/status/cancel with coverage 422 details, cache hits without a job, explained 409 limits, keyset cursor list, idempotent cancel and a lazy arq queue; migration f3a7c1d90b24 widens cache_key to 71; 3 integration tests; full suite 266 passed; PR #63 merged at b6f50a4",
-      "Task gap found: no production worker bootstrap/wiring task existed; T-005-11c was inserted (arq worker, DB repository, strategy/data loading, artifacts, metrics, progress, notifications)"
+      "Task gap found: no production worker bootstrap/wiring task existed; T-005-11c was inserted (arq worker, DB repository, strategy/data loading, artifacts, metrics, progress, notifications)",
+      "T-005-11c done: sync psycopg repository claims queued runs, keeps progress monotonic with simulated_at, upserts verified artifact rows in the finalize transaction, publishes Redis events only on transitions, and never marks tampered artifacts done; migration d4b8e2a61f13; 3 integration tests; full suite 269 passed",
+      "T-005-11d inserted for the real executor (strategy/candles/spec loading, trades/equity extraction, metrics, arq bootstrap) before the running-screen UI"
     ]
   }
 }

@@ -11,6 +11,7 @@ from uuid import uuid4
 import pytest
 from smart_engine.intents import Intent, Nothing
 from smart_engine.types import Candle, SymbolSpec, Timeframe
+from smart_worker.artifacts import ArtifactFile
 from smart_worker.jobs.backtest import (
     BacktestJob,
     BacktestOutcome,
@@ -28,12 +29,13 @@ class FakeRepository:
     def __init__(self) -> None:
         self.status = "queued"
         self.progress: list[int] = []
-        self.finalized: tuple[dict[str, Any], dict[str, bytes], str | None] | None = None
+        self.finalized: tuple[dict[str, Any], dict[str, Any], str | None] | None = None
         self.failed: str | None = None
 
-    def mark_running(self, run_id: Any) -> None:
+    def mark_running(self, run_id: Any) -> bool:
         del run_id
         self.status = "running"
+        return True
 
     def update_progress(self, run_id: Any, percent: int, simulated_at: Any) -> None:
         del run_id, simulated_at
@@ -43,7 +45,7 @@ class FakeRepository:
         self,
         run_id: Any,
         summary: dict[str, Any],
-        artifacts: dict[str, bytes],
+        artifacts: dict[str, Any],
         data_version: str | None,
     ) -> None:
         del run_id
@@ -71,7 +73,11 @@ class ScriptedExecutor:
             progress(value, NOW)
         if self.fail:
             raise RuntimeError("executor crash")
-        return BacktestOutcome({"net": "1"}, {"trades": b"[]"}, "sha256:" + "a" * 64)
+        return BacktestOutcome(
+            {"net": "1"},
+            {"trades": ArtifactFile("trades", "trades.parquet", 2, "sha256:" + "a" * 64)},
+            "sha256:" + "a" * 64,
+        )
 
 
 def test_progress_is_monotonic_and_finalize_runs_once() -> None:
@@ -86,7 +92,7 @@ def test_progress_is_monotonic_and_finalize_runs_once() -> None:
     assert repository.progress == [10, 50, 99]
     assert repository.finalized is not None
     assert repository.finalized[0] == outcome.summary
-    assert repository.finalized[1] == {"trades": b"[]"}
+    assert repository.finalized[1] == outcome.artifacts
 
 
 def test_executor_failure_marks_failed_and_never_done() -> None:
