@@ -22,6 +22,26 @@ const TITLES: Record<string, string> = {
   "/settings/about": "settings.aboutTitle",
 };
 
+function titleKey(pathname: string): string {
+  const exact = TITLES[pathname];
+  if (exact) {
+    return exact;
+  }
+  if (pathname.startsWith("/backtest/")) {
+    return "shell.tabs.backtest";
+  }
+  if (pathname.startsWith("/strategies/")) {
+    return "shell.tabs.strategies";
+  }
+  if (pathname.startsWith("/notifications/")) {
+    return "notifications.title";
+  }
+  if (pathname.startsWith("/settings/")) {
+    return "settings.title";
+  }
+  return "shell.tabs.home";
+}
+
 export function Shell() {
   const { t, i18n } = useTranslation();
   const location = useLocation();
@@ -43,9 +63,10 @@ export function Shell() {
             </IconButton>
           )}
           <h1 className="min-w-0 flex-1 truncate text-title text-ink-1">
-            {t(TITLES[location.pathname] ?? "shell.tabs.home")}
+            {t(titleKey(location.pathname))}
           </h1>
-          {!location.pathname.startsWith("/notifications") &&
+          {location.pathname.split("/").filter(Boolean).length <= 1 &&
+            !location.pathname.startsWith("/notifications") &&
             !location.pathname.startsWith("/settings") && (
               <IconButton
                 label={t("notifications.title")}

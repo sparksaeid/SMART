@@ -1,6 +1,5 @@
 /** Finished backtest overview: hero, KPIs, equity/drawdown and monthly heatmap. */
 
-import { ArrowLeft } from "lucide-react";
 import type { TFunction } from "i18next";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -96,32 +95,24 @@ export function BacktestResult({ client, token, runId }: BacktestResultProps) {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex items-center justify-end gap-2">
         <Button
           variant="ghost"
           size="sm"
-          leadingIcon={<ArrowLeft size={16} className="rtl:-scale-x-100" aria-hidden />}
-          onClick={() => navigate(`/backtest/${runId}`)}
+          onClick={() => navigate(`/backtest/compare?first=${runId}`)}
         >
-          {t("backtest.resultBack")}
+          {t("backtest.compareBadge")}
         </Button>
-        <div className="flex items-center gap-2">
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => navigate(`/backtest/compare?first=${runId}`)}
-          >
-            {t("backtest.compareTitle")}
-          </Button>
-          <ShareButton summary={summary} runId={runId} language={language} />
-          <Badge tone="positive">{t("backtest.resultBadge")}</Badge>
-        </div>
+        <ShareButton summary={summary} runId={runId} language={language} />
       </div>
       <Card className="space-y-2">
-        <p className="text-caption text-ink-3">
-          {summary.symbol} · {summary.timeframe} ·{" "}
-          {t("backtest.resultBars", { bars: formatNumber(summary.bars, language) })}
-        </p>
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-caption text-ink-3">
+            {summary.symbol} · {summary.timeframe} ·{" "}
+            {t("backtest.resultBars", { bars: formatNumber(summary.bars, language) })}
+          </p>
+          <Badge tone="positive">{t("backtest.resultBadge")}</Badge>
+        </div>
         <p className="text-caption text-ink-3">{t("backtest.netProfit")}</p>
         <p className="text-number-hero text-ink-1">
           <span

@@ -1,22 +1,23 @@
 ﻿{
   "schema_version": 1,
-  "updated_on": "2026-12-06",
-  "phase": 5,
-  "phase_name": "Backtest product",
+  "updated_on": "2026-12-07",
+  "phase": 6,
+  "phase_name": "Accounts and monitoring",
   "phase_status": "in_progress",
   "phase0_completed_on": "2026-12-04",
   "phase1_completed_on": "2026-12-05",
   "phase2_completed_on": "2026-12-05",
   "phase3_completed_on": "2026-12-06",
   "phase4_completed_on": "2026-12-06",
-  "current_feature": "005-backtest",
+  "phase5_completed_on": "2026-12-07",
+  "current_feature": "006-accounts-monitor",
   "current_feature_status": "in_progress",
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Create branch 005-backtest-e2e from main and start T-005-15c (Playwright setup -> result -> compare smoke at 360 px in fa/en).",
+  "next_action": "P5 complete. T-006-01 (Wine/MT5 spike) is gated on the owner's Aron demo credentials and a VPS window; create branch 006-credentials and start T-006-03 (credential envelope encryption).",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -134,7 +135,9 @@
       "T-005-14c done: trade artifacts v2 store entry/exit prices (v1 still readable), GET /candles returns owned downsampled OHLC, and the Overview renders a tokenized price chart with entry triangles and exit circles; 1 backend + 3 frontend tests; full suite 274 backend / 74 frontend; PR #71 merged at 2cc98ba",
       "T-005-14d done: an RTL-aware 1080x1350 canvas share card with net profit, return, drawdown, win rate, trades and final equity, Web Share file support with PNG download fallback; 2 tests; 76 frontend tests total; PR #72 merged at dc3cf9f",
       "T-005-15 done: POST /backtests/compare returns ordered run metadata and nine metric deltas (second minus first) over two owned done runs; duplicate 422, foreign 404 and unfinished 409; 2 integration tests; full suite 276 backend; PR #73 merged at cc2b68d",
-      "T-005-15b done: compare screen lists finished runs, requires exactly two, overlays normalized equity and renders a 4-column delta table for nine metrics with empty/error/Persian states; 3 tests; 79 frontend tests total; PR #74 merged at 111f15e"
+      "T-005-15b done: compare screen lists finished runs, requires exactly two, overlays normalized equity and renders a 4-column delta table for nine metrics with empty/error/Persian states; 3 tests; 79 frontend tests total; PR #74 merged at 111f15e",
+      "T-005-15c done: Playwright intercepts the API and runs setup -> result -> compare at 360/430 px in fa/en x dark/light (8/8), captures 16 design screenshots and runs in CI; visual review stored in docs/design/p5-review.md",
+      "P5 complete 2026-12-07: 276 backend tests + 79 frontend unit tests + 8 E2E scenarios; all T-005-01..15c done; release still unreleased and not deployed"
     ]
   }
 }

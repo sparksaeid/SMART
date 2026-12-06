@@ -1,7 +1,7 @@
 # Tasks: Backtest Product
 
 **Feature**: `005-backtest`
-**Status**: In progress
+**Status**: Completed
 **Rule**: one task at a time; every API endpoint gets an IDOR test.
 
 ### T-005-01 - Add backtest run models and migration
@@ -231,6 +231,7 @@
 - **Depends**: T-005-15, T-005-14
 
 ### T-005-15c - Add the Playwright smoke
+- **Status**: done 2026-12-07
 - **Goal**: Setup -> result -> compare with intercepted API fixtures at 360 px in fa/en.
 - **Files**: `apps/web/e2e/backtest.spec.ts`, `apps/web/playwright.config.ts`.
 - **Acceptance**: the flow passes in both languages with no console errors.
