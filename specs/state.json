@@ -16,7 +16,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Create branch 005-backtest-result-ui from main and start T-005-14 (result overview: hero, KPI grid, equity/drawdown chart, monthly heatmap).",
+  "next_action": "Create branch 005-backtest-result-details from main and start T-005-14b (trades tab, long/short and weekday/session/R analysis, share image, price markers).",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -127,7 +127,8 @@
       "Multi-symbol backtests are rejected (422 single_symbol_only) and recorded as open question Q22; data_version is now persisted at submission",
       "T-005-12 done: new-backtest screen loads owned instances, 1M/3M/6M/1Y/custom periods, single-symbol chips, timeframe segmented, balance/leverage/risk steppers, cost/data summary, inline validation, localized coverage/limit errors and a queued panel; 5 frontend tests; 57 frontend tests total; PR #66 merged at aad7e68",
       "T-005-13a done: simulator emits a per-bar account snapshot to an optional callback; worker progress messages now carry simulated_at and equity, while the final artifact still reconciles with the final equity; 273 backend tests; PR #67 merged at c2c0b10",
-      "T-005-13 done: running screen resumes from REST status, streams WS progress with a ring, simulated date, equity sparkline and ETA, reconnects on drops, confirms cancel and renders done/failed/canceled states plus a short summary; 7 frontend tests; 64 frontend tests total; PR #68 merged at 61c1ae4"
+      "T-005-13 done: running screen resumes from REST status, streams WS progress with a ring, simulated date, equity sparkline and ETA, reconnects on drops, confirms cancel and renders done/failed/canceled states plus a short summary; 7 frontend tests; 64 frontend tests total; PR #68 merged at 61c1ae4",
+      "T-005-14 done: result overview loads the result API, shows the signed net-profit hero, 10 KPI cards, a tokenized SVG equity chart with hatched drawdown and pointer crosshair, and a monthly P&L heatmap; error/missing/Persian states covered; 4 tests; 68 frontend tests total"
     ]
   }
 }

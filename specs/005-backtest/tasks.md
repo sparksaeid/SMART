@@ -171,6 +171,7 @@
 - **Depends**: T-005-11d
 
 ### T-005-14 - Build the result overview and equity chart
+- **Status**: done 2026-12-06
 - **Goal**: Hero, KPI grid, equity/drawdown chart, monthly heatmap and the Overview tab backed by
   the result API.
 - **Files**: `apps/web/src/features/backtest/result/*`.
