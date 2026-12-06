@@ -202,6 +202,7 @@
 - **Depends**: T-005-14b, T-005-11
 
 ### T-005-14d - Share the result as an image
+- **Status**: done 2026-12-06
 - **Goal**: Draw a branded share card with the headline metrics and use Web Share, falling back to
   a PNG download.
 - **Files**: `apps/web/src/features/backtest/result/share.ts`, `.../result/ShareButton.tsx`.

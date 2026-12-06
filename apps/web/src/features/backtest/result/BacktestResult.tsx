@@ -18,6 +18,7 @@ import { AnalysisTab } from "./AnalysisTab";
 import { EquityChart } from "./EquityChart";
 import { money, percent, ratio, signedMoney, toNumber } from "./metrics";
 import { PriceSection } from "./PriceSection";
+import { ShareButton } from "./ShareButton";
 import { TradesTab } from "./TradesTab";
 import type { BacktestResultDto, ResultClient } from "./types";
 
@@ -104,9 +105,11 @@ export function BacktestResult({ client, token, runId }: BacktestResultProps) {
         >
           {t("backtest.resultBack")}
         </Button>
-        <Badge tone="positive">{t("backtest.resultBadge")}</Badge>
+        <div className="flex items-center gap-2">
+          <ShareButton summary={summary} runId={runId} language={language} />
+          <Badge tone="positive">{t("backtest.resultBadge")}</Badge>
+        </div>
       </div>
-
       <Card className="space-y-2">
         <p className="text-caption text-ink-3">
           {summary.symbol} · {summary.timeframe} ·{" "}
