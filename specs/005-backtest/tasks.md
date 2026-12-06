@@ -212,10 +212,26 @@
 - **Requirements**: FR-054
 - **Depends**: T-005-14
 
-### T-005-15 - Add compare mode and the E2E smoke
-- **Goal**: Compare API/UI plus the setup -> result -> compare Playwright flow.
-- **Files**: `apps/api/src/smart_api/routers/backtests.py`, `apps/web/src/features/backtest/Compare.tsx`, `apps/web/e2e/backtest.spec.ts`.
-- **Acceptance**: deltas match summaries; the E2E flow passes at 360 px in fa and en.
+### T-005-15 - Add the compare API
+- **Goal**: Two owned done runs return their summaries and metric deltas.
+- **Files**: `apps/api/src/smart_api/routers/backtests.py`, `.../services/backtest_compare.py`.
+- **Acceptance**: deltas match the stored summaries; duplicate/foreign/unfinished runs are rejected.
+- **Test**: `tests/integration/test_backtest_compare_api.py`
+- **Requirements**: FR-056
+- **Depends**: T-005-11
+
+### T-005-15b - Build the compare screen
+- **Goal**: Pick two done runs, overlay their equity and show a delta table.
+- **Files**: `apps/web/src/features/backtest/result/Compare.tsx`, `.../result/compare.test.tsx`.
+- **Acceptance**: the overlay and deltas match the API at 360 px in fa/en.
+- **Test**: `apps/web/src/features/backtest/result/compare.test.tsx`
+- **Requirements**: FR-056, UX-009
+- **Depends**: T-005-15, T-005-14
+
+### T-005-15c - Add the Playwright smoke
+- **Goal**: Setup -> result -> compare with intercepted API fixtures at 360 px in fa/en.
+- **Files**: `apps/web/e2e/backtest.spec.ts`, `apps/web/playwright.config.ts`.
+- **Acceptance**: the flow passes in both languages with no console errors.
 - **Test**: `apps/web/e2e/backtest.spec.ts`
 - **Requirements**: FR-056, NFR-002
-- **Depends**: T-005-14d
+- **Depends**: T-005-15b
