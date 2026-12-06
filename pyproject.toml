@@ -15,6 +15,7 @@ dev = [
     "mypy>=1.13",
     "pip-audit>=2.7",
     "pre-commit>=4.0",
+    "pyarrow>=26.0.1",
     "pytest>=8.3",
     "pytest-asyncio>=0.24",
     "pytest-cov>=6.0",
@@ -72,6 +73,10 @@ exclude = ["apps/web", "\\.venv", "build", "dist"]
 [[tool.mypy.overrides]]
 module = ["tests.*"]
 disallow_untyped_decorators = false
+
+[[tool.mypy.overrides]]
+module = ["pyarrow", "pyarrow.*"]
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
