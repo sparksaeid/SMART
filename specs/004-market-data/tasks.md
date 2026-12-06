@@ -50,6 +50,7 @@
 - **Depends**: T-004-01
 
 ### T-004-06 - Implement coverage and data_version
+- **Status**: done 2026-12-06
 - **Goal**: Coverage ranges, manifest hashing and the canonical `data_version`.
 - **Files**: `packages/marketdata/src/smart_marketdata/coverage.py`.
 - **Acceptance**: same manifest -> same version; adding a month changes it deterministically.

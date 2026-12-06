@@ -15,7 +15,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Create branch 004-coverage from main and start T-004-06 (coverage ranges, manifest hashing and data_version).",
+  "next_action": "After the T-004-06 PR merges, create branch 004-quality from main and start T-004-07 (quality checks and report).",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -97,7 +97,8 @@
       "T-004-02 done: async MarketDataProvider port with typed UnknownSymbol/InvalidRange and a deterministic in-memory fixture for candles/specs/quotes; 5 unit tests; full suite 183 passed; PR #43 merged at 3dcdf2b",
       "T-004-03 done: monthly Parquet candle store with schema v1 metadata, exact Decimal-string encoding, atomic month rewrites, dedupe and closed-bar range reads; 5 integration tests; full suite 188 passed; PR #44 merged at 44768ca",
       "T-004-04 done: deterministic M1 -> M5/M15/M30/H1/H4/D1/W1 aggregation with UTC boundary floors, partial-bucket policy, OHLC/volume merge and source guards; 11 unit tests; full suite 199 passed; PR #45 merged at d736091",
-      "T-004-05 done: YAML broker registry with canonical <-> broker suffixes/overrides, case-preserving broker symbols, typed unknown/ambiguous errors; 5 unit tests; full suite 204 passed; PR #46 merged at e515004"
+      "T-004-05 done: YAML broker registry with canonical <-> broker suffixes/overrides, case-preserving broker symbols, typed unknown/ambiguous errors; 5 unit tests; full suite 204 passed; PR #46 merged at e515004",
+      "T-004-06 done: half-open UTC coverage ranges with overlap/adjacent merging and canonical SHA-256 data_version over a sorted manifest; 6 unit tests; full suite 210 passed"
     ]
   }
 }
