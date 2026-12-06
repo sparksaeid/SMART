@@ -14,7 +14,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "After the T-003-06 PR merges, create branch 003-strategy-versions from main and start T-003-07 (strategy/version tables, immutable published rows and migration).",
+  "next_action": "Create branch 003-strategy-versions from main and start T-003-07 (strategy/version tables, immutable published rows and migration).",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -33,8 +33,8 @@
     "telegram_commands": "/start, /app, /help set",
     "admin_telegram_ids": "pending owner numeric id",
     "github": "https://github.com/sparksaeid/SMART (private; default branch main)",
-    "pull_request": "PR #1 ecc4b9d; PR #2 e6079eb; PR #3 15a23aa; PR #4 f687a79; PR #5 6e41641; PR #6 c317212; PR #7 3492e4b; PR #8 e7c582e; PR #9 d218b4e; PR #10 45ffe9e; PR #11 576b1e9; PR #12 fa75753; PR #13 fe48535; PR #14 bddc085; PR #15 c3bd8b6; PR #16 f1c9956; PR #17 4fd8a15; PR #18 04de00a; PR #19 f2819e8; PR #20 6b5591f; PR #21 fd0477b; PR #22 774f0e8; PR #23 4ddfb03; PR #24 3db59b1; PR #25 f0d2153; PR #26 1129c14; PR #27 e16662e; PR #28 7f5b6b0; PR #29 00e2350; PR #30 66eeac3; PR #31 0e92b8f; PR #32 897076a; PR #33 3d57dd6 (all merged)",
-    "ci": "main runs 47485856893, 47488490638, 47493964773, 47496497021, 47498337864, 47509868495, 47528623234, 47534835142, 47538313185, 47539264829, 47547873686, 47551459730, 47554955080, 47556469529, 47557691285, 47558473686, 47559011311, 47559603034, 47560214679, 47560808976, 47561393549, 47561874495, 47562333463, 47562936937, 47563564697, 47564498790, 47565270345, 47566136855, 47567001062, 47600516964, 47611944289 and 47627232615 green; PR #33 run 47627995455 green (150 Python + 3 skipped + 38 frontend; 153 backend)"
+    "pull_request": "PR #1 ecc4b9d; PR #2 e6079eb; PR #3 15a23aa; PR #4 f687a79; PR #5 6e41641; PR #6 c317212; PR #7 3492e4b; PR #8 e7c582e; PR #9 d218b4e; PR #10 45ffe9e; PR #11 576b1e9; PR #12 fa75753; PR #13 fe48535; PR #14 bddc085; PR #15 c3bd8b6; PR #16 f1c9956; PR #17 4fd8a15; PR #18 04de00a; PR #19 f2819e8; PR #20 6b5591f; PR #21 fd0477b; PR #22 774f0e8; PR #23 4ddfb03; PR #24 3db59b1; PR #25 f0d2153; PR #26 1129c14; PR #27 e16662e; PR #28 7f5b6b0; PR #29 00e2350; PR #30 66eeac3; PR #31 0e92b8f; PR #32 897076a; PR #33 3d57dd6; PR #34 792a851 (all merged)",
+    "ci": "main runs 47485856893, 47488490638, 47493964773, 47496497021, 47498337864, 47509868495, 47528623234, 47534835142, 47538313185, 47539264829, 47547873686, 47551459730, 47554955080, 47556469529, 47557691285, 47558473686, 47559011311, 47559603034, 47560214679, 47560808976, 47561393549, 47561874495, 47562333463, 47562936937, 47563564697, 47564498790, 47565270345, 47566136855, 47567001062, 47600516964, 47611944289, 47627232615 and 47628174421 green; PR #34 run 47629043692 green (155 Python + 3 skipped + 38 frontend; 158 backend)"
   },
   "evidence": {
     "phase0": [
