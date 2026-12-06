@@ -87,6 +87,7 @@
 - **Depends**: T-005-05
 
 ### T-005-10 - Send completion notifications
+- **Status**: done 2026-12-06
 - **Goal**: Localized done/failed bot messages with a deep link; respect preferences.
 - **Files**: `apps/worker/src/smart_worker/jobs/notify.py`, `apps/bot/src/smart_bot/notifications.py`.
 - **Acceptance**: completion sends once; quiet hours defer; a disabled type sends nothing.
