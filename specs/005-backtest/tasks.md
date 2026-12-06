@@ -157,6 +157,18 @@
 - **Requirements**: FR-052, UX-007
 - **Depends**: T-005-09, T-005-12, T-005-11b, T-005-11c, T-005-11d
 
+### T-005-13a - Stream per-bar equity previews
+- **Status**: done 2026-12-06
+- **Goal**: Emit the running equity in progress messages so the running screen can draw a live
+  sparkline; keep progress monotonic and simulated dates.
+- **Files**: `packages/engine/src/smart_engine/simulator.py`,
+  `apps/worker/src/smart_worker/jobs/backtest.py`, `.../jobs/repository.py`, `.../jobs/executor.py`.
+- **Acceptance**: each progress event carries equity at that bar; the artifact still reconciles
+  with the final equity; no extra progress events.
+- **Test**: `tests/integration/test_backtest_worker.py`, `tests/integration/test_backtest_repository.py`.
+- **Requirements**: FR-052, FR-054
+- **Depends**: T-005-11d
+
 ### T-005-14 - Build the result screen and charts
 - **Goal**: Hero, KPI grid, equity/drawdown, heatmap, tabs, trades, price markers, share.
 - **Files**: `apps/web/src/features/backtest/result/*`.

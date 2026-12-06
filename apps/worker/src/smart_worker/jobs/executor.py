@@ -21,7 +21,12 @@ from smart_marketdata.types import Timeframe as MarketTimeframe
 from smart_strategy_sdk import load_strategy
 
 from smart_worker.artifacts import ArtifactWriter
-from smart_worker.jobs.backtest import BacktestOutcome, wrap_with_progress
+from smart_worker.jobs.backtest import (
+    BacktestOutcome,
+    ProgressCallback,
+    guard_cancel,
+    progress_reporter,
+)
 from smart_worker.jobs.repository import DatabaseBacktestRepository, WorkerRun
 from smart_worker.jobs.trades import build_equity, compute_summary, extract_trades
 
@@ -103,24 +108,20 @@ class StrategyExecutor:
     def run(
         self,
         snapshot: dict[str, Any],
-        progress: Callable[[int, datetime | None], None],
+        progress: ProgressCallback,
     ) -> BacktestOutcome:
         del snapshot
         symbol = self._snapshot.symbols[0]
         strategy = self._load_strategy()
         candles = self._load_candles(symbol)
         spec = _engine_spec(paper_spec(symbol))
-        strategy = wrap_with_progress(
-            strategy,
-            total=len(candles),
-            progress=progress,
-            cancel=self._cancel,
-        )
+        strategy = guard_cancel(strategy, self._cancel)
         result = Simulator(
             spec=spec,
             strategy=strategy,
             candles=candles,
             initial_balance=self._snapshot.initial_balance,
+            on_bar=progress_reporter(len(candles), progress),
         ).run()
         trades = extract_trades(result, spec)
         equity = build_equity(

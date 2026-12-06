@@ -113,3 +113,16 @@ def test_risk_rejection_prevents_a_fill() -> None:
 def test_simulator_requires_candles() -> None:
     with pytest.raises(ValueError):
         Simulator(spec=spec(), strategy=BuyThenClose(), candles=[])
+
+
+def test_on_bar_receives_each_closed_bar_snapshot() -> None:
+    seen: list[tuple[datetime, Decimal]] = []
+    result = Simulator(
+        spec=spec(),
+        strategy=BuyThenClose(),
+        candles=candles(),
+        on_bar=lambda snapshot, at: seen.append((at, snapshot.equity)),
+    ).run()
+
+    assert [at for at, _ in seen] == [candle.close_time for candle in candles()]
+    assert seen[-1][1] == result.final.equity

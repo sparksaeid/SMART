@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from decimal import Decimal
@@ -62,6 +62,7 @@ class Simulator:
         slippage: Decimal | int | str = ZERO,
         risk: RiskApprover | None = None,
         execution: ExecutionModel | None = None,
+        on_bar: Callable[[AccountSnapshot, datetime], None] | None = None,
     ) -> None:
         self.spec = spec
         self.strategy = strategy
@@ -82,6 +83,7 @@ class Simulator:
         self.view = MarketDataView.from_candles(self.candles)
         self._orders: list[OrderLifecycle] = []
         self._order_counter = 0
+        self._on_bar = on_bar
 
     def _new_order(self, intent: Open, at: datetime) -> OrderLifecycle:
         self._order_counter += 1
@@ -273,6 +275,13 @@ class Simulator:
                     self._modify_position(intent, candle)
                 elif isinstance(intent, (Modify, Nothing)):
                     continue
+
+            if self._on_bar is not None:
+                snapshot = self.portfolio.snapshot(
+                    {self.spec.symbol: candle.close},
+                    at=self.clock.now,
+                )
+                self._on_bar(snapshot, self.clock.now)
 
         final = self.portfolio.snapshot(
             {self.spec.symbol: self.candles[-1].close},
