@@ -59,6 +59,7 @@ class Settings(BaseSettings):
     backtest_max_concurrent_per_user: int = Field(2, ge=1)
     backtest_max_years: int = Field(5, ge=1)
     backtest_daily_quota: int = Field(30, ge=1)
+    backtest_overflow_policy: Literal["reject", "queue"] = "reject"
 
     supported_symbols: str = "EURUSD,GBPUSD,USDJPY,AUDUSD,USDCAD,USDCHF,NZDUSD,XAUUSD"
     news_sync_minutes: int = Field(30, ge=5)

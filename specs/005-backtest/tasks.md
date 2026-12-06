@@ -32,6 +32,7 @@
 - **Depends**: T-004-09, T-005-02
 
 ### T-005-04 - Enforce quotas and concurrency
+- **Status**: done 2026-12-06
 - **Goal**: Per-user concurrent runs, max period, daily quota and admin overrides.
 - **Files**: `apps/api/src/smart_api/services/backtest_limits.py`.
 - **Acceptance**: the third concurrent run is queued/rejected per config; quota resets daily UTC.
