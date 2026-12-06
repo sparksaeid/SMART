@@ -1,6 +1,5 @@
 /** Compare two finished runs: selection, equity overlay and metric deltas. */
 
-import { ArrowLeft } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useSearchParams } from "react-router-dom";
@@ -156,21 +155,13 @@ export function Compare({ client = compareClient, token }: CompareProps) {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between gap-3">
-        <Button
-          variant="ghost"
-          size="sm"
-          leadingIcon={<ArrowLeft size={16} className="rtl:-scale-x-100" aria-hidden />}
-          onClick={() => navigate("/backtest")}
-        >
-          {t("backtest.compareBack")}
-        </Button>
+      <div className="flex items-start justify-between gap-3">
+        <header className="min-w-0">
+          <h1 className="text-title text-ink-1">{t("backtest.compareTitle")}</h1>
+          <p className="mt-1 text-body text-ink-2">{t("backtest.compareSubtitle")}</p>
+        </header>
         <Badge tone="accent">{t("backtest.compareBadge")}</Badge>
       </div>
-      <header>
-        <h1 className="text-title text-ink-1">{t("backtest.compareTitle")}</h1>
-        <p className="mt-1 text-body text-ink-2">{t("backtest.compareSubtitle")}</p>
-      </header>
 
       <Card className="space-y-3">
         <div>

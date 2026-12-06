@@ -148,13 +148,7 @@ export function PriceChart({ candles, trades, label, emptyLabel, language }: Pri
             return (
               <g key={`marker-${index}`} data-testid="trade-marker">
                 <title>{description}</title>
-                <circle
-                  cx={cx}
-                  cy={cy}
-                  r={4}
-                  strokeWidth={1.5}
-                  className="fill-surface-1 stroke-ink-1"
-                />
+                <circle cx={cx} cy={cy} r={4} className="fill-ink-1" />
               </g>
             );
           })}
