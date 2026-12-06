@@ -99,3 +99,20 @@ export interface CandlesPageDto {
   stride: number;
   downsampled: boolean;
 }
+
+export interface MetricDeltaDto {
+  first: string | null;
+  second: string | null;
+  delta: string | null;
+}
+
+export interface CompareRunDto {
+  run_id: string;
+  symbol: string;
+  timeframe: string;
+}
+
+export interface CompareResponseDto {
+  runs: CompareRunDto[];
+  deltas: Record<string, MetricDeltaDto>;
+}
