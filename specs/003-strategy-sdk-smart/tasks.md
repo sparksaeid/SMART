@@ -102,6 +102,7 @@
 - **Depends**: T-003-07, T-003-08
 
 ### T-003-10 - Serve the catalog and schema API
+- **Status**: done 2026-12-06
 - **Goal**: Published catalog/detail/version endpoints and the params JSON Schema.
 - **Files**: `apps/api/src/smart_api/routers/strategies.py`, `apps/api/src/smart_api/schemas/strategy.py`.
 - **Acceptance**: drafts are hidden; detail includes changelog and disclaimer; schema is stable.
