@@ -221,6 +221,7 @@ def _run_response(run: BacktestRun) -> BacktestRunResponse:
         id=run.id,
         status=run.status,
         progress=run.progress,
+        simulated_at=run.simulated_at,
         summary=run.summary,
         error=run.error,
         data_version=run.data_version,

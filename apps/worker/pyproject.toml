@@ -3,7 +3,15 @@ name = "smart-worker"
 version = "1.0.0"
 description = "Smart arq background workers."
 requires-python = ">=3.12,<3.13"
-dependencies = ["pyarrow>=26.0.1", "redis>=5.2", "smart-core", "smart-engine", "smart-marketdata"]
+dependencies = [
+    "psycopg[binary]>=3.2",
+    "pyarrow>=26.0.1",
+    "redis>=5.2",
+    "smart-core",
+    "smart-engine",
+    "smart-marketdata",
+    "sqlalchemy>=2.0.36",
+]
 
 [tool.uv.sources]
 smart-core = { workspace = true }

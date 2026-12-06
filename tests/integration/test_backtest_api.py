@@ -112,12 +112,13 @@ async def seed(url: str, root: Path) -> tuple[UUID, UUID, str, str]:
             writer = ArtifactWriter(root, run.id, now=lambda: NOW)
             paths = writer.write(POINTS, TRADES, SUMMARY)
             for kind in ("equity", "trades"):
-                path = root / paths[kind]
+                artifact = paths[kind]
+                path = root / artifact.path
                 session.add(
                     BacktestArtifact(
                         run_id=run.id,
                         kind=kind,
-                        path=paths[kind],
+                        path=artifact.path,
                         size_bytes=path.stat().st_size,
                         content_hash="sha256:" + "a" * 64,
                     )

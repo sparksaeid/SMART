@@ -58,6 +58,7 @@ class BacktestRun(UUIDPrimaryKeyMixin, TenantScopedMixin, TimestampMixin, Base):
     cache_key: Mapped[str | None] = mapped_column(String(71))
     data_version: Mapped[str | None] = mapped_column(String(71))
     progress: Mapped[int] = mapped_column(default=0, server_default="0", nullable=False)
+    simulated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     error: Mapped[str | None] = mapped_column(Text)
     started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

@@ -50,9 +50,10 @@ class FakeRepository:
         self.progress: list[int] = []
         self.finalized = False
 
-    def mark_running(self, run_id: Any) -> None:
+    def mark_running(self, run_id: Any) -> bool:
         del run_id
         self.status = "running"
+        return True
 
     def update_progress(self, run_id: Any, percent: int, simulated_at: Any) -> None:
         del run_id, simulated_at

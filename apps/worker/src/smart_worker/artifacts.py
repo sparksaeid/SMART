@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 from collections.abc import Callable
+from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 from pathlib import Path
@@ -40,6 +41,16 @@ TRADES_SCHEMA = pa.schema(
 )
 
 
+@dataclass(frozen=True, slots=True)
+class ArtifactFile:
+    """A written artifact with the metadata stored for verification."""
+
+    kind: str
+    path: str
+    size_bytes: int
+    content_hash: str
+
+
 class ArtifactError(RuntimeError):
     """An artifact is missing, tampered with or uses an unknown schema."""
 
@@ -63,7 +74,7 @@ class ArtifactWriter:
         summary: dict[str, Any],
         *,
         retention_days: int = 30,
-    ) -> dict[str, str]:
+    ) -> dict[str, ArtifactFile]:
         if retention_days < 0:
             raise ValueError("retention_days must not be negative")
         directory = self._root / "backtests" / str(self._run_id)
@@ -78,11 +89,12 @@ class ArtifactWriter:
         _write_json(paths["summary"], summary)
 
         files = {
-            name: {
-                "path": path.relative_to(self._root).as_posix(),
-                "bytes": path.stat().st_size,
-                "sha256": _hash(path),
-            }
+            name: ArtifactFile(
+                kind=name,
+                path=path.relative_to(self._root).as_posix(),
+                size_bytes=path.stat().st_size,
+                content_hash=_hash(path),
+            )
             for name, path in paths.items()
         }
         manifest = {
@@ -90,10 +102,17 @@ class ArtifactWriter:
             "schema_version": SCHEMA_VERSION,
             "created_at": created.isoformat(),
             "retention_until": (created + timedelta(days=retention_days)).isoformat(),
-            "files": files,
+            "files": {
+                name: {
+                    "path": artifact.path,
+                    "bytes": artifact.size_bytes,
+                    "sha256": artifact.content_hash,
+                }
+                for name, artifact in files.items()
+            },
         }
         _write_json(directory / "manifest.json", manifest)
-        return {name: path.relative_to(self._root).as_posix() for name, path in paths.items()}
+        return files
 
     def verify(self) -> None:
         directory = self._root / "backtests" / str(self._run_id)
