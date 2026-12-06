@@ -3,7 +3,7 @@ name = "smart-worker"
 version = "1.0.0"
 description = "Smart arq background workers."
 requires-python = ">=3.12,<3.13"
-dependencies = ["redis>=5.2", "smart-core", "smart-engine", "smart-marketdata"]
+dependencies = ["pyarrow>=26.0.1", "redis>=5.2", "smart-core", "smart-engine", "smart-marketdata"]
 
 [tool.uv.sources]
 smart-core = { workspace = true }

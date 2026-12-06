@@ -59,6 +59,7 @@
 - **Depends**: T-002-10
 
 ### T-005-07 - Write equity/trade artifacts
+- **Status**: done 2026-12-06
 - **Goal**: Versioned Parquet artifacts + summary JSON, with a manifest and retention metadata.
 - **Files**: `apps/worker/src/smart_worker/artifacts.py`.
 - **Acceptance**: artifact round-trip is exact; a missing file fails the run; schema is versioned.

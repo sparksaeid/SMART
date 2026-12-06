@@ -1406,6 +1406,7 @@ name = "smart-worker"
 version = "1.0.0"
 source = { editable = "apps/worker" }
 dependencies = [
+    { name = "pyarrow" },
     { name = "redis" },
     { name = "smart-core" },
     { name = "smart-engine" },
@@ -1414,6 +1415,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
+    { name = "pyarrow", specifier = ">=26.0.1" },
     { name = "redis", specifier = ">=5.2" },
     { name = "smart-core", editable = "packages/core" },
     { name = "smart-engine", editable = "packages/engine" },
