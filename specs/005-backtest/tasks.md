@@ -213,6 +213,7 @@
 - **Depends**: T-005-14
 
 ### T-005-15 - Add the compare API
+- **Status**: done 2026-12-07
 - **Goal**: Two owned done runs return their summaries and metric deltas.
 - **Files**: `apps/api/src/smart_api/routers/backtests.py`, `.../services/backtest_compare.py`.
 - **Acceptance**: deltas match the stored summaries; duplicate/foreign/unfinished runs are rejected.
