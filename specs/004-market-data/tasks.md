@@ -41,6 +41,7 @@
 - **Depends**: T-004-01
 
 ### T-004-05 - Add symbol normalization and broker registry
+- **Status**: done 2026-12-06
 - **Goal**: Canonical <-> broker symbol mapping and contract overrides from `brokers.yaml`.
 - **Files**: `packages/marketdata/src/smart_marketdata/symbols.py`, `brokers.yaml`.
 - **Acceptance**: EURUSD <-> EURUSD.a resolves; unknown/ambiguous symbols fail with a clear error.

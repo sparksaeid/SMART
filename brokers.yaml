@@ -1,0 +1,13 @@
+version: 1
+brokers:
+  - id: paper
+    name: Paper
+    suffixes: [""]
+    symbols: [EURUSD, GBPUSD, USDJPY, XAUUSD]
+    overrides: {}
+  - id: icmarkets
+    name: IC Markets
+    suffixes: [".a"]
+    symbols: [EURUSD, GBPUSD, USDJPY, XAUUSD]
+    overrides:
+      XAUUSD: GOLD.a
