@@ -15,7 +15,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Create branch 004-candle-store from main and start T-004-03 (monthly Parquet candle store with a versioned Decimal-safe schema).",
+  "next_action": "After the T-004-03 PR merges, create branch 004-timeframes from main and start T-004-04 (deterministic higher-timeframe aggregation).",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -94,7 +94,8 @@
     ],
     "p4": [
       "T-004-01 done: frozen Candle/Quote/SymbolSpec with UTC/Decimal validation, OHLC/crossed-quote/spec limits and asdict round-trip; 7 unit tests; full suite 178 passed; PR #42 merged at e8684f2",
-      "T-004-02 done: async MarketDataProvider port with typed UnknownSymbol/InvalidRange and a deterministic in-memory fixture for candles/specs/quotes; 5 unit tests; full suite 183 passed; PR #43 merged at 3dcdf2b"
+      "T-004-02 done: async MarketDataProvider port with typed UnknownSymbol/InvalidRange and a deterministic in-memory fixture for candles/specs/quotes; 5 unit tests; full suite 183 passed; PR #43 merged at 3dcdf2b",
+      "T-004-03 done: monthly Parquet candle store with schema v1 metadata, exact Decimal-string encoding, atomic month rewrites, dedupe and closed-bar range reads; 5 integration tests; full suite 188 passed"
     ]
   }
 }

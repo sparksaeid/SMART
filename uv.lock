@@ -1357,11 +1357,15 @@ name = "smart-marketdata"
 version = "1.0.0"
 source = { editable = "packages/marketdata" }
 dependencies = [
+    { name = "pyarrow" },
     { name = "smart-core" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "smart-core", editable = "packages/core" }]
+requires-dist = [
+    { name = "pyarrow", specifier = ">=26.0.1" },
+    { name = "smart-core", editable = "packages/core" },
+]
 
 [[package]]
 name = "smart-news"
