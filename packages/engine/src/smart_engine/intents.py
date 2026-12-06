@@ -61,6 +61,25 @@ class Modify:
 
 
 @dataclass(frozen=True, slots=True)
+class ModifyPosition:
+    """Change the protective stop and/or target of an open position."""
+
+    position_id: str
+    stop_loss: Decimal | None = None
+    take_profit: Decimal | None = None
+
+    def __post_init__(self) -> None:
+        if not self.position_id:
+            raise ValueError("position_id is required")
+        if self.stop_loss is None and self.take_profit is None:
+            raise ValueError("modify_position requires a stop_loss or take_profit")
+        for field in ("stop_loss", "take_profit"):
+            value = getattr(self, field)
+            if value is not None:
+                object.__setattr__(self, field, _positive(value, field))
+
+
+@dataclass(frozen=True, slots=True)
 class Close:
     position_id: str
     quantity: Decimal | None = None
@@ -77,4 +96,4 @@ class Nothing:
     """No action for this decision."""
 
 
-type Intent = Open | Modify | Close | Nothing
+type Intent = Open | Modify | ModifyPosition | Close | Nothing

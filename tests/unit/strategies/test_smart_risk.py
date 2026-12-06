@@ -12,7 +12,7 @@ from typing import Any, cast
 
 from smart_engine.types import Position, Side, SymbolSpec, Timeframe
 from smart_strategy_sdk import Context as SDKContext
-from smart_strategy_sdk import Intent, Modify, Nothing, Open
+from smart_strategy_sdk import Intent, ModifyPosition, Nothing, Open
 
 VERSION_DIR = Path("packages/strategies/smart/v1_0_0")
 sys.path.insert(0, str(VERSION_DIR))
@@ -172,8 +172,8 @@ def test_breakeven_moves_the_stop_only_in_the_safe_direction() -> None:
     )
     assert len(intents) == 1
     modify = intents[0]
-    assert isinstance(modify, Modify)
-    assert modify.order_id == "pos-1"
+    assert isinstance(modify, ModifyPosition)
+    assert modify.position_id == "pos-1"
     assert modify.stop_loss == Decimal("1.1000")
 
 
@@ -203,7 +203,7 @@ def test_trailing_moves_the_stop_only_when_tighter() -> None:
     )
     assert len(intents) == 1
     modify = intents[0]
-    assert isinstance(modify, Modify)
+    assert isinstance(modify, ModifyPosition)
     assert modify.stop_loss == Decimal("1.1035")
 
     tighter = Position(
@@ -230,7 +230,7 @@ def test_trailing_moves_the_stop_only_when_tighter() -> None:
     )
     assert len(short_intents) == 1
     short_modify = short_intents[0]
-    assert isinstance(short_modify, Modify)
+    assert isinstance(short_modify, ModifyPosition)
     assert short_modify.stop_loss == Decimal("1.0965")
 
 

@@ -32,8 +32,9 @@ class Strategy(ABC):
     def set_state(self, state: dict[str, Any]) -> None: ...
 ```
 
-- `Intent` is a closed union: `Open`, `Modify`, `Close`, `Nothing`. It carries a stable `tag` and
-  optional `size_hint`; it never carries credentials or broker tickets.
+- `Intent` is a closed union: `Open`, `Modify`, `ModifyPosition`, `Close`, `Nothing`. `ModifyPosition`
+  changes an open position's stop/target; `Modify` changes a resting order. It carries a stable
+  `tag` and optional `size_hint`; it never carries credentials or broker tickets.
 - `Context` is a read-only facade over engine views: `bars`, `ind`, `position`, `account`, `now`,
   `symbol_spec`. No method mutates engine state.
 - Params use `json_schema_extra={"ui": ..., "step": ..., "unit": ..., "i18n": {"fa": ...}}`.
