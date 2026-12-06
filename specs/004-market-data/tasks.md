@@ -14,6 +14,7 @@
 - **Depends**: T-002-01
 
 ### T-004-02 - Implement the provider port and fixture adapter
+- **Status**: done 2026-12-06
 - **Goal**: `MarketDataProvider` protocol and a deterministic fixture provider for tests/dev.
 - **Files**: `packages/marketdata/src/smart_marketdata/provider.py`, `.../fixture.py`.
 - **Acceptance**: fixture provider returns exact candles/specs; no network imports.
