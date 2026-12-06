@@ -96,6 +96,7 @@
 - **Depends**: T-005-07, T-001-10
 
 ### T-005-11 - Expose the result and trade APIs
+- **Status**: done 2026-12-06
 - **Goal**: Paginated results/trades with server-side downsampling and clear metadata.
 - **Files**: `apps/api/src/smart_api/routers/backtests.py`.
 - **Acceptance**: result matches the artifact; trades paginate; another user gets 404.
@@ -103,13 +104,23 @@
 - **Requirements**: FR-054, SEC-005
 - **Depends**: T-005-07
 
+### T-005-11b - Expose submit, list, status and cancel APIs
+- **Goal**: Wire the existing preflight/limits/cache/idempotency services into `/backtests`
+  endpoints (POST, list, status, cancel) and enqueue the arq job.
+- **Files**: `apps/api/src/smart_api/routers/backtests.py`, `apps/api/src/smart_api/services/backtest_submit.py`.
+- **Acceptance**: POST returns queued or an explained limit/coverage error; list is cursor-paginated;
+  another user gets 404; cancel is idempotent.
+- **Test**: `tests/integration/test_backtest_submit_api.py`
+- **Requirements**: FR-050, FR-051, FR-052, FR-057, SEC-005
+- **Depends**: T-005-03, T-005-04, T-005-08, T-005-11
+
 ### T-005-12 - Build the new-backtest screen
 - **Goal**: Period chips/custom range, symbols/timeframe, balance/leverage, cost summary, Run.
 - **Files**: `apps/web/src/features/backtest/NewBacktest.tsx`, `.../useBacktestForm.ts`.
 - **Acceptance**: invalid ranges/limits are explained; submit shows queued state; RTL passes.
 - **Test**: `apps/web/src/features/backtest/NewBacktest.test.tsx`
 - **Requirements**: FR-050, UX-011
-- **Depends**: T-005-02, T-003-11
+- **Depends**: T-005-02, T-003-11, T-005-11b
 
 ### T-005-13 - Build the running screen
 - **Goal**: Progress ring, simulated date, mini equity, ETA and cancel.
@@ -117,7 +128,7 @@
 - **Acceptance**: progress updates over WS; cancel is confirmed; leaving/reopening resumes state.
 - **Test**: `apps/web/src/features/backtest/RunningBacktest.test.tsx`
 - **Requirements**: FR-052, UX-007
-- **Depends**: T-005-09, T-005-12
+- **Depends**: T-005-09, T-005-12, T-005-11b
 
 ### T-005-14 - Build the result screen and charts
 - **Goal**: Hero, KPI grid, equity/drawdown, heatmap, tabs, trades, price markers, share.

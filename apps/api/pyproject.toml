@@ -7,6 +7,7 @@ dependencies = [
     "alembic>=1.14",
     "asyncpg>=0.30",
     "fastapi>=0.115",
+    "pyarrow>=26.0.1",
     "pyjwt>=2.9",
     "redis>=5.2",
     "smart-core",
