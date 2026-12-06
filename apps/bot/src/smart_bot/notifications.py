@@ -1,0 +1,50 @@
+# ruff: noqa: RUF001 - Persian user-facing copy is intentional.
+"""Localized backtest completion/failure bot copy."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True, slots=True)
+class BacktestNotification:
+    text: str
+    button_text: str
+    url: str
+
+
+_COPY = {
+    "en": {
+        "done": (
+            "Backtest finished\n\n{name} is ready. Open the result to review metrics and trades."
+        ),
+        "failed": (
+            "Backtest failed\n\n{name} could not finish. Open Smart to check the error and retry."
+        ),
+        "button": "Open result",
+    },
+    "fa": {
+        "done": (
+            "بک‌تست تمام شد\n\n{name} آماده است. برای دیدن متریک‌ها و معاملات، نتیجه را باز کنید."
+        ),
+        "failed": (
+            "بک‌تست ناموفق بود\n\n{name} کامل نشد. برای بررسی خطا و تلاش دوباره Smart را باز کنید."
+        ),
+        "button": "باز کردن نتیجه",
+    },
+}
+
+
+def render_backtest_notification(
+    language: str,
+    status: str,
+    name: str,
+    deep_link: str,
+) -> BacktestNotification:
+    copy = _COPY["fa" if language.lower().startswith("fa") else "en"]
+    kind = "done" if status == "done" else "failed"
+    return BacktestNotification(
+        text=copy[kind].format(name=name),
+        button_text=copy["button"],
+        url=deep_link,
+    )
