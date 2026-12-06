@@ -1,7 +1,7 @@
 # Tasks: Strategy SDK and Smart v1.0.0
 
 **Feature**: `003-strategy-sdk-smart`
-**Status**: Planned
+**Status**: In progress
 **Rule**: one task at a time; tests first for schema, strategy logic and publishing.
 
 ### T-003-01 - Define the strategy SDK contract
@@ -41,6 +41,7 @@
 - **Depends**: T-003-03
 
 ### T-003-05 - Implement Smart stops, targets and management
+- **Status**: done 2026-12-06
 - **Goal**: ATR SL, R-multiple TP, trailing stop, breakeven and max-spread filter.
 - **Files**: `packages/strategies/smart/v1_0_0/strategy.py`, `tests/unit/strategies/test_smart_risk.py`.
 - **Acceptance**: SL/TP distances match the formula; trailing/breakeven only move in the safe
@@ -48,6 +49,20 @@
 - **Test**: `tests/unit/strategies/test_smart_risk.py`
 - **Requirements**: FR-032, EN-2
 - **Depends**: T-003-04
+
+### T-003-05b - Align the simulator with SDK intents and apply stop management
+- **Goal**: Consume `list[Intent]`, add a position-level protection intent and apply it in the
+  engine before the golden fixture.
+- **Files**: `packages/engine/src/smart_engine/{simulator.py,intents.py,portfolio.py}`,
+  `packages/strategy_sdk/src/smart_strategy_sdk/intents.py`,
+  `packages/strategies/smart/v1_0_0/strategy.py`, `tests/unit/engine/test_simulator_intents.py`,
+  `tests/performance/test_backtest_speed.py`.
+- **Acceptance**: every intent in a returned list is executed in order; a protection change
+  tightens the stored stop and changes the next-bar exit; order-level `Modify` still works; the
+  performance `Swing` fixture conforms to the list contract.
+- **Test**: `tests/unit/engine/test_simulator_intents.py`
+- **Requirements**: FR-032, EN-2
+- **Depends**: T-003-05
 
 ### T-003-06 - Add the manifest, changelog and content hash
 - **Goal**: Versioned directory metadata and a canonical content hash.

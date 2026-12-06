@@ -10,7 +10,7 @@ from decimal import Decimal
 from itertools import pairwise
 
 from smart_engine.indicators import atr, ema, rsi, sma
-from smart_engine.types import AccountSnapshot, Candle, Position, Timeframe
+from smart_engine.types import AccountSnapshot, Candle, Position, SymbolSpec, Timeframe
 
 SeriesKey = tuple[str, Timeframe]
 
@@ -115,6 +115,7 @@ class Context:
     now: datetime
     account: AccountSnapshot
     position: Position | None = None
+    symbol_spec: SymbolSpec | None = None
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "now", _utc(self.now))

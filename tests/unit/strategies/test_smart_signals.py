@@ -12,7 +12,7 @@ from typing import Any, cast
 
 import pytest
 from smart_engine.context import Context, MarketDataView
-from smart_engine.types import AccountSnapshot, Candle, Position, Side, Timeframe
+from smart_engine.types import AccountSnapshot, Candle, Position, Side, SymbolSpec, Timeframe
 from smart_strategy_sdk import Nothing, Open
 
 VERSION_DIR = Path("packages/strategies/smart/v1_0_0")
@@ -77,7 +77,16 @@ def opens(strategy: Any, candles: list[Candle]) -> list[tuple[int, Open]]:
 
 
 def test_crossover_emits_buy_then_sell() -> None:
-    strategy = SmartStrategy(SmartParams(fast_ema=2, slow_ema=3, use_trend_filter=False))
+    strategy = SmartStrategy(
+        SmartParams(
+            fast_ema=2,
+            slow_ema=3,
+            atr_period=2,
+            atr_multiplier=0.5,
+            tp_rr=1.0,
+            use_trend_filter=False,
+        )
+    )
     candles = candles_from_closes(["3", "2", "1", "2", "3", "4", "3", "2", "1", "2"])
 
     found = opens(strategy, candles)
@@ -91,10 +100,26 @@ def test_crossover_emits_buy_then_sell() -> None:
 def test_direction_filter_blocks_the_other_side() -> None:
     candles = candles_from_closes(["3", "2", "1", "2", "3", "4", "3", "2", "1", "2"])
     long_only = SmartStrategy(
-        SmartParams(fast_ema=2, slow_ema=3, use_trend_filter=False, direction="long")
+        SmartParams(
+            fast_ema=2,
+            slow_ema=3,
+            atr_period=2,
+            atr_multiplier=0.5,
+            tp_rr=1.0,
+            use_trend_filter=False,
+            direction="long",
+        )
     )
     short_only = SmartStrategy(
-        SmartParams(fast_ema=2, slow_ema=3, use_trend_filter=False, direction="short")
+        SmartParams(
+            fast_ema=2,
+            slow_ema=3,
+            atr_period=2,
+            atr_multiplier=0.5,
+            tp_rr=1.0,
+            use_trend_filter=False,
+            direction="short",
+        )
     )
 
     assert [intent.side for _, intent in opens(long_only, candles)] == [Side.BUY]
@@ -121,17 +146,39 @@ class FakeContext:
         self.symbol = "EURUSD"
         self.timeframe = Timeframe.M15
         self.now = NOW
+        self.symbol_spec = SymbolSpec(
+            symbol="EURUSD",
+            digits=5,
+            point=Decimal("0.00001"),
+            contract_size=Decimal("100000"),
+            min_lot=Decimal("0.01"),
+            max_lot=Decimal("100"),
+            lot_step=Decimal("0.01"),
+            margin_rate=Decimal("0.01"),
+        )
 
     def ema(self, period: int) -> Decimal | None:
         return self._ema.get(period)
 
+    def atr(self, period: int) -> Decimal | None:
+        del period
+        return Decimal("0.0010")
+
     def bar(self, offset: int = 0) -> Any:
         del offset
-        return SimpleNamespace(close=self._close)
+        return SimpleNamespace(close=self._close, spread=Decimal("0.0001"))
 
 
 def trend_strategy() -> Any:
-    return SmartStrategy(SmartParams(fast_ema=2, slow_ema=3, use_trend_filter=True, trend_ema=50))
+    return SmartStrategy(
+        SmartParams(
+            fast_ema=2,
+            slow_ema=3,
+            atr_period=2,
+            use_trend_filter=True,
+            trend_ema=50,
+        )
+    )
 
 
 def test_trend_filter_requires_price_and_rising_trend_for_long() -> None:
