@@ -16,7 +16,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Create branch 005-backtest-api from main and start T-005-11 (paginated result/trade APIs backed by the artifacts).",
+  "next_action": "Create branch 005-backtest-submit from main and start T-005-11b (submit, list, status and cancel APIs wired to the existing services).",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -116,7 +116,9 @@
       "T-005-07 done: schema-v1 equity/trades Parquet + summary JSON with a manifest of sizes/SHA-256/retention; readers round-trip exactly and verification rejects missing/tampered files; 4 integration tests; full suite 250 passed; PR #58 merged at 5f3f3bd",
       "T-005-08 done: memory/Redis cancellation checked per bar, canceled runs never done, idempotent POST returns the same run under a unique constraint, cancel sets a TTL flag with audit, and failed-run retry resets once; 5 integration tests; full suite 255 passed; PR #59 merged at e119a61",
       "T-005-09 done: token-authenticated backtest WebSocket with tenant ownership checks, memory/Redis hubs, 15s heartbeat, terminal close and progress fan-out; 1 integration test; full suite 256 passed; PR #60 merged at 1eb4816",
-      "T-005-10 done: fa/en backtest done/failed copy with URL button, notify-once claim, per-type suppression and quiet-hour deferral to the local quiet end; 3 integration tests; full suite 259 passed; PR #61 merged at 27db77b"
+      "T-005-10 done: fa/en backtest done/failed copy with URL button, notify-once claim, per-type suppression and quiet-hour deferral to the local quiet end; 3 integration tests; full suite 259 passed; PR #61 merged at 27db77b",
+      "T-005-11 done: artifact-backed result/trade endpoints with stride downsampling metadata, immutable-artifact cursor pagination, ownership 404s, 409 for unfinished runs and a path-escape guard; 4 integration tests; full suite 263 passed",
+      "Task gap found: the task list skipped submit/list/status/cancel routes; T-005-11b was inserted before the UI tasks and T-005-12/13 now depend on it"
     ]
   }
 }
