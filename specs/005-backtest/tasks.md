@@ -78,6 +78,7 @@
 - **Depends**: T-005-05
 
 ### T-005-09 - Add the WebSocket progress channel
+- **Status**: done 2026-12-06
 - **Goal**: Auth'd `backtest:{id}` channel with heartbeat and reconnect.
 - **Files**: `apps/api/src/smart_api/ws/backtest.py`.
 - **Acceptance**: progress arrives < 1 s from the worker event; a foreign user is rejected.

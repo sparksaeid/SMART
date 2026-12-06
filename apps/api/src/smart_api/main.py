@@ -30,6 +30,8 @@ from smart_api.routers.me import router as me_router
 from smart_api.routers.notifications import router as notifications_router
 from smart_api.routers.settings import router as settings_router
 from smart_api.routers.strategies import router as strategies_router
+from smart_api.ws.backtest import router as ws_backtest_router
+from smart_api.ws.hub import ProgressHub, RedisProgressHub
 
 
 @asynccontextmanager
@@ -40,6 +42,8 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     app.state.session_factory = create_session_factory(engine)
     redis = Redis.from_url(settings.redis_url, decode_responses=True)
     app.state.redis = redis
+    if getattr(app.state, "progress_hub", None) is None:
+        app.state.progress_hub = RedisProgressHub(redis)
     try:
         yield
     finally:
@@ -96,12 +100,17 @@ async def _validation_error_handler(
     )
 
 
-def create_app(settings: Settings | None = None) -> FastAPI:
+def create_app(
+    settings: Settings | None = None,
+    *,
+    progress_hub: ProgressHub | None = None,
+) -> FastAPI:
     resolved = settings or get_settings()
     configure_logging(resolved.log_level, json_logs=resolved.app_env != "dev")
 
     app = FastAPI(title="Smart API", version="1.0.0", lifespan=lifespan)
     app.state.settings = resolved
+    app.state.progress_hub = progress_hub
     app.add_exception_handler(AppError, _app_error_handler)
     app.add_exception_handler(RequestValidationError, _validation_error_handler)
 
@@ -139,6 +148,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(notifications_router, prefix="/api/v1")
     app.include_router(settings_router, prefix="/api/v1")
     app.include_router(strategies_router, prefix="/api/v1")
+    app.include_router(ws_backtest_router, prefix="/api/v1")
 
     @app.get("/healthz", tags=["ops"])
     async def healthz() -> dict[str, str]:
