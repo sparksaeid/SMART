@@ -17,7 +17,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Start T-006-12 (position detail chart): mini price chart with entry/exit markers, SL/TP lines and timeline, RTL/reduced-motion safe. T-006-11 is done; T-006-10b and the real Aron demo checks await owner credentials. No deployment before v1.0.0.",
+  "next_action": "Start T-006-13 (account statistics): P/L periods, win rate, profit factor, avg R, max drawdown, best/worst and calendar heatmap from the history rows. T-006-12 is done; T-006-10b and the real Aron demo checks await owner credentials. No deployment before v1.0.0.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -153,6 +153,7 @@
       "T-006-09 done: tenant-scoped DELETE /accounts/{id} with terminator seam, account.deleted audit, cascade credential/terminal wipe and 204; foreign id 404 and repeat 404; fa/en confirmation sheet with irreversible warning, Escape/backdrop close and failure state; 2 backend + 2 frontend tests; full suite 328 backend / 91 frontend",
       "T-006-10 done: tenant-scoped account WebSocket with 4401/4404 auth, account/positions snapshots every 0.75s, 15s heartbeat, ping/pong, unavailable frames and a reconnecting usePositions hook with 1s-15s backoff; 3 backend + 3 frontend tests; full suite 331 backend / 94 frontend; persistent provider wiring split to T-006-10b",
       "T-006-11 done: tenant-scoped history with date/symbol/side/result/source filters, base64 keyset cursor, exact UTF-8 BOM CSV export and 404 for foreign accounts; fa/en history screen with filter controls, load-more/IntersectionObserver, signed P/L, result badges and export; 2 backend + 3 frontend tests; full suite 333 backend / 97 frontend",
+      "T-006-12 done: SVG position chart with OHLC candles, entry/current markers, SL/TP lines, source-precision prices, timeline/duration and floating P/L; LTR chart inside RTL pages, reduced-motion flag and empty state; 4 frontend tests; full suite 333 backend / 101 frontend",
       "T-006-03 done: AES-256-GCM envelope encryption with HKDF-derived per-key KEKs, random per-record data keys, key-id rotation, AAD context binding, typed failures and tail-only masking; 8 security tests; full suite 284 backend; PR #76 merged at 89ae257",
       "T-006-04 done: broker_accounts, account_credentials (envelope JSONB, no plaintext columns) and terminals with tenant indexes, status/access/mode checks, one terminal and one credential per kind, cascades and a reversible migration; 3 integration tests; full suite 287 backend; PR #77 merged at c5a551d"
     ]

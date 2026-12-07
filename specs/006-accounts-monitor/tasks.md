@@ -140,6 +140,7 @@
 - **Depends**: T-006-10
 
 ### T-006-12 - Build the position detail chart
+- **Status**: done 2026-12-07
 - **Goal**: Mini price chart with entry/exit markers, SL/TP lines and a timeline.
 - **Files**: `apps/web/src/features/positions/PositionDetail.tsx`.
 - **Acceptance**: markers/prices match the trade; RTL and reduced-motion pass.
