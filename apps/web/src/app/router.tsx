@@ -7,6 +7,7 @@ import { NotificationsPage } from "../features/notifications/NotificationsPage";
 import { AboutPage } from "../features/settings/AboutPage";
 import { SettingsPage } from "../features/settings/SettingsPage";
 import { AddAccountPage } from "./pages/AddAccountPage";
+import { SessionsPage } from "./pages/SessionsPage";
 import { AccountDetailPage } from "./pages/AccountDetailPage";
 import { AccountsPage } from "./pages/AccountsPage";
 import { BacktestPage } from "./pages/BacktestPage";
@@ -53,6 +54,7 @@ export function AppRoutes() {
         <Route path="backtest/:runId" element={<RunningBacktestPage />} />
         <Route path="backtest/:runId/result" element={<BacktestResultPage />} />
         <Route path="more" element={<MorePage />} />
+        <Route path="sessions" element={<SessionsPage />} />
         <Route path="notifications" element={<NotificationsPage />} />
         <Route path="notifications/preferences" element={<NotificationPreferencesPage />} />
         <Route path="settings" element={<SettingsPage />} />

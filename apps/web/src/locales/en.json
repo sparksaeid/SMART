@@ -828,5 +828,50 @@
       "eligibleBody": "All requirements are met. Live trading is still gated in a later release and was not enabled automatically.",
       "error": "Could not save the checklist"
     }
+  },
+  "sessions": {
+    "title": "Trading sessions",
+    "subtitle": "Define the windows when your instances may open trades.",
+    "preset": "Preset",
+    "presets": {
+      "tokyo": "Tokyo",
+      "london": "London",
+      "new_york": "New York",
+      "overlap": "Overlap",
+      "24x5": "24x5"
+    },
+    "timezone": "Timezone",
+    "timezoneValue": "Timezone: {{value}}",
+    "timeline": "24-hour timeline",
+    "closedNow": "Closed now",
+    "openNow": "Open now",
+    "overlapNow": "Overlap",
+    "legendOpen": "Active window",
+    "legendOverlap": "Overlap",
+    "legendNow": "Current time",
+    "dayRow": "{{day}} timeline",
+    "noActive": "You are outside a trading window right now.",
+    "closeAtEnd": "Close at end",
+    "blockOnly": "Block entries only",
+    "editorTitle": "Edit windows",
+    "editorBody": "Set the allowed ranges for each weekday.",
+    "day": "Day",
+    "start": "Start",
+    "end": "End",
+    "closePositions": "Close positions at the end",
+    "closePositionsHint": "Open positions are flattened when this window ends.",
+    "remove": "Remove",
+    "addWindow": "Add window",
+    "fullDayHint": "Equal start and end means a 24-hour window.",
+    "days": {
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat",
+      "sun": "Sun"
+    },
+    "noWindows": "No windows for this day."
   }
 }

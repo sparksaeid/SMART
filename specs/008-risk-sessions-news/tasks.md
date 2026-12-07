@@ -41,6 +41,7 @@
 - **Depends**: T-002-02
 
 ### T-008-05 - Build the sessions timeline UI
+- **Status**: done 2026-12-08
 - **Goal**: 24h timeline, current marker, overlaps, active windows and a window editor.
 - **Files**: `apps/web/src/features/sessions/*`.
 - **Acceptance**: timeline matches config in fa/en; editor validates; RTL passes.
