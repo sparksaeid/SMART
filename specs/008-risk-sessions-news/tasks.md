@@ -104,6 +104,7 @@
 - **Depends**: T-008-02, T-008-04, T-008-08
 
 ### T-008-12 - Add emergency stop and the P8 evidence gate
+- **Status**: done 2026-12-08
 - **Goal**: Hold-to-confirm emergency stop, pause/flatten choice, audit and a recorded walkthrough.
 - **Files**: `apps/api/src/smart_api/services/emergency.py`, `apps/web/src/features/instances/EmergencyStop.tsx`, `docs/verification/p8.md`.
 - **Acceptance**: stop acts within one batch; confirmation is deliberate; evidence is recorded.

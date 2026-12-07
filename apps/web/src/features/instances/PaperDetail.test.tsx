@@ -137,6 +137,16 @@ function makeClient(overrides: Partial<PaperClient> = {}): PaperClient {
       checklist_accepted: true,
       missing_items: ["paper_days"],
     })),
+    emergencyStop: vi.fn(async () => ({
+      id: DETAIL.id,
+      name: DETAIL.name,
+      status: "active",
+      mode: "paper",
+      paper_status: "paused" as const,
+      virtual_balance: DETAIL.virtual_balance,
+      paper_started_at: DETAIL.paper_started_at,
+      flatten_requested: true,
+    })),
     ...overrides,
   };
 }

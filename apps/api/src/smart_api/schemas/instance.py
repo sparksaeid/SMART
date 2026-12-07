@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime
 from decimal import Decimal
-from typing import Any
+from typing import Any, Literal
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -47,6 +47,7 @@ class InstanceStateResponse(BaseModel):
     paper_status: str
     virtual_balance: Decimal
     paper_started_at: datetime | None
+    flatten_requested: bool = False
 
 
 class InstanceEventResponse(BaseModel):
@@ -87,6 +88,12 @@ class LiveEligibilityResponse(BaseModel):
 class LiveChecklistRequest(BaseModel):
     version: str = Field(min_length=1, max_length=16)
     accepted: bool
+
+
+class EmergencyStopRequest(BaseModel):
+    mode: Literal["pause", "flatten"]
+    hold_ms: int = Field(ge=0, le=60_000)
+    confirmed: bool
 
 
 class RiskDecisionResponse(BaseModel):

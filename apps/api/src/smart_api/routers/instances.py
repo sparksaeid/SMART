@@ -22,6 +22,7 @@ from smart_api.models.strategy_instance import StrategyInstance
 from smart_api.models.user import User
 from smart_api.schemas.instance import (
     ChecklistItem,
+    EmergencyStopRequest,
     InstanceCreate,
     InstanceEventListResponse,
     InstanceEventResponse,
@@ -34,6 +35,7 @@ from smart_api.schemas.instance import (
     RiskDecisionResponse,
 )
 from smart_api.services import risk as risk_service
+from smart_api.services.emergency import EmergencyStopError, emergency_stop
 from smart_api.services.live_eligibility import CHECKLIST, CHECKLIST_VERSION, evaluate
 from smart_api.services.paper import list_events, transition
 from smart_api.services.strategy_params import merge_and_validate
@@ -74,6 +76,7 @@ def _response(instance: StrategyInstance, version: StrategyVersion) -> InstanceR
 
 
 def _state(instance: StrategyInstance) -> InstanceStateResponse:
+    emergency = (instance.paper_state or {}).get("emergency_stop") or {}
     return InstanceStateResponse(
         id=instance.id,
         name=instance.name,
@@ -82,6 +85,7 @@ def _state(instance: StrategyInstance) -> InstanceStateResponse:
         paper_status=instance.paper_status,
         virtual_balance=instance.virtual_balance,
         paper_started_at=instance.paper_started_at,
+        flatten_requested=bool(emergency.get("flatten_requested")),
     )
 
 
@@ -409,4 +413,27 @@ async def resume_instance(
         raise AppError(ErrorCode.NOT_FOUND, "Instance not found", status_code=404) from exc
     except risk_service.RiskResumeError as exc:
         raise AppError(ErrorCode.CONFLICT, "Instance is not risk-paused", status_code=409) from exc
+    return _state(instance)
+
+
+@router.post("/{instance_id}/emergency-stop", response_model=InstanceStateResponse)
+async def emergency_instance(
+    instance_id: UUID,
+    payload: EmergencyStopRequest,
+    user: Annotated[User, Depends(get_current_user)],
+    session: Annotated[AsyncSession, Depends(get_session)],
+) -> InstanceStateResponse:
+    try:
+        instance = await emergency_stop(
+            session,
+            user,
+            instance_id,
+            mode=payload.mode,
+            hold_ms=payload.hold_ms,
+            confirmed=payload.confirmed,
+        )
+    except LookupError as exc:
+        raise AppError(ErrorCode.NOT_FOUND, "Instance not found", status_code=404) from exc
+    except EmergencyStopError as exc:
+        raise AppError(ErrorCode.VALIDATION_ERROR, str(exc), status_code=422) from exc
     return _state(instance)

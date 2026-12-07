@@ -829,6 +829,16 @@
       "eligible": "Eligible for live access",
       "eligibleBody": "All requirements are met. Live trading is still gated in a later release and was not enabled automatically.",
       "error": "Could not save the checklist"
+    },
+    "emergency": {
+      "title": "Emergency stop",
+      "body": "Hold the button, then choose whether the simulated book is flattened.",
+      "hold": "Hold to stop",
+      "holding": "Keep holding… {{percent}}%",
+      "confirmTitle": "Emergency stop",
+      "confirmBody": "The instance is paused immediately. Choose whether to also flatten the simulated book.",
+      "flatten": "Pause and flatten",
+      "pauseOnly": "Pause only"
     }
   },
   "sessions": {
