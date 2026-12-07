@@ -63,3 +63,34 @@ Behavior notes:
 - `shortcut:` the in-process client is the adapter half of the bridge. The private Wine RPC
   transport that lets the Linux worker use it is split into T-006-06a, so this task stays at the
   mapping/adapter contract.
+
+## T-006-06a - Private Wine bridge transport
+
+Status: done 2026-12-07
+Files: `packages/brokers/src/smart_brokers/mt5/bridge.py`,
+`apps/worker/src/smart_worker/terminals/bridge.py`,
+`tests/integration/test_bridge_transport.py`.
+
+Evidence:
+
+| Check | Result |
+|-------|--------|
+| `uv run pytest tests/integration/test_bridge_transport.py -q` | **9 passed** |
+| `uv run pytest -m "not slow"` with local Postgres + Redis | **308 passed, 1 deselected** |
+| `uv run ruff check .` / `ruff format --check .` / `uv run mypy .` | pass (253 source files) |
+
+Behavior notes:
+
+- The server runs in the Wine Python beside MT5 and speaks one JSON object per line. It handles
+  initialize, last error, account, positions, history, symbol info/tick, select and shutdown;
+  vendor namedtuples are converted to JSON objects, and unknown methods return a protocol error.
+- The worker-side `BridgeMt5Client` implements `Mt5Client` and turns JSON objects back into
+  attribute objects, so the existing mapping/gateway code is unchanged. The socket channel is
+  serialized with a lock, maps a read timeout to `BrokerTimeout`, an empty/closed socket to
+  `Disconnected`, and bridge error payloads to the matching broker error.
+- Credentials travel only in the initialize request over the private channel; the server never
+  logs requests, scrubs the password from error messages, and the worker passes no credential in
+  argv. The server binds loopback by default and is intended to live in the terminal network
+  namespace (T-006-06).
+- `shortcut:` the transport has no authentication beyond the isolated loopback namespace; the
+  supervisor must keep the bridge port private and one bridge per account.
