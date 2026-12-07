@@ -39,7 +39,7 @@ Owner decisions are recorded here and reflected in the relevant spec/ADR.
 | Q20 | Which free economic-calendar feed for v1? | Provider interface + caching; choose and record in an ADR during P8. | P8 |
 | Q21 | Should MetaAPI be implemented for 1.0.0? | **Resolved by owner 2026-12-05**: No. v1 uses the VPS and self-hosted MT5 terminals under Wine; MetaAPI remains a documented future adapter only. | P6/P13 |
 | Q22 | Multi-symbol backtests in 1.0.0? | The engine is single-symbol; the API rejects more than one symbol with 422 `single_symbol_only` and the UI must offer one symbol until a shared-portfolio engine lands. | P5/P6 |
-| Q23 | Which exact MT5 terminal build/installer/template should the P6 demo check use? | Fresh build 6380 and a copied build 6308 exe both log in manually, but `MetaTrader5` 5.0.6231 returns `-10005 IPC timeout`; need the Aron installer or the spike's clean template, or a matching Python package. See `docs/verification/p6-demo-check.md`. | P6 |
+| Q23 | Which exact MT5 terminal build/installer/template should the P6 demo check use? | **Resolved by owner 2026-12-07**: use the clean template read-only; the check passed. The bridge now applies the vendored Wine IPC patch, maps `trade_contract_size`, and normalizes the +2h Aron server clock to UTC. See `docs/verification/p6-demo-check.md`. | P6 |
 
 When an answer arrives: update this table, the relevant spec/plan/task, and the ADR if a
 technical decision changed. Do not silently re-decide.

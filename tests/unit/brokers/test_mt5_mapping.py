@@ -247,6 +247,22 @@ def test_symbol_spec_and_quote_mapping() -> None:
     assert quote.time == START
 
 
+def test_symbol_spec_uses_the_vendor_trade_contract_size() -> None:
+    info = symbol_info()
+    info.trade_contract_size = 100000.0
+    spec = map_symbol_spec(info, symbol="EURUSD", leverage=100, price=Decimal("1.083"))
+    assert spec.contract_size == Decimal("100000.0")
+
+
+def test_server_time_offset_is_removed_from_quotes() -> None:
+    quote = map_quote(
+        tick_info(),
+        symbol="EURUSD",
+        server_utc_offset=timedelta(hours=2),
+    )
+    assert quote.time == START - timedelta(hours=2)
+
+
 def test_init_errors_are_typed() -> None:
     assert isinstance(init_error(-6, "auth failed"), AuthError)
     assert isinstance(init_error(-10004, "timeout"), BrokerTimeout)
