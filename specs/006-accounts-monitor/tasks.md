@@ -62,6 +62,7 @@
 - **Depends**: T-006-05
 
 ### T-006-06 - Build the TerminalSupervisor and capacity guard
+- **Status**: done 2026-12-07
 - **Goal**: Start/stop/health/restart/idle-stop terminals and enforce `MAX_ACTIVE_TERMINALS`.
 - **Files**: `apps/worker/src/smart_worker/terminals/*`.
 - **Acceptance**: crash -> restart with backoff; capacity refusal is friendly; utilization exposed.
