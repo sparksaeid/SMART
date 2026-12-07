@@ -26,7 +26,9 @@ def apply_ipc_patch() -> bool:
     if getattr(ctypes, "WinDLL", None) is None:
         return False
     try:
-        kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        WinDLL = getattr(ctypes, "WinDLL")
+        winfunctype = getattr(ctypes, "WINFUNCTYPE")
+        kernel32 = WinDLL("kernel32", use_last_error=True)
         get_module_handle = kernel32.GetModuleHandleW
         get_module_handle.argtypes = [wintypes.LPCWSTR]
         get_module_handle.restype = wintypes.HMODULE
@@ -54,7 +56,7 @@ def apply_ipc_patch() -> bool:
 
         page_execute_readwrite = 0x40
 
-        write_file_proto = ctypes.WINFUNCTYPE(
+        write_file_proto = winfunctype(
             wintypes.BOOL,
             wintypes.HANDLE,
             ctypes.c_void_p,
@@ -62,7 +64,7 @@ def apply_ipc_patch() -> bool:
             ctypes.POINTER(wintypes.DWORD),
             ctypes.c_void_p,
         )
-        read_file_proto = ctypes.WINFUNCTYPE(
+        read_file_proto = winfunctype(
             wintypes.BOOL,
             wintypes.HANDLE,
             ctypes.c_void_p,
@@ -70,7 +72,7 @@ def apply_ipc_patch() -> bool:
             ctypes.POINTER(wintypes.DWORD),
             ctypes.c_void_p,
         )
-        create_file_proto = ctypes.WINFUNCTYPE(
+        create_file_proto = winfunctype(
             wintypes.HANDLE,
             wintypes.LPCWSTR,
             wintypes.DWORD,
