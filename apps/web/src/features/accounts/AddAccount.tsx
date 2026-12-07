@@ -170,7 +170,7 @@ export function AddAccount({ client, token }: AddAccountProps) {
             className="mt-5"
             fullWidth
             leadingIcon={<Wallet size={18} aria-hidden />}
-            onClick={() => navigate("/positions")}
+            onClick={() => navigate(`/accounts/${account.id}/positions`)}
           >
             {t("accounts.viewPositions")}
           </Button>

@@ -1,6 +1,6 @@
 /** Account detail with the latest broker snapshot. */
 
-import { ArrowLeft, History, RefreshCw, Trash2, Wallet } from "lucide-react";
+import { ArrowLeft, BarChart3, History, RefreshCw, Trash2, Wallet } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
@@ -177,8 +177,17 @@ export function AccountDetail({ client, token, accountId }: AccountDetailProps) 
           className="mt-2"
           fullWidth
           variant="ghost"
+          leadingIcon={<BarChart3 size={16} aria-hidden />}
+          onClick={() => navigate(`/accounts/${accountId}/stats`)}
+        >
+          {t("stats.title")}
+        </Button>
+        <Button
+          className="mt-2"
+          fullWidth
+          variant="ghost"
           leadingIcon={<Wallet size={16} aria-hidden />}
-          onClick={() => navigate("/positions")}
+          onClick={() => navigate(`/accounts/${accountId}/positions`)}
         >
           {t("accounts.viewPositions")}
         </Button>

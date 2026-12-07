@@ -1,8 +1,9 @@
 /** Deal history filters, infinite scroll and CSV export. */
 
-import { Download, ListFilter } from "lucide-react";
+import { ArrowLeft, Download, ListFilter } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 
 import { EmptyState } from "../../design/EmptyState";
 import { StateView } from "../../design/StateView";
@@ -51,6 +52,7 @@ function toFilters(draft: Draft): HistoryFilters {
 
 export function HistoryScreen({ client, token, accountId }: HistoryScreenProps) {
   const { t, i18n } = useTranslation();
+  const navigate = useNavigate();
   const language = i18n.resolvedLanguage === "fa" ? "fa" : "en";
   const [draft, setDraft] = useState<Draft>({
     start: isoDate(29),
@@ -164,6 +166,14 @@ export function HistoryScreen({ client, token, accountId }: HistoryScreenProps) 
 
   return (
     <div className="space-y-4">
+      <Button
+        variant="ghost"
+        size="sm"
+        leadingIcon={<ArrowLeft size={16} aria-hidden />}
+        onClick={() => navigate(`/accounts/${accountId}`)}
+      >
+        {t("accounts.back")}
+      </Button>
       <div className="flex items-start justify-between gap-3">
         <div>
           <h1 className="text-title-2 font-semibold text-ink-1">{t("history.title")}</h1>

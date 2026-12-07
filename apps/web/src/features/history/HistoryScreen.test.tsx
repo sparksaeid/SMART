@@ -1,6 +1,7 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { MemoryRouter } from "react-router-dom";
 
 import i18n from "../../lib/i18n";
 import { HistoryScreen } from "./HistoryScreen";
@@ -52,7 +53,11 @@ function makeClient(overrides: Partial<HistoryClient> = {}): HistoryClient {
 }
 
 function renderScreen(client: HistoryClient) {
-  return render(<HistoryScreen client={client} token="token" accountId="account-1" />);
+  return render(
+    <MemoryRouter>
+      <HistoryScreen client={client} token="token" accountId="account-1" />
+    </MemoryRouter>,
+  );
 }
 
 describe("HistoryScreen", () => {

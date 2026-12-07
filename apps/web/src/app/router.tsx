@@ -11,6 +11,8 @@ import { AccountDetailPage } from "./pages/AccountDetailPage";
 import { AccountsPage } from "./pages/AccountsPage";
 import { BacktestPage } from "./pages/BacktestPage";
 import { HistoryPage } from "./pages/HistoryPage";
+import { PositionsAccountPage } from "./pages/PositionsAccountPage";
+import { StatsPage } from "./pages/StatsPage";
 import { BacktestResultPage } from "./pages/BacktestResultPage";
 import { ComparePage } from "./pages/ComparePage";
 import { HomePage } from "./pages/HomePage";
@@ -38,6 +40,8 @@ export function AppRoutes() {
         <Route path="accounts/add" element={<AddAccountPage />} />
         <Route path="accounts/:accountId" element={<AccountDetailPage />} />
         <Route path="accounts/:accountId/history" element={<HistoryPage />} />
+        <Route path="accounts/:accountId/positions" element={<PositionsAccountPage />} />
+        <Route path="accounts/:accountId/stats" element={<StatsPage />} />
         <Route path="positions" element={<PositionsPage />} />
         <Route path="strategies" element={<StrategiesPage />} />
         <Route path="strategies/:key" element={<StrategyDetailPage />} />
