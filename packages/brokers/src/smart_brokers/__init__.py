@@ -11,7 +11,7 @@ from smart_brokers.errors import (
     ReadOnlyViolation,
     UnknownSymbol,
 )
-from smart_brokers.gateway import MonitorGateway, TradeGateway
+from smart_brokers.gateway import MonitorGateway, TradeGateway, require_trade_access
 from smart_brokers.simulated import SimulatedGateway, SimulatedTradeGateway
 from smart_brokers.types import (
     AccessLevel,
@@ -48,6 +48,7 @@ __all__ = [
     "SimulatedTradeGateway",
     "TradeGateway",
     "UnknownSymbol",
+    "require_trade_access",
 ]
 
 __version__ = "1.0.0"
