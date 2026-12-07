@@ -62,3 +62,6 @@ spike, together with the namespace, veth/iptables rules, Xvfb display and creden
   monitor gateway must expose only read methods.
 - AutoTrading is a supervised state, not an assumption; the UI/API must surface a terminal that
   cannot trade because Algo Trading is off.
+- The PyPI `MetaTrader5` extension deadlocks under Wine in its 12-byte `ReadFile` handshake. The
+  bridge applies the vendored MIT `wine-mt5-ipc-patch` before importing the extension; mapping also
+  normalizes the broker server clock (Aron demo was +2h) to UTC and uses `trade_contract_size`.

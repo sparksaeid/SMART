@@ -1,7 +1,7 @@
 # Tasks: Accounts and Monitoring
 
 **Feature**: `006-accounts-monitor`
-**Status**: In progress
+**Status**: Complete
 **Rule**: T-006-01 is a hard gate; no adapter code before the spike ADR is accepted.
 
 ### T-006-01 - Run the Wine/MT5 spike and record the ADR
@@ -80,7 +80,7 @@
 - **Depends**: T-006-04, T-006-05
 
 ### T-006-07b - Wire account validation to the terminal supervisor
-- **Status**: done 2026-12-07 (wiring; real demo check pending owner credentials)
+- **Status**: done 2026-12-07 (real demo check passed)
 - **Goal**: Replace the unavailable validator with a one-shot supervisor-backed MT5 login: start
   the isolated terminal, connect the bridge, read the account, then stop the terminal.
 - **Files**: `apps/api/src/smart_api/services/account_validation.py`,
@@ -120,7 +120,7 @@
 - **Depends**: T-006-06
 
 ### T-006-10b - Wire the account stream to a persistent terminal
-- **Status**: done 2026-12-07 (wiring; real demo check pending owner credentials)
+- **Status**: done 2026-12-07 (real demo check passed)
 - **Goal**: Keep one terminal/gateway per monitored account, feed `AccountStreamProvider`, restart
   on terminal loss and stop it on delete.
 - **Files**: `apps/api/src/smart_api/services/account_stream.py`,
