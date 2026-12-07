@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import asyncio
 from collections.abc import Callable
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import Any, TypeVar
 
 from smart_marketdata.symbols import SymbolError, SymbolRegistry
@@ -52,6 +52,7 @@ class Mt5MonitorGateway:
         smart_magic: int = SMART_MAGIC,
         clock: Callable[[], datetime] | None = None,
         breaker: CircuitBreaker | None = None,
+        server_utc_offset: timedelta = timedelta(0),
     ) -> None:
         if timeout <= 0:
             raise ValueError("timeout must be positive")
@@ -64,6 +65,7 @@ class Mt5MonitorGateway:
         self._timeout = timeout
         self._leverage = leverage
         self._smart_magic = smart_magic
+        self._server_utc_offset = server_utc_offset
         self._clock = clock or (lambda: datetime.now(UTC))
         self._breaker = breaker or CircuitBreaker()
         self._connected = False
@@ -148,7 +150,14 @@ class Mt5MonitorGateway:
         items = await self._call(self._client.positions_get)
         if items is None:
             raise self._unavailable()
-        return [map_position(item, symbol=self._canonical(str(item.symbol))) for item in items]
+        return [
+            map_position(
+                item,
+                symbol=self._canonical(str(item.symbol)),
+                server_utc_offset=self._server_utc_offset,
+            )
+            for item in items
+        ]
 
     async def get_history(self, start: datetime, end: datetime) -> list[BrokerDeal]:
         self._ensure_connected()
@@ -164,6 +173,7 @@ class Mt5MonitorGateway:
                 item,
                 symbol=self._canonical(str(item.symbol)),
                 smart_magic=self._smart_magic,
+                server_utc_offset=self._server_utc_offset,
             )
             for item in items
         ]
@@ -188,4 +198,8 @@ class Mt5MonitorGateway:
         tick = await self._call(self._client.symbol_info_tick, self._broker_symbol(canonical))
         if tick is None:
             raise UnknownSymbol(canonical)
-        return map_quote(tick, symbol=canonical)
+        return map_quote(
+            tick,
+            symbol=canonical,
+            server_utc_offset=self._server_utc_offset,
+        )

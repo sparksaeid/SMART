@@ -178,6 +178,18 @@ def main() -> int:
     if not port:
         print("SMART_BRIDGE_PORT is required", file=sys.stderr)
         return 2
+    patch: Any = None
+    try:
+        from smart_brokers.mt5.wine_patch import apply_ipc_patch
+    except ImportError:
+        try:
+            patch = importlib.import_module("wine_patch").apply_ipc_patch
+        except (ImportError, AttributeError):
+            patch = None
+    else:
+        patch = apply_ipc_patch
+    if patch is not None:
+        patch()
     try:
         mt5 = importlib.import_module("MetaTrader5")
     except ModuleNotFoundError:
