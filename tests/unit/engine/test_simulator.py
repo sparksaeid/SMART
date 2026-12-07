@@ -115,6 +115,20 @@ def test_simulator_requires_candles() -> None:
         Simulator(spec=spec(), strategy=BuyThenClose(), candles=[])
 
 
+def test_step_matches_the_batch_run_on_the_same_candles() -> None:
+    batch = Simulator(spec=spec(), strategy=BuyThenClose(), candles=candles()).run()
+    streaming = Simulator(spec=spec(), strategy=BuyThenClose())
+    for candle in candles():
+        streaming.step(candle)
+    stepped = streaming.result()
+
+    assert signature(stepped) == signature(batch)
+    assert stepped.final == batch.final
+    assert [order.order.status for order in stepped.orders] == [
+        order.order.status for order in batch.orders
+    ]
+
+
 def test_on_bar_receives_each_closed_bar_snapshot() -> None:
     seen: list[tuple[datetime, Decimal]] = []
     result = Simulator(
