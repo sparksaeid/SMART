@@ -18,6 +18,7 @@ import { ComparePage } from "./pages/ComparePage";
 import { HomePage } from "./pages/HomePage";
 import { InstanceSetupPage } from "./pages/InstanceSetupPage";
 import { MorePage } from "./pages/MorePage";
+import { PaperInstancePage } from "./pages/PaperInstancePage";
 import { PositionsPage } from "./pages/PositionsPage";
 import { RunningBacktestPage } from "./pages/RunningBacktestPage";
 import { StrategiesPage } from "./pages/StrategiesPage";
@@ -46,6 +47,7 @@ export function AppRoutes() {
         <Route path="strategies" element={<StrategiesPage />} />
         <Route path="strategies/:key" element={<StrategyDetailPage />} />
         <Route path="strategies/:key/:version/setup" element={<InstanceSetupPage />} />
+        <Route path="instances/:instanceId" element={<PaperInstancePage />} />
         <Route path="backtest" element={<BacktestPage />} />
         <Route path="backtest/compare" element={<ComparePage />} />
         <Route path="backtest/:runId" element={<RunningBacktestPage />} />

@@ -65,6 +65,10 @@ export interface StrategyInstance {
   symbols: string[];
   timeframe: string;
   status: string;
+  mode?: string;
+  paper_status?: string;
+  virtual_balance?: string;
+  paper_started_at?: string | null;
   created_at: string;
 }
 
