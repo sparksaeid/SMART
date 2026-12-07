@@ -20,7 +20,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Start T-008-03 (risk decisions, reasons and pause/resume): persist accepted/modified/rejected decisions, localize every reason in fa/en, move an instance to paused_by_risk and require explicit resume. T-008-02 is done. No deployment before v1.0.0.",
+  "next_action": "Start T-008-04 (sessions and DST-safe gates): per-weekday windows, UTC conversion, midnight splitting, block/close semantics and DST fixtures. T-008-03 is done. No deployment before v1.0.0.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -182,7 +182,8 @@
     ],
     "p8": [
       "T-008-01 done: flat validated RiskProfile with all sizing/cap/loss/session fields, cross-field rules, Safe/Standard/Aggressive presets, explicit RiskCaps and clamping with ClampedField explanations; 23 tests; full suite 408 backend",
-      "T-008-02 done: RiskGuard with clamped profile, ordered gates, fixed-lots/risk-percent/fixed-money sizing, lot/risk/total caps and typed accept/modify/reject decisions carrying effective quantity and risk; 19 tests; full suite 427 backend"
+      "T-008-02 done: RiskGuard with clamped profile, ordered gates, fixed-lots/risk-percent/fixed-money sizing, lot/risk/total caps and typed accept/modify/reject decisions carrying effective quantity and risk; 19 tests; full suite 427 backend",
+      "T-008-03 done: risk_decisions persistence, full fa/en reason catalog, account-level triggers pause the instance with audit + risk_guard_triggered notification, explicit resume endpoint and localized decision list; 3 tests; full suite 430 backend"
     ]
   }
 }

@@ -23,6 +23,7 @@
 - **Depends**: T-008-01, T-002-05
 
 ### T-008-03 - Add risk decisions, reasons and pause/resume
+- **Status**: done 2026-12-08
 - **Goal**: Persist decisions, localize reasons and transition to `paused_by_risk`.
 - **Files**: `packages/risk/src/smart_risk/reasons.py`, `apps/api/src/smart_api/models/risk.py`.
 - **Acceptance**: every reason code has fa/en text; pause notifies; resume is explicit.

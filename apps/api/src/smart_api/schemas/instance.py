@@ -89,5 +89,23 @@ class LiveChecklistRequest(BaseModel):
     accepted: bool
 
 
+class RiskDecisionResponse(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    id: UUID
+    action: str
+    reason: str
+    message: str
+    quantity: Decimal | None
+    risk_pct: Decimal
+    risk_amount: Decimal
+    payload: dict[str, Any]
+    created_at: datetime
+
+
+class RiskDecisionListResponse(BaseModel):
+    items: list[RiskDecisionResponse]
+
+
 class InstanceListResponse(BaseModel):
     items: list[InstanceResponse]

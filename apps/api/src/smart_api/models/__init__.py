@@ -10,6 +10,7 @@ from smart_api.models.backtest import BacktestArtifact, BacktestIdempotency, Bac
 from smart_api.models.consent import Consent
 from smart_api.models.notification import Notification
 from smart_api.models.paper import EquityPoint, PaperEvent
+from smart_api.models.risk import RiskDecisionRecord
 from smart_api.models.strategy import Strategy, StrategyVersion
 from smart_api.models.strategy_instance import StrategyInstance
 from smart_api.models.trade import Trade
@@ -28,6 +29,7 @@ __all__ = [
     "EquityPoint",
     "Notification",
     "PaperEvent",
+    "RiskDecisionRecord",
     "Strategy",
     "StrategyInstance",
     "StrategyVersion",

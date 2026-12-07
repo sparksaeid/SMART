@@ -12,6 +12,7 @@ dependencies = [
     "smart-brokers",
     "smart-marketdata",
     "smart-strategy-sdk",
+    "smart-risk",
     "sqlalchemy>=2.0.36",
 ]
 
@@ -21,6 +22,7 @@ smart-engine = { workspace = true }
 smart-brokers = { workspace = true }
 smart-marketdata = { workspace = true }
 smart-strategy-sdk = { workspace = true }
+smart-risk = { workspace = true }
 
 [build-system]
 requires = ["hatchling>=1.27"]
