@@ -373,6 +373,22 @@
     "loadMore": "بیشتر",
     "loadingMore": "در حال بارگذاری..."
   },
+  "positions": {
+    "side": "جهت",
+    "buy": "خرید",
+    "sell": "فروش",
+    "volume": "حجم",
+    "entry": "ورود",
+    "current": "فعلی",
+    "stopLoss": "حد ضرر",
+    "takeProfit": "حد سود",
+    "opened": "باز شده {{value}}",
+    "durationMinutes": "{{value}} دقیقه",
+    "durationHours": "{{hours}} ساعت و {{minutes}} دقیقه",
+    "floatingPnl": "سود/زیان شناور",
+    "emptyChart": "داده قیمتی برای این پوزیشن نیست.",
+    "chartLabel": "نمودار قیمت {{symbol}} با ورود، حد ضرر و حد سود"
+  },
   "shell": {
     "navigation": "ناوبری اصلی",
     "back": "بازگشت",

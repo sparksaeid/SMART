@@ -67,6 +67,34 @@ Behavior notes:
   page until T-006-10b wires the persistent gateway. The API/CSV contract is already exact and
   tenant-safe.
 
+## T-006-12 - Position detail chart
+
+Status: done 2026-12-07
+Files: `apps/web/src/features/positions/{PositionDetail,types}.tsx`,
+`apps/web/src/features/positions/PositionDetail.test.tsx`.
+
+Evidence:
+
+| Check | Result |
+|-------|--------|
+| `npm --prefix apps/web run test` | **101 passed** (4 new position-chart tests) |
+| `uv run pytest -m "not slow"` with local Postgres + Redis | **333 passed, 1 deselected** |
+| `uv run ruff check .` / `ruff format --check .` / `uv run mypy .` | pass (273 source files) |
+| `npm --prefix apps/web run lint` / `typecheck` / `build` / `format:check` | pass |
+
+Behavior notes:
+
+- The SVG chart draws OHLC candles, entry and current-price markers, dashed SL/TP lines and
+  localized entry/current/SL/TP values. Prices keep the source precision (2-5 decimals) so FX and
+  metals are both readable; the chart itself stays LTR inside an RTL page while the surrounding
+  labels use logical properties.
+- The timeline shows the open time, last candle time and a localized duration; the header shows
+  side, volume and floating P/L. Missing candles render an explicit empty state.
+- `useReducedMotionPreference` is exposed as `data-reduced-motion`; the chart has no animation, so
+  the reduced-motion path is a no-op rather than a hidden animation.
+- The chart is a pure component over `position + candles`; the account candles endpoint and
+  persistent feed land with T-006-10b. Tests pin the exact marker prices and LTR/RTL behavior.
+
 ## T-006-10b - Persistent stream wiring
 
 Status: pending

@@ -1,5 +1,13 @@
 /** Account/position stream payloads. */
 
+export interface CandlePoint {
+  time: string;
+  open: string;
+  high: string;
+  low: string;
+  close: string;
+}
+
 export interface PositionUpdate {
   position_id: string;
   symbol: string;

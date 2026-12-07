@@ -373,6 +373,22 @@
     "loadMore": "Load more",
     "loadingMore": "Loading..."
   },
+  "positions": {
+    "side": "Side",
+    "buy": "Buy",
+    "sell": "Sell",
+    "volume": "Volume",
+    "entry": "Entry",
+    "current": "Current",
+    "stopLoss": "Stop loss",
+    "takeProfit": "Take profit",
+    "opened": "Opened {{value}}",
+    "durationMinutes": "{{value}}m",
+    "durationHours": "{{hours}}h {{minutes}}m",
+    "floatingPnl": "Floating P/L",
+    "emptyChart": "No price data for this position.",
+    "chartLabel": "{{symbol}} price chart with entry, stop loss and take profit"
+  },
   "shell": {
     "navigation": "Primary navigation",
     "back": "Back",
