@@ -20,6 +20,7 @@ import { ComparePage } from "./pages/ComparePage";
 import { HomePage } from "./pages/HomePage";
 import { InstanceSetupPage } from "./pages/InstanceSetupPage";
 import { MorePage } from "./pages/MorePage";
+import { NewsPage } from "./pages/NewsPage";
 import { PaperInstancePage } from "./pages/PaperInstancePage";
 import { PositionsPage } from "./pages/PositionsPage";
 import { RunningBacktestPage } from "./pages/RunningBacktestPage";
@@ -55,6 +56,7 @@ export function AppRoutes() {
         <Route path="backtest/:runId" element={<RunningBacktestPage />} />
         <Route path="backtest/:runId/result" element={<BacktestResultPage />} />
         <Route path="more" element={<MorePage />} />
+        <Route path="news" element={<NewsPage />} />
         <Route path="sessions" element={<SessionsPage />} />
         <Route path="risk" element={<RiskProfilePage />} />
         <Route path="notifications" element={<NotificationsPage />} />

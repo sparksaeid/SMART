@@ -86,6 +86,7 @@
 - **Depends**: T-008-01, T-003-11
 
 ### T-008-10 - Build the news page
+- **Status**: done 2026-12-08
 - **Goal**: Day timeline, impact chips, currency filter, countdown and affects badge.
 - **Files**: `apps/web/src/features/news/*`.
 - **Acceptance**: upcoming events match the API; countdown is timezone-correct; RTL passes.

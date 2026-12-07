@@ -16,7 +16,7 @@ import { ListRow } from "../../design/primitives/ListRow";
 
 const ROWS: { key: string; Icon: LucideIcon; path?: string }[] = [
   { key: "accounts", Icon: UserRound, path: "/accounts" },
-  { key: "news", Icon: Newspaper },
+  { key: "news", Icon: Newspaper, path: "/news" },
   { key: "sessions", Icon: CalendarDays, path: "/sessions" },
   { key: "risk", Icon: ShieldCheck, path: "/risk" },
   { key: "settings", Icon: Settings, path: "/settings" },
