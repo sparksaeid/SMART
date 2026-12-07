@@ -40,6 +40,7 @@ function renderSetup(client: StrategyClient) {
           }
         />
         <Route path="/strategies" element={<div>catalog page</div>} />
+        <Route path="/instances/:instanceId" element={<div>paper page</div>} />
       </Routes>
     </MemoryRouter>,
   );
@@ -82,6 +83,6 @@ describe("InstanceSetup", () => {
         params: expect.objectContaining({ lookback: 30, enabled: true }),
       }),
     );
-    expect(await screen.findByText("catalog page")).toBeInTheDocument();
+    expect(await screen.findByText("paper page")).toBeInTheDocument();
   });
 });

@@ -68,6 +68,7 @@
 - **Depends**: T-007-06
 
 ### T-007-08 - Build the paper instance UI
+- **Status**: done 2026-12-07
 - **Goal**: PAPER badge, equity, positions, decisions log and start/pause/stop controls.
 - **Files**: `apps/web/src/features/instances/{PaperDetail,Controls,Decisions}.tsx`.
 - **Acceptance**: badge/status are unambiguous; controls require confirmation; RTL passes.

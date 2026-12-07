@@ -114,14 +114,14 @@ export function InstanceSetup({ client, token, strategyKey, version }: InstanceS
     const symbols = Array.isArray(values.symbols)
       ? values.symbols.filter((item): item is string => typeof item === "string")
       : [];
-    await client.createInstance(token, {
+    const created = await client.createInstance(token, {
       strategy_key: detail.key,
       version: detail.version,
       params,
       symbols,
       timeframe: typeof values.timeframe === "string" ? values.timeframe : "M15",
     });
-    navigate("/strategies", { state: { created: true } });
+    navigate(`/instances/${created.id}`);
   };
 
   return (

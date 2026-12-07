@@ -745,5 +745,67 @@
       "invalid": "Enter a valid value.",
       "time": "Enter a valid HH:MM time."
     }
+  },
+  "paper": {
+    "badge": "PAPER",
+    "simulatedTitle": "Simulated account",
+    "simulatedBody": "Virtual funds only. No order ever reaches a broker.",
+    "controls": "Run controls",
+    "actions": {
+      "start": "Start",
+      "pause": "Pause",
+      "stop": "Stop"
+    },
+    "resume": "Resume",
+    "status": {
+      "running": "Running",
+      "paused": "Paused",
+      "stopped": "Stopped"
+    },
+    "equity": "Equity",
+    "balance": "Balance",
+    "virtual": "Virtual: {{value}}",
+    "asOf": "Updated {{value}}",
+    "positions": "Positions",
+    "openPositions": "Open positions",
+    "noPositions": "No open positions.",
+    "symbols": "Symbols",
+    "timeframe": "Timeframe",
+    "decisions": "Decisions",
+    "decisionsBody": "Signals, fills and run changes.",
+    "noDecisions": "No events recorded yet.",
+    "side": {
+      "buy": "Buy",
+      "sell": "Sell"
+    },
+    "openedAt": "Opened {{value}}",
+    "confirm": {
+      "start": {
+        "title": "Start the paper run?",
+        "body": "The strategy will run on live data against virtual funds. No broker order is sent.",
+        "action": "Start paper run"
+      },
+      "pause": {
+        "title": "Pause the paper run?",
+        "body": "New entries stop and open positions stay in the simulated book.",
+        "action": "Pause"
+      },
+      "stop": {
+        "title": "Stop the paper run?",
+        "body": "The run stops and the simulated book is flattened. This cannot be undone.",
+        "action": "Stop paper run"
+      }
+    },
+    "cancel": "Cancel",
+    "working": "Working?",
+    "actionError": "Action failed",
+    "actionErrorBody": "Check your connection and try again.",
+    "streamOffline": "Live stream disconnected",
+    "streamOfflineBody": "Showing the last saved state while reconnecting.",
+    "loading": "Loading paper run?",
+    "errorTitle": "Could not load the paper run",
+    "errorBody": "Check your connection and try again.",
+    "retry": "Try again",
+    "back": "Back"
   }
 }
