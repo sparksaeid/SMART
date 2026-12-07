@@ -1,9 +1,9 @@
 ﻿{
   "schema_version": 1,
   "updated_on": "2026-12-07",
-  "phase": 6,
-  "phase_name": "Accounts and monitoring",
-  "phase_status": "complete",
+  "phase": 7,
+  "phase_name": "Paper trading",
+  "phase_status": "in_progress",
   "phase6_completed_on": "2026-12-07",
   "phase0_completed_on": "2026-12-04",
   "phase1_completed_on": "2026-12-05",
@@ -11,14 +11,14 @@
   "phase3_completed_on": "2026-12-06",
   "phase4_completed_on": "2026-12-06",
   "phase5_completed_on": "2026-12-07",
-  "current_feature": "006-accounts-monitor",
-  "current_feature_status": "complete",
+  "current_feature": "007-paper-trading",
+  "current_feature_status": "in_progress",
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Start P7 paper trading (T-007-01..) on a fresh branch. P6 is complete 2026-12-07, including the real Aron demo check; the Wine IPC patch, trade_contract_size mapping and server UTC offset are recorded in docs/verification/p6-demo-check.md. No deployment before v1.0.0.",
+  "next_action": "Start T-007-02 (paper runner lifecycle): start/pause/stop transitions, validation, audit and simulated-book flattening. T-007-01 is done. No deployment before v1.0.0.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -164,6 +164,9 @@
       "P6 final CI: main run 47875135083 green with 349 Python + 3 skipped + 104 frontend + 12 E2E (352 backend); release remains unreleased 1.0.0 and not deployed",
       "T-006-03 done: AES-256-GCM envelope encryption with HKDF-derived per-key KEKs, random per-record data keys, key-id rotation, AAD context binding, typed failures and tail-only masking; 8 security tests; full suite 284 backend; PR #76 merged at 89ae257",
       "T-006-04 done: broker_accounts, account_credentials (envelope JSONB, no plaintext columns) and terminals with tenant indexes, status/access/mode checks, one terminal and one credential per kind, cascades and a reversible migration; 3 integration tests; full suite 287 backend; PR #77 merged at c5a551d"
+    ],
+    "p7": [
+      "T-007-01 done: strategy_instances gains paper mode/status, virtual balance (default 10000), start timestamp and JSONB state; tenant/instance-scoped paper_events and paper_equity_points with checks, indexes and cascades; reversible migration c1a7f3d92e40; 3 integration tests; full suite 353 backend"
     ]
   }
 }
