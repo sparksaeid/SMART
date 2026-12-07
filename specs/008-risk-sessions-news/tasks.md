@@ -14,6 +14,7 @@
 - **Depends**: T-002-01
 
 ### T-008-02 - Implement the Risk Guard core
+- **Status**: done 2026-12-08
 - **Goal**: Accept/modify/reject intents with the documented check order and effective values.
 - **Files**: `packages/risk/src/smart_risk/{guard,limits}.py`.
 - **Acceptance**: each limit boundary is enforced; accepted risk never exceeds caps.
