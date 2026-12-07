@@ -18,7 +18,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Start T-007-09 (live eligibility gate): actual paper running days, checklist and risk profile with exact missing items, backend + UI. T-007-08 UI is done; GitHub Actions is recovering from a partial outage before #103 merges. No deployment before v1.0.0.",
+  "next_action": "Start T-007-10 (paper notifications, replay parity and E2E): position/instance notifications, zero-diff paper/backtest replay, and the paper browser flow. T-007-09 is done; GitHub Actions partial outage still blocks CI for stacked PRs #103/#104/#105. No deployment before v1.0.0.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -173,7 +173,9 @@
       "T-007-05 done: shared trades table and equity_points (renamed from paper_equity_points) with paper source/upsert keys; PaperRecorder writes open/closed trades from fills with commission/swap P/L and per-bar equity, idempotent by ticket/close_ticket; 4 round trips reconcile to final balance; 1 test; full suite 374 backend",
       "T-007-06 done: tenant-scoped start/pause/stop with row locks, idempotent target states, audit + paper events, mode/balance guards; read-time fa/en event localization and expanded instance detail; 2 API tests; full suite 376 backend",
       "T-007-07 done: tenant-scoped /ws/instances/{id} snapshot every 500ms with mode/status, virtual and latest equity/balance, open positions from trades, localized decisions, auth 4401/4404, reconnect and ping/pong; 2 WS tests; full suite 378 backend",
-      "T-007-08 done: /instances/:id PAPER pill, run status, equity/balance, positions, decisions, simulated-account notice, 0.5s WS hook with reconnect and REST-first load; confirmed start/pause/stop controls with fa/en copy; setup navigates to the instance; 4 frontend tests (108 total) and i18n 705 keys"
+      "T-007-08 done: /instances/:id PAPER pill, run status, equity/balance, positions, decisions, simulated-account notice, 0.5s WS hook with reconnect and REST-first load; confirmed start/pause/stop controls with fa/en copy; setup navigates to the instance; 4 frontend tests (108 total) and i18n 705 keys",
+      "T-007-09 done: accumulated paper_run_seconds with start/pause/stop, pure eligibility over days/checklist/risk disclosure, versioned audited checklist endpoint, live-eligibility API and LiveGate UI with exact remaining/missing items and no auto-live; 7 tests; full suite 383 backend / 109 frontend / 722 i18n keys",
+      "GitHub Actions partial outage on 2026-12-07 blocked CI for stacked PRs #103 (WS), #104 (UI) and #105 (live gate); local Python/frontend/E2E gates are green and the PRs will be rebased and merged in order once Actions recovers"
     ]
   }
 }

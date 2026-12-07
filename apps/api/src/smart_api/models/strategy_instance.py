@@ -86,5 +86,14 @@ class StrategyInstance(UUIDPrimaryKeyMixin, TenantScopedMixin, TimestampMixin, B
     )
     paper_lease_owner: Mapped[str | None] = mapped_column(String(128))
     paper_lease_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    paper_run_seconds: Mapped[Decimal] = mapped_column(
+        Numeric(20, 3),
+        default=Decimal("0"),
+        server_default="0",
+        nullable=False,
+    )
+    paper_run_since: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    live_checklist_version: Mapped[str | None] = mapped_column(String(16))
+    live_checklist_accepted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
     strategy_version: Mapped[StrategyVersion] = relationship()

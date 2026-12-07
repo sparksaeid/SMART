@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from datetime import UTC, datetime
 from typing import Annotated, Any, Literal, cast
 from uuid import UUID
 
@@ -15,17 +16,22 @@ from sqlalchemy.orm import selectinload
 from smart_api.audit import write_audit
 from smart_api.auth.dependencies import get_current_user
 from smart_api.deps import get_session
+from smart_api.models.consent import Consent
 from smart_api.models.strategy import Strategy, StrategyVersion
 from smart_api.models.strategy_instance import StrategyInstance
 from smart_api.models.user import User
 from smart_api.schemas.instance import (
+    ChecklistItem,
     InstanceCreate,
     InstanceEventListResponse,
     InstanceEventResponse,
     InstanceListResponse,
     InstanceResponse,
     InstanceStateResponse,
+    LiveChecklistRequest,
+    LiveEligibilityResponse,
 )
+from smart_api.services.live_eligibility import CHECKLIST, CHECKLIST_VERSION, evaluate
 from smart_api.services.paper import list_events, transition
 from smart_api.services.strategy_params import merge_and_validate
 
@@ -227,4 +233,118 @@ async def instance_events(
             )
             for event, message in rows
         ]
+    )
+
+
+def _live_response(
+    instance: StrategyInstance,
+    *,
+    risk_accepted: bool,
+    min_days: int,
+) -> LiveEligibilityResponse:
+    result = evaluate(
+        instance,
+        risk_disclosure_accepted=risk_accepted,
+        min_paper_days=min_days,
+    )
+    return LiveEligibilityResponse(
+        eligible=result.eligible,
+        paper_days=result.paper_days,
+        remaining_days=result.remaining_days,
+        missing_items=list(result.missing_items),
+        checklist_version=result.checklist_version,
+        checklist_accepted=result.checklist_accepted,
+        risk_disclosure_accepted=result.risk_disclosure_accepted,
+        checklist=[ChecklistItem(**item) for item in CHECKLIST],
+    )
+
+
+async def _risk_accepted(session: AsyncSession, user_id: UUID) -> bool:
+    found = await session.scalar(
+        select(Consent.id)
+        .where(
+            Consent.user_id == user_id,
+            Consent.kind == "risk_disclosure",
+        )
+        .limit(1)
+    )
+    return found is not None
+
+
+@router.get("/{instance_id}/live-eligibility", response_model=LiveEligibilityResponse)
+async def live_eligibility(
+    instance_id: UUID,
+    request: Request,
+    user: Annotated[User, Depends(get_current_user)],
+    session: Annotated[AsyncSession, Depends(get_session)],
+) -> LiveEligibilityResponse:
+    instance = await session.scalar(
+        select(StrategyInstance).where(
+            StrategyInstance.id == instance_id,
+            StrategyInstance.user_id == user.id,
+        )
+    )
+    if instance is None:
+        raise AppError(ErrorCode.NOT_FOUND, "Instance not found", status_code=404)
+    settings = request.app.state.settings
+    return _live_response(
+        instance,
+        risk_accepted=await _risk_accepted(session, user.id),
+        min_days=int(settings.min_paper_days),
+    )
+
+
+@router.post("/{instance_id}/live-checklist", response_model=LiveEligibilityResponse)
+async def accept_live_checklist(
+    instance_id: UUID,
+    payload: LiveChecklistRequest,
+    request: Request,
+    user: Annotated[User, Depends(get_current_user)],
+    session: Annotated[AsyncSession, Depends(get_session)],
+) -> LiveEligibilityResponse:
+    instance = await session.scalar(
+        select(StrategyInstance)
+        .where(
+            StrategyInstance.id == instance_id,
+            StrategyInstance.user_id == user.id,
+        )
+        .with_for_update()
+    )
+    if instance is None:
+        raise AppError(ErrorCode.NOT_FOUND, "Instance not found", status_code=404)
+    if instance.mode != "paper":
+        raise AppError(ErrorCode.CONFLICT, "Instance is not in paper mode", status_code=409)
+    if not payload.accepted:
+        raise AppError(
+            ErrorCode.VALIDATION_ERROR,
+            "The live checklist must be acknowledged",
+            status_code=422,
+        )
+    current = instance.live_checklist_version
+    if payload.version != CHECKLIST_VERSION:
+        raise AppError(
+            ErrorCode.CONFLICT,
+            "Live checklist version is outdated",
+            status_code=409,
+            details={"expected": CHECKLIST_VERSION, "received": payload.version},
+        )
+    settings = request.app.state.settings
+    if current != CHECKLIST_VERSION:
+        instance.live_checklist_version = CHECKLIST_VERSION
+        instance.live_checklist_accepted_at = datetime.now(UTC)
+        await write_audit(
+            session,
+            actor_id=user.id,
+            action="paper.live_checklist",
+            entity="strategy_instance",
+            entity_id=str(instance.id),
+            diff={"version": CHECKLIST_VERSION},
+            request=request,
+        )
+        await session.commit()
+        await session.refresh(instance)
+    return _live_response(
+        instance,
+        risk_accepted=await _risk_accepted(session, user.id),
+        min_days=int(settings.min_paper_days),
     )

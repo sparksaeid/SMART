@@ -6,6 +6,7 @@ import type {
   InstanceDetail,
   InstanceEventList,
   InstanceState,
+  LiveEligibility,
   PaperAction,
   PaperClient,
 } from "./types";
@@ -33,5 +34,23 @@ export const paperClient: PaperClient = {
       method: "POST",
       headers: authHeaders(token),
     });
+  },
+
+  eligibility(token, id) {
+    return apiRequest<LiveEligibility>(
+      `/api/v1/instances/${encodeURIComponent(id)}/live-eligibility`,
+      { headers: authHeaders(token) },
+    );
+  },
+
+  acceptChecklist(token, id, version: string) {
+    return apiRequest<LiveEligibility>(
+      `/api/v1/instances/${encodeURIComponent(id)}/live-checklist`,
+      {
+        method: "POST",
+        headers: authHeaders(token),
+        body: JSON.stringify({ version, accepted: true }),
+      },
+    );
   },
 };

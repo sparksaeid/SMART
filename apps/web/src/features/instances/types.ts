@@ -71,10 +71,29 @@ export interface InstanceEventList {
   items: InstanceEvent[];
 }
 
+export interface ChecklistItem {
+  key: string;
+  en: string;
+  fa: string;
+}
+
+export interface LiveEligibility {
+  eligible: boolean;
+  paper_days: number;
+  remaining_days: number;
+  missing_items: string[];
+  checklist_version: string;
+  checklist_accepted: boolean;
+  risk_disclosure_accepted: boolean;
+  checklist: ChecklistItem[];
+}
+
 export type PaperAction = "start" | "pause" | "stop";
 
 export interface PaperClient {
   get(token: string, id: string): Promise<InstanceDetail>;
   events(token: string, id: string, language: Language): Promise<InstanceEventList>;
   control(token: string, id: string, action: PaperAction): Promise<InstanceState>;
+  eligibility(token: string, id: string): Promise<LiveEligibility>;
+  acceptChecklist(token: string, id: string, version: string): Promise<LiveEligibility>;
 }

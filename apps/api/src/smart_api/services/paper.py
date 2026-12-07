@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import UTC, datetime
+from decimal import Decimal
 from typing import Any, Literal
 from uuid import UUID
 
@@ -70,10 +71,14 @@ async def transition(
 
     now = datetime.now(UTC)
     paused = current == "paused"
+    if action in {"pause", "stop"}:
+        _accumulate_runtime(instance, now)
     instance.paper_status = target
     if action == "start":
         instance.status = "active"
         instance.paper_started_at = instance.paper_started_at or now
+        if instance.paper_run_since is None:
+            instance.paper_run_since = now
     payload: dict[str, Any] = {
         "from": current,
         "to": target,
@@ -143,3 +148,15 @@ def event_message(event: PaperEvent, language: Language) -> str:
     if symbol and event.type in {"position_opened", "position_closed"}:
         return f"{message} {symbol}"
     return message
+
+
+def _accumulate_runtime(instance: StrategyInstance, now: datetime) -> None:
+    since = instance.paper_run_since
+    if since is None:
+        return
+    if since.tzinfo is None:
+        since = since.replace(tzinfo=UTC)
+    seconds = (now - since).total_seconds()
+    if seconds > 0:
+        instance.paper_run_seconds = (instance.paper_run_seconds or 0) + Decimal(str(seconds))
+    instance.paper_run_since = None

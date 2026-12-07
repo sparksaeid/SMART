@@ -16,11 +16,13 @@ import { formatDateTime, formatNumber } from "../../lib/format";
 import type { Language } from "../strategies/types";
 import { Controls } from "./Controls";
 import { Decisions } from "./Decisions";
+import { LiveGate } from "./LiveGate";
 import { useInstanceStream } from "./useInstanceStream";
 import type {
   InstanceDecision,
   InstanceDetail as InstanceDetailRecord,
   InstanceState,
+  LiveEligibility,
   PaperClient,
   PaperStatus,
 } from "./types";
@@ -46,16 +48,24 @@ export function PaperDetail({ client, token, instanceId }: PaperDetailProps) {
   const [state, setState] = useState<LoadState>("loading");
   const [detail, setDetail] = useState<InstanceDetailRecord | null>(null);
   const [events, setEvents] = useState<InstanceDecision[]>([]);
+  const [eligibility, setEligibility] = useState<LiveEligibility | null>(null);
+  const [gateBusy, setGateBusy] = useState(false);
+  const [gateError, setGateError] = useState(false);
   const [reload, setReload] = useState(0);
   const stream = useInstanceStream(token, instanceId);
 
   useEffect(() => {
     let active = true;
-    Promise.all([client.get(token, instanceId), client.events(token, instanceId, language)])
-      .then(([instance, log]) => {
+    Promise.all([
+      client.get(token, instanceId),
+      client.events(token, instanceId, language),
+      client.eligibility(token, instanceId),
+    ])
+      .then(([instance, log, gate]) => {
         if (active) {
           setDetail(instance);
           setEvents(log.items);
+          setEligibility(gate);
           setState("ready");
         }
       })
@@ -104,6 +114,21 @@ export function PaperDetail({ client, token, instanceId }: PaperDetailProps) {
             paper_started_at: next.paper_started_at,
           },
     );
+  };
+
+  const acceptChecklist = async () => {
+    if (eligibility === null) {
+      return;
+    }
+    setGateBusy(true);
+    setGateError(false);
+    try {
+      setEligibility(await client.acceptChecklist(token, detail.id, eligibility.checklist_version));
+    } catch {
+      setGateError(true);
+    } finally {
+      setGateBusy(false);
+    }
   };
 
   return (
@@ -180,6 +205,16 @@ export function PaperDetail({ client, token, instanceId }: PaperDetailProps) {
         instance={{ id: detail.id, paper_status: status }}
         onChanged={changed}
       />
+
+      {eligibility !== null && (
+        <LiveGate
+          eligibility={eligibility}
+          language={language}
+          busy={gateBusy}
+          error={gateError}
+          onAccept={() => void acceptChecklist()}
+        />
+      )}
 
       <Card className="space-y-2">
         <h2 className="text-headline text-ink-1">{t("paper.openPositions")}</h2>
