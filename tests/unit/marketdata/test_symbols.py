@@ -23,9 +23,11 @@ def test_canonical_to_broker_round_trip() -> None:
 
     assert symbols.to_broker("icmarkets", "eurusd") == "EURUSD.a"
     assert symbols.to_canonical("icmarkets", "EURUSD.a") == "EURUSD"
+    assert symbols.to_broker("aron", "eurusd") == "EURUSD."
+    assert symbols.to_canonical("aron", "EURUSD.") == "EURUSD"
     assert symbols.to_broker("paper", "EURUSD") == "EURUSD"
     assert symbols.to_canonical("paper", "eurusd") == "EURUSD"
-    assert symbols.broker_ids == ("icmarkets", "paper")
+    assert symbols.broker_ids == ("aron", "icmarkets", "paper")
 
 
 def test_symbol_overrides_take_precedence() -> None:

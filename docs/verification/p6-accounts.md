@@ -39,6 +39,34 @@ Behavior notes:
   keeps account numbers/passwords LTR in RTL layouts, and adds the reusable `TextField` primitive.
 - Account creation writes an `account.created` audit entry with broker/server/masked login only.
 
+## T-006-07b - Supervisor-backed validation wiring
+
+Status: done 2026-12-07 (wiring; real demo check pending owner credentials)
+Files: `apps/api/src/smart_api/services/account_validation.py`, `brokers.yaml`,
+`packages/core/src/smart_core/config.py`,
+`tests/integration/test_account_validation_wiring.py`.
+
+Evidence:
+
+| Check | Result |
+|-------|--------|
+| `uv run pytest tests/integration/test_account_validation_wiring.py -q` | **2 passed** |
+| `uv run pytest -m "not slow"` with local Postgres + Redis | **324 passed, 1 deselected** |
+| `uv run ruff check .` / `ruff format --check .` / `uv run mypy .` | pass (263 source files) |
+
+Behavior notes:
+
+- `SupervisorAccountValidator` allocates a private port, starts one terminal through the existing
+  `TerminalSupervisor`, connects `SocketBridgeChannel`/`BridgeMt5Client`/`Mt5MonitorGateway`,
+  logs in with the investor password, reads the account and always stops the terminal in `finally`.
+  Auth failures propagate as `AuthError`, so the API keeps the `422 broker_auth` mapping.
+- `supervisor_validator(settings, launcher=...)` builds the supervisor from the configured terminal
+  cap and loads `brokers.yaml`; the Aron entry now maps `EURUSD` <-> `EURUSD.`. The deployment
+  launcher still supplies the Xvfb/MT5 wrapper command.
+- The fake-bridge test proves start -> initialize -> account -> shutdown -> stop and the cleanup
+  path on auth failure. A real Aron demo check is pending owner credentials; no credential is
+  stored in the repository.
+
 ## Remaining account work
 
 - T-006-07b: supervisor-backed validation against a real Aron demo.

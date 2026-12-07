@@ -5,6 +5,11 @@ brokers:
     suffixes: [""]
     symbols: [EURUSD, GBPUSD, USDJPY, XAUUSD]
     overrides: {}
+  - id: aron
+    name: Aron Markets
+    suffixes: ["."]
+    symbols: [EURUSD, GBPUSD, USDJPY, XAUUSD]
+    overrides: {}
   - id: icmarkets
     name: IC Markets
     suffixes: [".a"]
