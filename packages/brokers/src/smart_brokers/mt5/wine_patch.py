@@ -19,9 +19,11 @@ import sys
 from ctypes import wintypes
 from typing import Any
 
+_CALLBACKS: list[Any] = []
+
 
 def apply_ipc_patch() -> bool:
-    if sys.platform != "win32":
+    if getattr(ctypes, "WinDLL", None) is None:
         return False
     try:
         kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
@@ -133,7 +135,7 @@ def apply_ipc_patch() -> bool:
             write_file_proto(patched_write_file),
             read_file_proto(patched_read_file),
         ]
-        apply_ipc_patch._callbacks = callbacks  # type: ignore[attr-defined]
+        _CALLBACKS[:] = callbacks
 
         old_protection = wintypes.DWORD()
         for rva, callback in zip(
