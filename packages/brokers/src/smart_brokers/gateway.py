@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from datetime import datetime
 from decimal import Decimal
 from typing import Protocol, runtime_checkable
 
 from smart_marketdata.types import Quote, SymbolSpec
 
+from smart_brokers.errors import ReadOnlyViolation
 from smart_brokers.types import (
     AccessLevel,
     BrokerAccountInfo,
@@ -60,3 +62,16 @@ class TradeGateway(MonitorGateway, Protocol):
         *,
         volume: Decimal | None = None,
     ) -> OrderReceipt: ...
+
+
+def require_trade_access(
+    gateway: MonitorGateway,
+    *,
+    audit: Callable[[str], None] | None = None,
+) -> TradeGateway:
+    """Return the trade surface or raise/audit a monitor-only violation."""
+    if not isinstance(gateway, TradeGateway):
+        if audit is not None:
+            audit("read_only_violation")
+        raise ReadOnlyViolation("monitor gateway has no trade methods")
+    return gateway

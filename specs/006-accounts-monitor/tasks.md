@@ -158,6 +158,7 @@
 - **Depends**: T-006-11
 
 ### T-006-14 - Enforce monitor read-only at the gateway
+- **Status**: done 2026-12-07
 - **Goal**: Monitor gateway lacks trade methods; any call raises and audits.
 - **Files**: `packages/brokers/src/smart_brokers/mt5/gateway.py`, `tests/security/test_read_only.py`.
 - **Acceptance**: no monitor path can place/modify/close; the test inspects the public surface.
