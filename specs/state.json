@@ -18,7 +18,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Start T-007-06 (paper control and events API): start/pause/stop, instance detail and localized event log with tenant isolation and idempotent transitions. T-007-01..T-007-05 are done. No deployment before v1.0.0.",
+  "next_action": "Start T-007-07 (paper instance WebSocket): instance:{id} status/positions/equity/decisions stream with reconnect and tenant rejection. T-007-01..T-007-06 are done. No deployment before v1.0.0.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -170,7 +170,8 @@
       "T-007-02 done: pure PaperLifecycle over a CAS PaperStore with idempotent start/pause/stop, typed invalid/conflict/not-found errors, audit action + from/to diff and paper event payloads, and flat-on-stop that requires a mark and close handler for every position; 9 unit tests; full suite 362 backend",
       "T-007-03 done: PaperRunner consumes async quotes through LiveClock, aggregates closed bars and steps the shared engine; Simulator step/result replay equals batch; no broker import; 7 tests; full suite 369 backend",
       "T-007-04 done: durable PaperCheckpoint v1 (bars, partial bar, last bar) with replay restore, stale/duplicate bar guards and session cursors; paper lease columns and Postgres state store with expiry takeover; three restarts produce eight unique trades and zero duplicates; 4 tests; full suite 373 backend",
-      "T-007-05 done: shared trades table and equity_points (renamed from paper_equity_points) with paper source/upsert keys; PaperRecorder writes open/closed trades from fills with commission/swap P/L and per-bar equity, idempotent by ticket/close_ticket; 4 round trips reconcile to final balance; 1 test; full suite 374 backend"
+      "T-007-05 done: shared trades table and equity_points (renamed from paper_equity_points) with paper source/upsert keys; PaperRecorder writes open/closed trades from fills with commission/swap P/L and per-bar equity, idempotent by ticket/close_ticket; 4 round trips reconcile to final balance; 1 test; full suite 374 backend",
+      "T-007-06 done: tenant-scoped start/pause/stop with row locks, idempotent target states, audit + paper events, mode/balance guards; read-time fa/en event localization and expanded instance detail; 2 API tests; full suite 376 backend"
     ]
   }
 }

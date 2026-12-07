@@ -3,10 +3,10 @@
 from __future__ import annotations
 
 import re
-from typing import Annotated, Any, cast
+from typing import Annotated, Any, Literal, cast
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, Query, Request
 from smart_core.errors import AppError, ErrorCode
 from sqlalchemy import Select, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -18,7 +18,15 @@ from smart_api.deps import get_session
 from smart_api.models.strategy import Strategy, StrategyVersion
 from smart_api.models.strategy_instance import StrategyInstance
 from smart_api.models.user import User
-from smart_api.schemas.instance import InstanceCreate, InstanceListResponse, InstanceResponse
+from smart_api.schemas.instance import (
+    InstanceCreate,
+    InstanceEventListResponse,
+    InstanceEventResponse,
+    InstanceListResponse,
+    InstanceResponse,
+    InstanceStateResponse,
+)
+from smart_api.services.paper import list_events, transition
 from smart_api.services.strategy_params import merge_and_validate
 
 router = APIRouter(prefix="/instances", tags=["instances"])
@@ -48,7 +56,23 @@ def _response(instance: StrategyInstance, version: StrategyVersion) -> InstanceR
         symbols=instance.symbols,
         timeframe=instance.timeframe,
         status=instance.status,
+        mode=instance.mode,
+        paper_status=instance.paper_status,
+        virtual_balance=instance.virtual_balance,
+        paper_started_at=instance.paper_started_at,
         created_at=instance.created_at,
+    )
+
+
+def _state(instance: StrategyInstance) -> InstanceStateResponse:
+    return InstanceStateResponse(
+        id=instance.id,
+        name=instance.name,
+        status=instance.status,
+        mode=instance.mode,
+        paper_status=instance.paper_status,
+        virtual_balance=instance.virtual_balance,
+        paper_started_at=instance.paper_started_at,
     )
 
 
@@ -142,3 +166,65 @@ async def get_instance(
     if instance is None:
         raise AppError(ErrorCode.NOT_FOUND, "Instance not found", status_code=404)
     return _response(instance, instance.strategy_version)
+
+
+@router.post("/{instance_id}/start", response_model=InstanceStateResponse)
+async def start_instance(
+    instance_id: UUID,
+    request: Request,
+    user: Annotated[User, Depends(get_current_user)],
+    session: Annotated[AsyncSession, Depends(get_session)],
+) -> InstanceStateResponse:
+    return _state(await transition(session, user, instance_id, "start", request))
+
+
+@router.post("/{instance_id}/pause", response_model=InstanceStateResponse)
+async def pause_instance(
+    instance_id: UUID,
+    request: Request,
+    user: Annotated[User, Depends(get_current_user)],
+    session: Annotated[AsyncSession, Depends(get_session)],
+) -> InstanceStateResponse:
+    return _state(await transition(session, user, instance_id, "pause", request))
+
+
+@router.post("/{instance_id}/stop", response_model=InstanceStateResponse)
+async def stop_instance(
+    instance_id: UUID,
+    request: Request,
+    user: Annotated[User, Depends(get_current_user)],
+    session: Annotated[AsyncSession, Depends(get_session)],
+) -> InstanceStateResponse:
+    return _state(await transition(session, user, instance_id, "stop", request))
+
+
+@router.get("/{instance_id}/events", response_model=InstanceEventListResponse)
+async def instance_events(
+    instance_id: UUID,
+    user: Annotated[User, Depends(get_current_user)],
+    session: Annotated[AsyncSession, Depends(get_session)],
+    language: Literal["fa", "en"] | None = None,
+    limit: Annotated[int, Query(ge=1, le=200)] = 50,
+) -> InstanceEventListResponse:
+    selected: Literal["fa", "en"] = language or cast(
+        Literal["fa", "en"], user.language if user.language in {"fa", "en"} else "en"
+    )
+    rows = await list_events(
+        session,
+        user,
+        instance_id,
+        language=selected,
+        limit=limit,
+    )
+    return InstanceEventListResponse(
+        items=[
+            InstanceEventResponse(
+                id=event.id,
+                type=event.type,
+                message=message,
+                payload=event.payload,
+                created_at=event.created_at,
+            )
+            for event, message in rows
+        ]
+    )
