@@ -94,3 +94,34 @@ Behavior notes:
   namespace (T-006-06).
 - `shortcut:` the transport has no authentication beyond the isolated loopback namespace; the
   supervisor must keep the bridge port private and one bridge per account.
+
+## T-006-06 - TerminalSupervisor and capacity guard
+
+Status: done 2026-12-07
+Files: `apps/worker/src/smart_worker/terminals/{types,launcher,supervisor}.py`,
+`tests/integration/test_terminal_supervisor.py`.
+
+Evidence:
+
+| Check | Result |
+|-------|--------|
+| `uv run pytest tests/integration/test_terminal_supervisor.py -q` | **8 passed** |
+| `uv run pytest -m "not slow"` with local Postgres + Redis | **316 passed, 1 deselected** |
+| `uv run ruff check .` / `ruff format --check .` / `uv run mypy .` | pass (257 source files) |
+
+Behavior notes:
+
+- The supervisor keeps one record per account, starts idempotently, and refuses a new terminal
+  with a friendly `CapacityError` when `max_active` (default 3) is reached. The utilization
+  snapshot reports active/capacity/available plus each account's state, pid, restarts, last error,
+  last use and next restart.
+- `health_check` treats a dead process as `ERROR`; the first crash restarts immediately, then
+  exponential backoff grows from 5 s to a 5 min cap. A failed restart keeps the error and retries
+  after the backoff; `restart` is available for an explicit admin action.
+- `stop_idle` stops running terminals idle for 30 minutes by default; `touch` records activity.
+  `shutdown` stops every terminal. Stop is terminate -> wait -> kill and is best-effort.
+- `SubprocessLauncher` takes a command builder, merges environment variables and never uses a
+  shell. `wine_bridge_command` builds the Wine/netns bridge command; the production command
+  builder still owns starting Xvfb/MT5 around it (deployment wiring, not supervisor logic).
+- `shortcut:` the supervisor is in-memory and does not persist state; the worker will sync
+  `terminals` rows when the API wiring lands.
