@@ -31,6 +31,7 @@ class PaperRunResult:
     """Everything a paper stream produced; `source` is always paper."""
 
     bars: tuple[Candle, ...]
+    snapshots: tuple[AccountSnapshot, ...]
     events: tuple[Event, ...]
     orders: tuple[OrderLifecycle, ...]
     final: AccountSnapshot
@@ -208,6 +209,7 @@ class PaperRunner:
         on_checkpoint: CheckpointCallback | None = None,
     ) -> PaperRunResult:
         session: list[Candle] = []
+        snapshots: list[AccountSnapshot] = []
         async for quote in quotes:
             self._source.value = quote.time
             _ = self.clock.now
@@ -223,6 +225,7 @@ class PaperRunner:
                 raise PaperRunError("bar was already processed")
             snapshot = self._engine.step(candle)
             session.append(candle)
+            snapshots.append(snapshot)
             self._bars.append(candle)
             self._last_bar_open = candle.open_time
             if on_bar is not None:
@@ -238,6 +241,7 @@ class PaperRunner:
         self._event_cursor = len(result.events)
         return PaperRunResult(
             bars=tuple(session),
+            snapshots=tuple(snapshots),
             events=events,
             orders=orders,
             final=result.final,

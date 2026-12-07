@@ -41,6 +41,7 @@
 - **Depends**: T-007-03
 
 ### T-007-05 - Reuse trade/equity storage with source=paper
+- **Status**: done 2026-12-07
 - **Goal**: Paper positions/trades/equity in the shared model with correct source labels.
 - **Files**: `apps/worker/src/smart_worker/paper/recorder.py`.
 - **Acceptance**: P/L reconciles with the simulated account; source is always `paper`.
