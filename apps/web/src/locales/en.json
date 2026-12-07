@@ -389,6 +389,23 @@
     "emptyChart": "No price data for this position.",
     "chartLabel": "{{symbol}} price chart with entry, stop loss and take profit"
   },
+  "stats": {
+    "title": "Account statistics",
+    "subtitle": "Performance across closed deals.",
+    "today": "Today",
+    "week": "This week",
+    "month": "This month",
+    "winRate": "Win rate",
+    "profitFactor": "Profit factor",
+    "avgR": "Avg R",
+    "maxDrawdown": "Max drawdown",
+    "bestTrade": "Best trade",
+    "worstTrade": "Worst trade",
+    "tradeCount": "{{total}} trades · {{wins}} wins · {{losses}} losses · {{breakeven}} break-even",
+    "calendar": "Daily P/L",
+    "dayCell": "{{date}}: {{profit}} from {{trades}} trades",
+    "noTrades": "{{date}}: no trades"
+  },
   "shell": {
     "navigation": "Primary navigation",
     "back": "Back",
