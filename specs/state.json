@@ -18,7 +18,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Start T-007-02 (paper runner lifecycle): start/pause/stop transitions, validation, audit and simulated-book flattening. T-007-01 is done. No deployment before v1.0.0.",
+  "next_action": "Start T-007-03 (paper runner): consume fixture/live quotes through LiveClock and the shared engine into the simulated book, never a broker gateway. T-007-01 and T-007-02 are done. No deployment before v1.0.0.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -166,7 +166,8 @@
       "T-006-04 done: broker_accounts, account_credentials (envelope JSONB, no plaintext columns) and terminals with tenant indexes, status/access/mode checks, one terminal and one credential per kind, cascades and a reversible migration; 3 integration tests; full suite 287 backend; PR #77 merged at c5a551d"
     ],
     "p7": [
-      "T-007-01 done: strategy_instances gains paper mode/status, virtual balance (default 10000), start timestamp and JSONB state; tenant/instance-scoped paper_events and paper_equity_points with checks, indexes and cascades; reversible migration c1a7f3d92e40; 3 integration tests; full suite 353 backend"
+      "T-007-01 done: strategy_instances gains paper mode/status, virtual balance (default 10000), start timestamp and JSONB state; tenant/instance-scoped paper_events and paper_equity_points with checks, indexes and cascades; reversible migration c1a7f3d92e40; 3 integration tests; full suite 353 backend",
+      "T-007-02 done: pure PaperLifecycle over a CAS PaperStore with idempotent start/pause/stop, typed invalid/conflict/not-found errors, audit action + from/to diff and paper event payloads, and flat-on-stop that requires a mark and close handler for every position; 9 unit tests; full suite 362 backend"
     ]
   }
 }

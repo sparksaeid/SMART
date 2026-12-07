@@ -14,6 +14,7 @@
 - **Depends**: T-003-07
 
 ### T-007-02 - Implement the paper runner lifecycle
+- **Status**: done 2026-12-07
 - **Goal**: Start/pause/stop transitions with validation and audit.
 - **Files**: `apps/worker/src/smart_worker/paper/lifecycle.py`.
 - **Acceptance**: illegal transitions fail; stop flattens the simulated book; audit exists.
