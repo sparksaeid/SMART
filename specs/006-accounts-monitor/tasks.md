@@ -149,6 +149,7 @@
 - **Depends**: T-006-10b
 
 ### T-006-13 - Compute account statistics
+- **Status**: done 2026-12-07
 - **Goal**: P/L periods, win rate, profit factor, avg R, max DD, best/worst, calendar heatmap.
 - **Files**: `packages/engine/src/smart_engine/account_stats.py`, `apps/web/src/features/stats/*`.
 - **Acceptance**: a hand-computed fixture matches every stat; the heatmap reconciles with trades.

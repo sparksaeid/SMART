@@ -95,6 +95,36 @@ Behavior notes:
 - The chart is a pure component over `position + candles`; the account candles endpoint and
   persistent feed land with T-006-10b. Tests pin the exact marker prices and LTR/RTL behavior.
 
+## T-006-13 - Account statistics
+
+Status: done 2026-12-07
+Files: `packages/engine/src/smart_engine/account_stats.py`,
+`apps/web/src/features/stats/{AccountStats,types}.tsx`,
+`tests/unit/engine/test_account_stats.py`.
+
+Evidence:
+
+| Check | Result |
+|-------|--------|
+| `uv run pytest tests/unit/engine/test_account_stats.py -q` | **4 passed** |
+| `npm --prefix apps/web run test` | **104 passed** (3 new stats tests) |
+| `uv run pytest -m "not slow"` with local Postgres + Redis | **337 passed, 1 deselected** |
+| `uv run ruff check .` / `ruff format --check .` / `uv run mypy .` | pass (275 source files) |
+| `npm --prefix apps/web run lint` / `typecheck` / `build` / `format:check` | pass |
+
+Behavior notes:
+
+- `compute_account_stats` takes engine `Trade` rows and a UTC `now`; it returns today/week/month
+  P/L, total/wins/losses/breakeven, win rate, profit factor, average R, peak-to-trough max
+  drawdown, best/worst trade and a daily calendar. Ratios are quantized to four decimals; profit
+  factor and average R are `None` when undefined; an empty set returns zeros.
+- Week starts Monday UTC and month starts on the first UTC day. The calendar groups by exit date,
+  sums exactly to the same P/L and is sorted; the test asserts every hand-computed value and the
+  calendar reconciliation.
+- The fa/en stats screen renders the KPI cards, a 7-column daily heatmap for a chosen month with
+  localized day labels and an accessible cell label, and the win/loss/break-even summary. The
+  component is pure over the stats payload; the API/E2E wiring lands with T-006-16.
+
 ## T-006-10b - Persistent stream wiring
 
 Status: pending

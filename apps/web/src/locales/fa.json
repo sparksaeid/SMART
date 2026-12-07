@@ -389,6 +389,23 @@
     "emptyChart": "داده قیمتی برای این پوزیشن نیست.",
     "chartLabel": "نمودار قیمت {{symbol}} با ورود، حد ضرر و حد سود"
   },
+  "stats": {
+    "title": "آمار حساب",
+    "subtitle": "عملکرد معاملات بسته‌شده.",
+    "today": "امروز",
+    "week": "این هفته",
+    "month": "این ماه",
+    "winRate": "نرخ برد",
+    "profitFactor": "فاکتور سود",
+    "avgR": "میانگین R",
+    "maxDrawdown": "بیشترین افت",
+    "bestTrade": "بهترین معامله",
+    "worstTrade": "بدترین معامله",
+    "tradeCount": "{{total}} معامله · {{wins}} برد · {{losses}} باخت · {{breakeven}} سربه‌سر",
+    "calendar": "سود/زیان روزانه",
+    "dayCell": "{{date}}: {{profit}} از {{trades}} معامله",
+    "noTrades": "{{date}}: بدون معامله"
+  },
   "shell": {
     "navigation": "ناوبری اصلی",
     "back": "بازگشت",
