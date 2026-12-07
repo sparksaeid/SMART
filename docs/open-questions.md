@@ -29,7 +29,7 @@ Owner decisions are recorded here and reflected in the relevant spec/ADR.
 | # | Question | Safe default in use | Needed by |
 |---|----------|---------------------|-----------|
 | Q12 | Telegram bot token, bot username and owner/admin Telegram IDs for Smart. | **Partially resolved 2026-12-05**: token provided and stored only in ignored `.env`; `getMe` verified `@s_m_a_r_t_trader_bot` and `/start`, `/app`, `/help` were set. The owner's numeric Telegram ID is still needed for `ADMIN_TELEGRAM_IDS`. | P1 |
-| Q13 | Aron demo/investor credentials for the Wine/MT5 spike. | Use owner-provided demo only; never commit or log them. | P6 |
+| Q13 | Aron demo/investor credentials for the Wine/MT5 spike. | **Resolved 2026-12-07**: owner supplied demo credentials through an ignored local file; the spike used them without logging, and the file was deleted after the run. | P6 |
 | Q14 | VPS resource budget while `signal-trader` is live. | Read-only measurement first; no restarts or pruning; additive containers only. | P6/P12 |
 | Q15 | GitHub remote and visibility. | **Resolved 2026-12-05**: private repo `https://github.com/sparksaeid/SMART`; `main` and `001-foundations` pushed. At the owner's request the previous `sparksaeid/SMART` repo (SMART 2) was deleted from GitHub; local SMART 2 files were not touched. | P0/P1 |
 | Q16 | License for the repository. | Proprietary placeholder; owner decides before public distribution. | P12 |

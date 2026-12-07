@@ -5,6 +5,7 @@
 **Rule**: T-006-01 is a hard gate; no adapter code before the spike ADR is accepted.
 
 ### T-006-01 - Run the Wine/MT5 spike and record the ADR
+- **Status**: done 2026-12-07
 - **Goal**: Prove login/read/demo-order on the VPS; choose the bridge and measure resources.
 - **Files**: `docs/adr/0006-mt5-bridge-spike.md`, `docs/verification/mt5-spike.md`.
 - **Acceptance**: every call in TP-1 is demonstrated; RAM/CPU per terminal recorded; cleanup done.

@@ -1,6 +1,6 @@
 # ADR-0005: MT5 connectivity via a self-hosted Wine spike; no MetaApi in 1.0.0
 
-- Status: Accepted (spike still required)
+- Status: Accepted; spike completed 2026-12-07 (bridge recorded in ADR-0006)
 - Date: 2026-12-04
 - Requirements: D5, SRS 13; TP-1..TP-8
 

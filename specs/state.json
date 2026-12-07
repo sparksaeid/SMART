@@ -17,7 +17,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "P6 blocked at T-006-01: provide Aron demo investor credentials and an isolated VPS spike window. T-006-02/05/06 and the rest of P6 depend on the accepted spike ADR; no adapter code or deployment before that.",
+  "next_action": "Start T-006-02 (BrokerGateway port, typed errors and simulated adapter). T-006-01 is complete, ADR-0006 accepts the Python MetaTrader5 package under Wine with one isolated prefix/netns per terminal, and adapter tasks are unblocked. Cap active terminals at 2-3 on the current VPS; no deployment before v1.0.0.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -28,6 +28,7 @@
   "owner_decisions": {
     "live_trading": "approved 2026-12-05",
     "metaapi": "not used in 1.0.0; VPS + self-hosted Wine MT5 terminals only (2026-12-05)",
+    "mt5_bridge": "official Python MetaTrader5 package in Windows Python 3.11 under Wine, one terminal per account with its own WINEPREFIX and network namespace; ADR-0006 (2026-12-07)",
     "github": "private repo created 2026-12-05; old SMART repo deleted by owner request; local SMART 2 untouched",
     "domain": "temporary https://smarttraderbot.duckdns.org confirmed in DuckDNS with A 185.110.189.121; local resolver returned 10.10.34.36 (local DNS/VPN); custom .ir domain later"
   },
@@ -141,6 +142,7 @@
       "PR #75 run 47707725551 green with the new E2E smoke job (8/8), 274 Python + 3 skipped and 79 frontend tests; merged at 3d0ce20"
     ],
     "p6": [
+      "T-006-01 done: isolated Wine/MT5 spike on the VPS proved login, account info, positions, history, M1 rates, symbol specs and a demo order round-trip (retcode 10009) with Aron demo; measured ~193 MB/8% CPU per terminal plus ~60 MB Python; ADR-0006 chooses the official MetaTrader5 package under Wine with per-account prefix/netns; cleanup left signal-trader untouched; evidence in docs/verification/mt5-spike.md",
       "T-006-03 done: AES-256-GCM envelope encryption with HKDF-derived per-key KEKs, random per-record data keys, key-id rotation, AAD context binding, typed failures and tail-only masking; 8 security tests; full suite 284 backend; PR #76 merged at 89ae257",
       "T-006-04 done: broker_accounts, account_credentials (envelope JSONB, no plaintext columns) and terminals with tenant indexes, status/access/mode checks, one terminal and one credential per kind, cascades and a reversible migration; 3 integration tests; full suite 287 backend; PR #77 merged at c5a551d"
     ]
