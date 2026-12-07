@@ -3,11 +3,18 @@ name = "smart-risk"
 version = "1.0.0"
 description = "Independent risk guard."
 requires-python = ">=3.12,<3.13"
-dependencies = []
+dependencies = [
+    "smart-engine",
+    "smart-news",
+]
 
 [build-system]
 requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
+
+[tool.uv.sources]
+smart-engine = { workspace = true }
+smart-news = { workspace = true }
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/smart_risk"]

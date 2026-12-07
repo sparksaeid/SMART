@@ -10,6 +10,8 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict
 from smart_core.config import Settings
+from smart_engine.gates import EntryGate, GateDecision
+from smart_engine.intents import Open
 from smart_engine.simulator import Simulator
 from smart_engine.types import Candle, SymbolSpec
 from smart_engine.types import Timeframe as EngineTimeframe
@@ -94,6 +96,8 @@ class StrategyExecutor:
         artifacts_root: Path,
         cancel: Callable[[], bool] | None = None,
         broker: str = "paper",
+        entry_gate: EntryGate | None = None,
+        on_gate: Callable[[Open, GateDecision], None] | None = None,
     ) -> None:
         self._run_id = run_id
         self._snapshot = snapshot
@@ -104,6 +108,8 @@ class StrategyExecutor:
         self._artifacts_root = Path(artifacts_root)
         self._cancel = cancel
         self._broker = broker
+        self._entry_gate = entry_gate
+        self._on_gate = on_gate
 
     def run(
         self,
@@ -122,6 +128,8 @@ class StrategyExecutor:
             candles=candles,
             initial_balance=self._snapshot.initial_balance,
             on_bar=progress_reporter(len(candles), progress),
+            entry_gate=self._entry_gate,
+            on_gate=self._on_gate,
         ).run()
         trades = extract_trades(result, spec)
         equity = build_equity(

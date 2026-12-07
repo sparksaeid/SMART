@@ -2,6 +2,7 @@
 
 __version__ = "1.0.0"
 
+from smart_risk.gates import CompositeEntryGate, context_state, with_quantity
 from smart_risk.guard import RiskDecision, RiskGuard, RiskState
 from smart_risk.limits import RiskAction, RiskReason
 from smart_risk.presets import AGGRESSIVE, PRESETS, SAFE, STANDARD, apply_preset, preset
@@ -24,6 +25,7 @@ __all__ = [
     "STANDARD",
     "ClampResult",
     "ClampedField",
+    "CompositeEntryGate",
     "Direction",
     "LossAction",
     "RiskAction",
@@ -36,6 +38,8 @@ __all__ = [
     "RiskState",
     "SizingMode",
     "apply_preset",
+    "context_state",
     "preset",
     "risk_message",
+    "with_quantity",
 ]
