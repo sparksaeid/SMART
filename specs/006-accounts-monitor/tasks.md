@@ -176,6 +176,7 @@
 - **Depends**: T-006-06
 
 ### T-006-16 - Finish the accounts/positions/stats E2E
+- **Status**: done 2026-12-07
 - **Goal**: Add account (fixture) -> positions -> history -> detail -> stats -> delete.
 - **Files**: `apps/web/e2e/accounts.spec.ts`, `docs/verification/p6.md`.
 - **Acceptance**: the flow passes at 360 px fa/en dark/light with the fixture gateway.

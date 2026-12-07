@@ -32,6 +32,7 @@ from smart_api.routers.instances import router as instances_router
 from smart_api.routers.me import router as me_router
 from smart_api.routers.notifications import router as notifications_router
 from smart_api.routers.settings import router as settings_router
+from smart_api.routers.stats import router as stats_router
 from smart_api.routers.strategies import router as strategies_router
 from smart_api.services.account_stream import AccountStreamProvider, UnavailableAccountStream
 from smart_api.services.backtest_queue import BacktestQueue, LazyArqQueue
@@ -180,6 +181,7 @@ def create_app(
     app.include_router(me_router, prefix="/api/v1")
     app.include_router(notifications_router, prefix="/api/v1")
     app.include_router(settings_router, prefix="/api/v1")
+    app.include_router(stats_router, prefix="/api/v1")
     app.include_router(strategies_router, prefix="/api/v1")
     app.include_router(ws_backtest_router, prefix="/api/v1")
     app.include_router(ws_account_router, prefix="/api/v1")

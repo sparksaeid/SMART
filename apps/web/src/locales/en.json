@@ -245,6 +245,7 @@
   },
   "accounts": {
     "addTitle": "Connect an account",
+    "detailTitle": "Account detail",
     "addSubtitle": "Monitor an MT5 account with investor access.",
     "broker": "Broker",
     "brokerAron": "Aron Markets",
@@ -387,7 +388,16 @@
     "durationHours": "{{hours}}h {{minutes}}m",
     "floatingPnl": "Floating P/L",
     "emptyChart": "No price data for this position.",
-    "chartLabel": "{{symbol}} price chart with entry, stop loss and take profit"
+    "chartLabel": "{{symbol}} price chart with entry, stop loss and take profit",
+    "title": "Open positions",
+    "subtitle": "Live equity and positions for this account.",
+    "equity": "Equity",
+    "history": "History",
+    "unavailable": "Live data unavailable",
+    "unavailableBody": "The account stream is reconnecting. Showing the last snapshot if available.",
+    "loading": "Connecting to the account stream",
+    "emptyTitle": "No open positions",
+    "emptyBody": "Positions will appear here when the account opens a trade."
   },
   "stats": {
     "title": "Account statistics",
@@ -404,7 +414,11 @@
     "tradeCount": "{{total}} trades · {{wins}} wins · {{losses}} losses · {{breakeven}} break-even",
     "calendar": "Daily P/L",
     "dayCell": "{{date}}: {{profit}} from {{trades}} trades",
-    "noTrades": "{{date}}: no trades"
+    "noTrades": "{{date}}: no trades",
+    "loading": "Loading statistics",
+    "errorTitle": "Could not load statistics",
+    "errorBody": "Check your connection and try again.",
+    "retry": "Try again"
   },
   "shell": {
     "navigation": "Primary navigation",

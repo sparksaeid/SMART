@@ -12,6 +12,8 @@ import { TabBar } from "./TabBar";
 
 const TITLES: Record<string, string> = {
   "/": "shell.tabs.home",
+  "/accounts": "accounts.listTitle",
+  "/accounts/add": "accounts.addTitle",
   "/positions": "shell.tabs.positions",
   "/strategies": "shell.tabs.strategies",
   "/backtest": "shell.tabs.backtest",
@@ -26,6 +28,18 @@ function titleKey(pathname: string): string {
   const exact = TITLES[pathname];
   if (exact) {
     return exact;
+  }
+  if (pathname.startsWith("/accounts/")) {
+    if (pathname.endsWith("/history")) {
+      return "history.title";
+    }
+    if (pathname.endsWith("/positions")) {
+      return "positions.title";
+    }
+    if (pathname.endsWith("/stats")) {
+      return "stats.title";
+    }
+    return "accounts.detailTitle";
   }
   if (pathname.startsWith("/backtest/")) {
     return "shell.tabs.backtest";

@@ -249,3 +249,43 @@ def test_history_export_is_exact_and_tenant_scoped() -> None:
             assert foreign_response.status_code == 404
     finally:
         asyncio.run(delete_users(url))
+
+
+def test_stats_reconcile_with_the_history_rows() -> None:
+    url = os.environ.get("SMART_DATABASE_URL")
+    if not url:
+        pytest.skip("SMART_DATABASE_URL is not set; start compose Postgres and export it")
+    token, foreign, resolved = prepare(url)
+    app = create_app(
+        resolved,
+        account_validator=FakeValidator(),
+        history_provider=FakeHistory(),
+    )
+
+    try:
+        with TestClient(app) as client:
+            app.state.redis = None
+            account_id = create_account(client, token)
+            response = client.get(f"/api/v1/accounts/{account_id}/stats", headers=auth(token))
+            assert response.status_code == 200
+            body = response.json()
+            assert body["total_trades"] == 5
+            assert body["wins"] == 2
+            assert body["losses"] == 2
+            assert body["breakeven"] == 1
+            assert body["win_rate"] == "0.4000"
+            assert body["profit_factor"] == "2.4286"
+            assert body["max_drawdown"] == "5"
+            assert body["best_trade"] == "10"
+            assert body["worst_trade"] == "-5"
+            assert len(body["calendar"]) == 5
+            assert sum(Decimal(day["profit"]) for day in body["calendar"]) == Decimal("10")
+
+            assert (
+                client.get(
+                    f"/api/v1/accounts/{account_id}/stats", headers=auth(foreign)
+                ).status_code
+                == 404
+            )
+    finally:
+        asyncio.run(delete_users(url))
