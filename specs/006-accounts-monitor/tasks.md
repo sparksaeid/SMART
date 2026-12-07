@@ -41,6 +41,7 @@
 - **Depends**: T-006-03
 
 ### T-006-05 - Implement the MT5 read-only adapter
+- **Status**: done 2026-12-07
 - **Goal**: Connect/login, account info, positions, history, specs and quotes via the chosen bridge.
 - **Files**: `packages/brokers/src/smart_brokers/mt5/{client,gateway,mapping}.py`.
 - **Acceptance**: recorded fixture calls map correctly; timeouts/reconnect are typed.
@@ -48,13 +49,24 @@
 - **Requirements**: FR-013, FR-020, FR-021, TP-6
 - **Depends**: T-006-01, T-006-02
 
+### T-006-06a - Add the private Wine bridge transport
+- **Goal**: Implement `Mt5Client` over a per-terminal JSON-lines RPC channel so the Linux
+  worker can use the in-Wine adapter without importing `MetaTrader5` locally.
+- **Files**: `packages/brokers/src/smart_brokers/mt5/bridge.py`,
+  `apps/worker/src/smart_worker/terminals/bridge.py`.
+- **Acceptance**: account/positions/history/spec/quote round-trip against a fake bridge; timeouts
+  and disconnects are typed; the password never appears in argv or logs.
+- **Test**: `tests/integration/test_bridge_transport.py`
+- **Requirements**: TP-5, TP-8
+- **Depends**: T-006-05
+
 ### T-006-06 - Build the TerminalSupervisor and capacity guard
 - **Goal**: Start/stop/health/restart/idle-stop terminals and enforce `MAX_ACTIVE_TERMINALS`.
 - **Files**: `apps/worker/src/smart_worker/terminals/*`.
 - **Acceptance**: crash -> restart with backoff; capacity refusal is friendly; utilization exposed.
 - **Test**: `tests/integration/test_terminal_supervisor.py`
 - **Requirements**: FR-013, TP-2, TP-3, TP-4
-- **Depends**: T-006-05
+- **Depends**: T-006-06a
 
 ### T-006-07 - Add the account wizard and validation API
 - **Goal**: Broker -> credentials -> verify wizard; validate before save; friendly errors.
