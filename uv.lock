@@ -1457,6 +1457,7 @@ dependencies = [
     { name = "smart-brokers" },
     { name = "smart-core" },
     { name = "smart-marketdata" },
+    { name = "smart-risk" },
     { name = "smart-worker" },
     { name = "sqlalchemy", extra = ["asyncio"] },
     { name = "uvicorn", extra = ["standard"] },
@@ -1474,6 +1475,7 @@ requires-dist = [
     { name = "smart-brokers", editable = "packages/brokers" },
     { name = "smart-core", editable = "packages/core" },
     { name = "smart-marketdata", editable = "packages/marketdata" },
+    { name = "smart-risk", editable = "packages/risk" },
     { name = "smart-worker", editable = "apps/worker" },
     { name = "sqlalchemy", extras = ["asyncio"], specifier = ">=2.0.36" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.32" },
@@ -1602,6 +1604,7 @@ dependencies = [
     { name = "smart-core" },
     { name = "smart-engine" },
     { name = "smart-marketdata" },
+    { name = "smart-risk" },
     { name = "smart-strategy-sdk" },
     { name = "sqlalchemy" },
 ]
@@ -1615,6 +1618,7 @@ requires-dist = [
     { name = "smart-core", editable = "packages/core" },
     { name = "smart-engine", editable = "packages/engine" },
     { name = "smart-marketdata", editable = "packages/marketdata" },
+    { name = "smart-risk", editable = "packages/risk" },
     { name = "smart-strategy-sdk", editable = "packages/strategy_sdk" },
     { name = "sqlalchemy", specifier = ">=2.0.36" },
 ]

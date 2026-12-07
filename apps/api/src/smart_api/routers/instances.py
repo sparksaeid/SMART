@@ -30,7 +30,10 @@ from smart_api.schemas.instance import (
     InstanceStateResponse,
     LiveChecklistRequest,
     LiveEligibilityResponse,
+    RiskDecisionListResponse,
+    RiskDecisionResponse,
 )
+from smart_api.services import risk as risk_service
 from smart_api.services.live_eligibility import CHECKLIST, CHECKLIST_VERSION, evaluate
 from smart_api.services.paper import list_events, transition
 from smart_api.services.strategy_params import merge_and_validate
@@ -348,3 +351,62 @@ async def accept_live_checklist(
         risk_accepted=await _risk_accepted(session, user.id),
         min_days=int(settings.min_paper_days),
     )
+
+
+@router.get("/{instance_id}/risk-decisions", response_model=RiskDecisionListResponse)
+async def risk_decisions(
+    instance_id: UUID,
+    user: Annotated[User, Depends(get_current_user)],
+    session: Annotated[AsyncSession, Depends(get_session)],
+    language: Literal["fa", "en"] | None = None,
+    limit: Annotated[int, Query(ge=1, le=200)] = 50,
+) -> RiskDecisionListResponse:
+    exists = await session.scalar(
+        select(StrategyInstance.id).where(
+            StrategyInstance.id == instance_id,
+            StrategyInstance.user_id == user.id,
+        )
+    )
+    if exists is None:
+        raise AppError(ErrorCode.NOT_FOUND, "Instance not found", status_code=404)
+    selected: Literal["fa", "en"] = language or cast(
+        Literal["fa", "en"], user.language if user.language in {"fa", "en"} else "en"
+    )
+    rows = await risk_service.list_decisions(
+        session,
+        user,
+        instance_id,
+        language=selected,
+        limit=limit,
+    )
+    return RiskDecisionListResponse(
+        items=[
+            RiskDecisionResponse(
+                id=record.id,
+                action=record.action,
+                reason=record.reason,
+                message=message,
+                quantity=record.quantity,
+                risk_pct=record.risk_pct,
+                risk_amount=record.risk_amount,
+                payload=record.payload,
+                created_at=record.created_at,
+            )
+            for record, message in rows
+        ]
+    )
+
+
+@router.post("/{instance_id}/resume", response_model=InstanceStateResponse)
+async def resume_instance(
+    instance_id: UUID,
+    user: Annotated[User, Depends(get_current_user)],
+    session: Annotated[AsyncSession, Depends(get_session)],
+) -> InstanceStateResponse:
+    try:
+        instance = await risk_service.resume(session, user, instance_id)
+    except LookupError as exc:
+        raise AppError(ErrorCode.NOT_FOUND, "Instance not found", status_code=404) from exc
+    except risk_service.RiskResumeError as exc:
+        raise AppError(ErrorCode.CONFLICT, "Instance is not risk-paused", status_code=409) from exc
+    return _state(instance)

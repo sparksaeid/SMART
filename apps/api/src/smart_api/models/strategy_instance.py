@@ -95,5 +95,7 @@ class StrategyInstance(UUIDPrimaryKeyMixin, TenantScopedMixin, TimestampMixin, B
     paper_run_since: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     live_checklist_version: Mapped[str | None] = mapped_column(String(16))
     live_checklist_accepted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    risk_paused_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    risk_pause_reason: Mapped[str | None] = mapped_column(String(32))
 
     strategy_version: Mapped[StrategyVersion] = relationship()

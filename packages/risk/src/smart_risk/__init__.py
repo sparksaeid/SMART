@@ -3,6 +3,7 @@
 __version__ = "1.0.0"
 
 from smart_risk.guard import RiskDecision, RiskGuard, RiskState
+from smart_risk.limits import RiskAction, RiskReason
 from smart_risk.presets import AGGRESSIVE, PRESETS, SAFE, STANDARD, apply_preset, preset
 from smart_risk.profile import (
     ClampedField,
@@ -14,6 +15,7 @@ from smart_risk.profile import (
     RiskProfileError,
     SizingMode,
 )
+from smart_risk.reasons import risk_message
 
 __all__ = [
     "AGGRESSIVE",
@@ -24,13 +26,16 @@ __all__ = [
     "ClampedField",
     "Direction",
     "LossAction",
+    "RiskAction",
     "RiskCaps",
     "RiskDecision",
     "RiskGuard",
     "RiskProfile",
     "RiskProfileError",
+    "RiskReason",
     "RiskState",
     "SizingMode",
     "apply_preset",
     "preset",
+    "risk_message",
 ]
