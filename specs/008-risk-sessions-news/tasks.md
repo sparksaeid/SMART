@@ -32,6 +32,7 @@
 - **Depends**: T-008-02
 
 ### T-008-04 - Implement sessions and DST-safe gates
+- **Status**: done 2026-12-08
 - **Goal**: Window config, UTC conversion, midnight splitting and block/close semantics.
 - **Files**: `packages/engine/src/smart_engine/sessions.py`.
 - **Acceptance**: DST transition fixtures pass; presets and Friday/Sunday toggles work.
