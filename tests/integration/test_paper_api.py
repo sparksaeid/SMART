@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import os
 from datetime import UTC, datetime
+from decimal import Decimal
 from typing import Any
 from uuid import uuid4
 
@@ -15,10 +16,12 @@ from fastapi.testclient import TestClient
 from pydantic_settings import SettingsConfigDict
 from smart_api.auth.jwt import create_access_token
 from smart_api.main import create_app
+from smart_api.models.consent import Consent
 from smart_api.models.strategy import Strategy, StrategyVersion
+from smart_api.models.strategy_instance import StrategyInstance
 from smart_api.models.user import User
 from smart_core.config import Settings
-from sqlalchemy import text
+from sqlalchemy import select, text
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 from sqlalchemy.pool import NullPool
 
@@ -215,5 +218,79 @@ def test_stopped_instance_cannot_pause_and_events_stay_private() -> None:
             )
             events = client.get(f"/api/v1/instances/{instance_id}/events", headers=auth(token))
             assert events.json()["items"] == []
+    finally:
+        asyncio.run(delete_users(url))
+
+
+async def grant_eligibility(url: str, instance_id: str) -> None:
+    engine = create_async_engine(url, poolclass=NullPool)
+    factory = async_sessionmaker(engine, expire_on_commit=False)
+    try:
+        async with factory() as session:
+            user = await session.scalar(select(User).where(User.telegram_id == USER_A))
+            instance = await session.get(StrategyInstance, instance_id)
+            assert user is not None and instance is not None
+            instance.paper_run_seconds = Decimal("691200")
+            session.add(
+                Consent(
+                    user_id=user.id,
+                    kind="risk_disclosure",
+                    version="1.0",
+                    text_hash="a" * 64,
+                    language="en",
+                )
+            )
+            await session.commit()
+    finally:
+        await engine.dispose()
+
+
+def test_live_eligibility_requires_days_checklist_and_risk() -> None:
+    url = os.environ.get("SMART_DATABASE_URL")
+    if not url:
+        pytest.skip("SMART_DATABASE_URL is not set; start compose Postgres and export it")
+    key, token, other = prepare(url)
+
+    try:
+        with TestClient(create_app(settings(url))) as client:
+            created = client.post("/api/v1/instances", json=payload(key), headers=auth(token))
+            instance_id = created.json()["id"]
+            path = f"/api/v1/instances/{instance_id}/live-eligibility"
+
+            fresh = client.get(path, headers=auth(token))
+            assert fresh.status_code == 200
+            assert fresh.json()["eligible"] is False
+            assert fresh.json()["remaining_days"] == 7
+            assert fresh.json()["missing_items"] == [
+                "paper_days",
+                "checklist",
+                "risk_disclosure",
+            ]
+
+            outdated = client.post(
+                f"/api/v1/instances/{instance_id}/live-checklist",
+                json={"version": "0", "accepted": True},
+                headers=auth(token),
+            )
+            assert outdated.status_code == 409
+
+            accepted = client.post(
+                f"/api/v1/instances/{instance_id}/live-checklist",
+                json={"version": "1", "accepted": True},
+                headers=auth(token),
+            )
+            assert accepted.status_code == 200
+            assert accepted.json()["checklist_accepted"] is True
+            assert accepted.json()["missing_items"] == ["paper_days", "risk_disclosure"]
+
+            asyncio.run(grant_eligibility(url, instance_id))
+            eligible = client.get(path, headers=auth(token))
+            assert eligible.json()["eligible"] is True
+            assert eligible.json()["paper_days"] == 8
+            assert eligible.json()["missing_items"] == []
+            assert len(eligible.json()["checklist"]) == 4
+
+            foreign = client.get(path, headers=auth(other))
+            assert foreign.status_code == 404
     finally:
         asyncio.run(delete_users(url))

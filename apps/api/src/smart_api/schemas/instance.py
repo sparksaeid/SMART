@@ -63,5 +63,31 @@ class InstanceEventListResponse(BaseModel):
     items: list[InstanceEventResponse]
 
 
+class ChecklistItem(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    key: str
+    en: str
+    fa: str
+
+
+class LiveEligibilityResponse(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    eligible: bool
+    paper_days: float
+    remaining_days: float
+    missing_items: list[str]
+    checklist_version: str
+    checklist_accepted: bool
+    risk_disclosure_accepted: bool
+    checklist: list[ChecklistItem]
+
+
+class LiveChecklistRequest(BaseModel):
+    version: str = Field(min_length=1, max_length=16)
+    accepted: bool
+
+
 class InstanceListResponse(BaseModel):
     items: list[InstanceResponse]

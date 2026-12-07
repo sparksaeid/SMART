@@ -77,6 +77,7 @@
 - **Depends**: T-007-07, T-001-07
 
 ### T-007-09 - Implement the live eligibility gate
+- **Status**: done 2026-12-07
 - **Goal**: Running paper days, checklist and risk profile -> eligible/remaining/missing items.
 - **Files**: `apps/api/src/smart_api/services/live_eligibility.py`, `apps/web/src/features/instances/LiveGate.tsx`.
 - **Acceptance**: fresh instance is refused with exact missing items; after the gate it is eligible

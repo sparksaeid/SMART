@@ -806,6 +806,27 @@
     "errorTitle": "Could not load the paper run",
     "errorBody": "Check your connection and try again.",
     "retry": "Try again",
-    "back": "Back"
+    "back": "Back",
+    "gate": {
+      "title": "Live eligibility",
+      "body": "Requirements before live access.",
+      "ready": "Eligible",
+      "notReady": "Not yet",
+      "daysTitle": "Paper running time",
+      "remaining": "{{value}} days remaining",
+      "missing": "Still missing",
+      "items": {
+        "paper_days": "Complete the minimum paper running days.",
+        "checklist": "Accept the live checklist.",
+        "risk_disclosure": "Accept the risk disclosure."
+      },
+      "checklist": "Live checklist",
+      "acknowledge": "I have read and accept the checklist.",
+      "accept": "Accept checklist",
+      "accepted": "Checklist accepted",
+      "eligible": "Eligible for live access",
+      "eligibleBody": "All requirements are met. Live trading is still gated in a later release and was not enabled automatically.",
+      "error": "Could not save the checklist"
+    }
   }
 }

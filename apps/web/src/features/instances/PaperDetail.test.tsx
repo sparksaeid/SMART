@@ -5,7 +5,13 @@ import { MemoryRouter } from "react-router-dom";
 
 import i18n from "../../lib/i18n";
 import { PaperDetail } from "./PaperDetail";
-import type { InstanceDetail, InstanceEventList, InstanceUpdate, PaperClient } from "./types";
+import type {
+  InstanceDetail,
+  InstanceEventList,
+  InstanceUpdate,
+  LiveEligibility,
+  PaperClient,
+} from "./types";
 
 const DETAIL: InstanceDetail = {
   id: "instance-1",
@@ -94,6 +100,24 @@ class FakeSocket {
   }
 }
 
+const ELIGIBILITY: LiveEligibility = {
+  eligible: false,
+  paper_days: 2.5,
+  remaining_days: 4.5,
+  missing_items: ["paper_days", "checklist"],
+  checklist_version: "1",
+  checklist_accepted: false,
+  risk_disclosure_accepted: true,
+  checklist: [
+    {
+      key: "loss",
+      en: "Trading can lose the account.",
+      fa: "معامله می‌تواند حساب را از بین ببرد.",
+    },
+    { key: "small", en: "Start small.", fa: "کوچک شروع کنید." },
+  ],
+};
+
 function makeClient(overrides: Partial<PaperClient> = {}): PaperClient {
   return {
     get: vi.fn(async () => DETAIL),
@@ -106,6 +130,12 @@ function makeClient(overrides: Partial<PaperClient> = {}): PaperClient {
       paper_status: "stopped" as const,
       virtual_balance: DETAIL.virtual_balance,
       paper_started_at: DETAIL.paper_started_at,
+    })),
+    eligibility: vi.fn(async () => ELIGIBILITY),
+    acceptChecklist: vi.fn(async () => ({
+      ...ELIGIBILITY,
+      checklist_accepted: true,
+      missing_items: ["paper_days"],
     })),
     ...overrides,
   };
@@ -166,6 +196,25 @@ describe("PaperDetail", () => {
     expect(screen.getByText("PAPER")).toBeInTheDocument();
     expect(screen.getByText("در حال اجرا")).toBeInTheDocument();
     expect(screen.getByText("حساب آزمایشی")).toBeInTheDocument();
+  });
+
+  it("accepts the live checklist and shows the remaining gate", async () => {
+    const user = userEvent.setup();
+    const client = makeClient();
+    renderScreen(client);
+    await screen.findByText("Smart EURUSD");
+
+    expect(screen.getByText("Live eligibility")).toBeInTheDocument();
+    expect(screen.getByText("4.5 days remaining")).toBeInTheDocument();
+    expect(screen.getByText("Accept the live checklist.")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("checkbox"));
+    await user.click(screen.getByRole("button", { name: "Accept checklist" }));
+
+    await waitFor(() =>
+      expect(client.acceptChecklist).toHaveBeenCalledWith("token", "instance-1", "1"),
+    );
+    expect(await screen.findByText("Checklist accepted")).toBeInTheDocument();
   });
 
   it("shows a retryable error", async () => {
