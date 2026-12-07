@@ -50,6 +50,7 @@
 - **Depends**: T-007-03
 
 ### T-007-06 - Add paper control and events API
+- **Status**: done 2026-12-07
 - **Goal**: Start/pause/stop, instance detail and human-readable event log.
 - **Files**: `apps/api/src/smart_api/routers/instances.py`, `apps/api/src/smart_api/services/paper.py`.
 - **Acceptance**: another user gets 404; events localize at read time; transitions are idempotent.

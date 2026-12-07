@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime
+from decimal import Decimal
 from typing import Any
 from uuid import UUID
 
@@ -29,7 +30,37 @@ class InstanceResponse(BaseModel):
     symbols: list[str]
     timeframe: str
     status: str
+    mode: str
+    paper_status: str
+    virtual_balance: Decimal
+    paper_started_at: datetime | None
     created_at: datetime
+
+
+class InstanceStateResponse(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    id: UUID
+    name: str
+    status: str
+    mode: str
+    paper_status: str
+    virtual_balance: Decimal
+    paper_started_at: datetime | None
+
+
+class InstanceEventResponse(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    id: UUID
+    type: str
+    message: str
+    payload: dict[str, Any]
+    created_at: datetime
+
+
+class InstanceEventListResponse(BaseModel):
+    items: list[InstanceEventResponse]
 
 
 class InstanceListResponse(BaseModel):
