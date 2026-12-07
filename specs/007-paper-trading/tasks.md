@@ -23,6 +23,7 @@
 - **Depends**: T-007-01
 
 ### T-007-03 - Consume live quotes with a simulated clock
+- **Status**: done 2026-12-07
 - **Goal**: Quote stream -> LiveClock -> strategy -> simulated execution; no broker orders.
 - **Files**: `apps/worker/src/smart_worker/paper/runner.py`.
 - **Acceptance**: fixture quotes produce expected trades; the trade gateway is never constructed.

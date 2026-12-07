@@ -49,14 +49,14 @@ class SimulationResult:
 
 
 class Simulator:
-    """Single-symbol deterministic event loop for P2."""
+    """Single-symbol deterministic event loop for P2 and incremental paper/live use."""
 
     def __init__(
         self,
         *,
         spec: SymbolSpec,
         strategy: Strategy,
-        candles: Sequence[Candle],
+        candles: Sequence[Candle] | None = None,
         initial_balance: Decimal | int | str = Decimal("1000"),
         spread: Decimal | int | str = ZERO,
         slippage: Decimal | int | str = ZERO,
@@ -66,12 +66,12 @@ class Simulator:
     ) -> None:
         self.spec = spec
         self.strategy = strategy
-        self.candles = tuple(candles)
-        if not self.candles:
+        self.candles = tuple(candles or ())
+        if candles is not None and not self.candles:
             raise ValueError("simulator requires at least one candle")
         self.spread = decimal_value(spread, field="spread")
         self.slippage = decimal_value(slippage, field="slippage")
-        self.clock = SimClock(self.candles[0].open_time)
+        self.clock: SimClock | None = SimClock(self.candles[0].open_time) if self.candles else None
         self.events = EventStream()
         self.portfolio = Portfolio(
             {spec.symbol: spec},
@@ -81,9 +81,16 @@ class Simulator:
         self.execution: ExecutionModel = execution or SimulatedExecution(spec)
         self.risk: RiskApprover = risk or AllowAllRisk()
         self.view = MarketDataView.from_candles(self.candles)
+        self._history = list(self.candles)
         self._orders: list[OrderLifecycle] = []
         self._order_counter = 0
         self._on_bar = on_bar
+
+    @property
+    def now(self) -> datetime:
+        if self.clock is None:
+            raise RuntimeError("simulator has no active clock")
+        return self.clock.now
 
     def _new_order(self, intent: Open, at: datetime) -> OrderLifecycle:
         self._order_counter += 1
@@ -107,17 +114,17 @@ class Simulator:
         )
 
     def _execute(self, intent: Open, candle: Candle) -> None:
-        lifecycle = self._new_order(intent, self.clock.now)
-        lifecycle = lifecycle.transition(OrderStatus.RISK_CHECKED, at=self.clock.now)
-        lifecycle = lifecycle.transition(OrderStatus.SUBMITTED, at=self.clock.now)
+        lifecycle = self._new_order(intent, self.now)
+        lifecycle = lifecycle.transition(OrderStatus.RISK_CHECKED, at=self.now)
+        lifecycle = lifecycle.transition(OrderStatus.SUBMITTED, at=self.now)
 
         if not self.risk.approve(intent, self._context(candle)):
             lifecycle = lifecycle.transition(
                 OrderStatus.REJECTED,
-                at=self.clock.now,
+                at=self.now,
                 reason="risk_rejected",
             )
-            self._order_event(lifecycle, self.clock.now, "rejected")
+            self._order_event(lifecycle, self.now, "rejected")
             self._orders.append(lifecycle)
             return
 
@@ -149,10 +156,10 @@ class Simulator:
         reason = result.reason if isinstance(result, (Rejected, Unknown)) else "rejected"
         lifecycle = lifecycle.transition(
             OrderStatus.REJECTED,
-            at=self.clock.now,
+            at=self.now,
             reason=reason,
         )
-        self._order_event(lifecycle, self.clock.now, "rejected")
+        self._order_event(lifecycle, self.now, "rejected")
         self._orders.append(lifecycle)
 
     def _close(self, intent: Close, candle: Candle) -> None:
@@ -225,7 +232,7 @@ class Simulator:
             return
         self.events.emit(
             EventType.ORDER,
-            at=self.clock.now,
+            at=self.now,
             payload={
                 "client_order_id": f"modify-{updated.position_id}",
                 "symbol": updated.symbol,
@@ -240,55 +247,75 @@ class Simulator:
             view=self.view,
             symbol=self.spec.symbol,
             timeframe=candle.timeframe,
-            now=self.clock.now,
+            now=self.now,
             account=self.portfolio.snapshot(
                 {self.spec.symbol: candle.close},
-                at=self.clock.now,
+                at=self.now,
             ),
             position=self.portfolio.position(self.spec.symbol),
             symbol_spec=self.spec,
         )
 
-    def run(self) -> SimulationResult:
-        for candle in self.candles:
-            self.clock.advance_to(candle.close_time)
-            self._resolve_exit(candle)
-            context = self._context(candle)
-            intents = self.strategy.on_bar(context)
-            if not intents:
-                self.events.emit(
-                    EventType.SIGNAL,
-                    at=self.clock.now,
-                    payload={"intent": "Nothing"},
-                )
-            for intent in intents:
-                self.events.emit(
-                    EventType.SIGNAL,
-                    at=self.clock.now,
-                    payload={"intent": type(intent).__name__},
-                )
-                if isinstance(intent, Open):
-                    self._execute(intent, candle)
-                elif isinstance(intent, Close):
-                    self._close(intent, candle)
-                elif isinstance(intent, ModifyPosition):
-                    self._modify_position(intent, candle)
-                elif isinstance(intent, (Modify, Nothing)):
-                    continue
+    def step(self, candle: Candle) -> AccountSnapshot:
+        """Process one closed candle and return the account snapshot after it."""
+        if candle.symbol != self.spec.symbol:
+            raise ValueError(f"candle symbol {candle.symbol} does not match {self.spec.symbol}")
+        self._history.append(candle)
+        self.view = MarketDataView.from_candles(self._history)
+        return self._process(candle)
 
-            if self._on_bar is not None:
-                snapshot = self.portfolio.snapshot(
-                    {self.spec.symbol: candle.close},
-                    at=self.clock.now,
-                )
-                self._on_bar(snapshot, self.clock.now)
-
+    def result(self) -> SimulationResult:
+        if not self._history:
+            raise ValueError("simulator has not processed any candle")
         final = self.portfolio.snapshot(
-            {self.spec.symbol: self.candles[-1].close},
-            at=self.clock.now,
+            {self.spec.symbol: self._history[-1].close},
+            at=self.now,
         )
         return SimulationResult(
             events=self.events.events,
             final=final,
             orders=tuple(self._orders),
         )
+
+    def run(self) -> SimulationResult:
+        if not self.candles:
+            raise ValueError("simulator requires at least one candle")
+        for candle in self.candles:
+            self._process(candle)
+        return self.result()
+
+    def _process(self, candle: Candle) -> AccountSnapshot:
+        if self.clock is None:
+            self.clock = SimClock(candle.open_time)
+        self.clock.advance_to(candle.close_time)
+        self._resolve_exit(candle)
+        context = self._context(candle)
+        intents = self.strategy.on_bar(context)
+        if not intents:
+            self.events.emit(
+                EventType.SIGNAL,
+                at=self.now,
+                payload={"intent": "Nothing"},
+            )
+        for intent in intents:
+            self.events.emit(
+                EventType.SIGNAL,
+                at=self.now,
+                payload={"intent": type(intent).__name__},
+            )
+            if isinstance(intent, Open):
+                self._execute(intent, candle)
+            elif isinstance(intent, Close):
+                self._close(intent, candle)
+            elif isinstance(intent, ModifyPosition):
+                self._modify_position(intent, candle)
+            elif isinstance(intent, (Modify, Nothing)):
+                continue
+
+        snapshot = self.portfolio.snapshot(
+            {self.spec.symbol: candle.close},
+            at=self.now,
+        )
+        if self._on_bar is not None:
+            self._on_bar(snapshot, self.now)
+        return snapshot
