@@ -51,6 +51,7 @@ export function PaperDetail({ client, token, instanceId }: PaperDetailProps) {
   const [eligibility, setEligibility] = useState<LiveEligibility | null>(null);
   const [gateBusy, setGateBusy] = useState(false);
   const [gateError, setGateError] = useState(false);
+  const [override, setOverride] = useState<{ status: PaperStatus; at: string } | null>(null);
   const [reload, setReload] = useState(0);
   const stream = useInstanceStream(token, instanceId);
 
@@ -95,7 +96,11 @@ export function PaperDetail({ client, token, instanceId }: PaperDetailProps) {
   }
 
   const update = stream.update;
-  const status = update?.paper_status ?? detail.paper_status;
+  const streamStatus = update?.paper_status ?? detail.paper_status;
+  const status =
+    override !== null && (update === null || update.as_of < override.at)
+      ? override.status
+      : streamStatus;
   const equity = update?.equity ?? detail.virtual_balance;
   const balance = update?.balance ?? detail.virtual_balance;
   const positions = update?.positions ?? [];
@@ -103,6 +108,7 @@ export function PaperDetail({ client, token, instanceId }: PaperDetailProps) {
   const money = (value: string) => formatNumber(Number(value), language);
 
   const changed = (next: InstanceState) => {
+    setOverride({ status: next.paper_status, at: new Date().toISOString() });
     setDetail((current) =>
       current === null
         ? current
