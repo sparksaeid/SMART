@@ -111,12 +111,24 @@
 - **Depends**: T-006-06, T-006-08
 
 ### T-006-10 - Stream positions and equity
+- **Status**: done 2026-12-07
 - **Goal**: `account:{id}` WS channel with live P/L, heartbeat and reconnect.
 - **Files**: `apps/api/src/smart_api/ws/account.py`, `apps/web/src/features/positions/usePositions.ts`.
 - **Acceptance**: updates < 1 s locally; foreign user rejected; reconnect resumes.
 - **Test**: `tests/integration/test_ws_account.py`
 - **Requirements**: FR-020, NFR-002, NFR-005
 - **Depends**: T-006-06
+
+### T-006-10b - Wire the account stream to a persistent terminal
+- **Goal**: Keep one terminal/gateway per monitored account, feed `AccountStreamProvider`, restart
+  on terminal loss and stop it on delete.
+- **Files**: `apps/api/src/smart_api/services/account_stream.py`,
+  `apps/worker/src/smart_worker/terminals/*`.
+- **Acceptance**: positions/equity update in < 1 s from a demo terminal; a terminal restart resumes
+  the stream; delete stops the process.
+- **Test**: `tests/integration/test_account_stream_wiring.py` plus a VPS demo check.
+- **Requirements**: FR-020, NFR-002, NFR-005, TP-3
+- **Depends**: T-006-07b, T-006-10
 
 ### T-006-11 - Build history filters and CSV export
 - **Goal**: Date/symbol/side/result/source filters, infinite scroll and export.

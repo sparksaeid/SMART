@@ -133,6 +133,15 @@ Behavior notes:
   yet (T-006-10); when they are, the same account id will stop the process before the rows go away.
   The default no-op is explicit, not a claim that a live process was stopped.
 
+## T-006-10 and later position screens
+
+Status: T-006-10 done 2026-12-07
+Files: `apps/api/src/smart_api/ws/account.py`,
+`apps/api/src/smart_api/services/account_stream.py`,
+`apps/web/src/features/positions/usePositions.ts`.
+
+Evidence: see `docs/verification/p6-positions.md` for the WebSocket, hook and tests.
+
 ## Remaining account work
 
 - T-006-07b: supervisor-backed validation against a real Aron demo.
