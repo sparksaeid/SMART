@@ -1,6 +1,6 @@
 /** Account detail with the latest broker snapshot. */
 
-import { ArrowLeft, RefreshCw, Trash2, Wallet } from "lucide-react";
+import { ArrowLeft, History, RefreshCw, Trash2, Wallet } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
@@ -163,6 +163,15 @@ export function AccountDetail({ client, token, accountId }: AccountDetailProps) 
           onClick={() => setReload((value) => value + 1)}
         >
           {t("accounts.refresh")}
+        </Button>
+        <Button
+          className="mt-2"
+          fullWidth
+          variant="ghost"
+          leadingIcon={<History size={16} aria-hidden />}
+          onClick={() => navigate(`/accounts/${accountId}/history`)}
+        >
+          {t("accounts.history")}
         </Button>
         <Button
           className="mt-2"

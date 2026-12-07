@@ -277,6 +277,7 @@
     "doneTitle": "Account connected",
     "doneBody": "Your account is ready. Open Positions to see it live.",
     "viewPositions": "View positions",
+    "history": "History",
     "addAnother": "Add another account",
     "listTitle": "Accounts",
     "listSubtitle": "Connected MT5 accounts and their last sync.",
@@ -332,6 +333,45 @@
       "genericTitle": "Connection failed",
       "genericBody": "Check the details and try again."
     }
+  },
+  "history": {
+    "title": "Trade history",
+    "subtitle": "Filter closed deals and export the exact rows.",
+    "start": "From",
+    "end": "To",
+    "symbol": "Symbol",
+    "symbolPlaceholder": "EURUSD",
+    "sideLabel": "Side",
+    "resultLabel": "Result",
+    "sourceLabel": "Source",
+    "all": "All",
+    "side": {
+      "buy": "Buy",
+      "sell": "Sell"
+    },
+    "result": {
+      "win": "Win",
+      "loss": "Loss",
+      "breakeven": "Break-even"
+    },
+    "source": {
+      "smart": "Smart",
+      "manual": "Manual",
+      "unknown": "Unknown"
+    },
+    "apply": "Apply filters",
+    "export": "Export CSV",
+    "exporting": "Exporting...",
+    "exportErrorTitle": "Export failed",
+    "exportErrorBody": "Check your connection and try again.",
+    "loading": "Loading history",
+    "errorTitle": "Could not load history",
+    "errorBody": "Check your connection and try again.",
+    "retry": "Try again",
+    "emptyTitle": "No deals in this range",
+    "emptyBody": "Change the filters or close a trade.",
+    "loadMore": "Load more",
+    "loadingMore": "Loading..."
   },
   "shell": {
     "navigation": "Primary navigation",

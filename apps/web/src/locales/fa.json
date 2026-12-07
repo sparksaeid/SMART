@@ -277,6 +277,7 @@
     "doneTitle": "حساب متصل شد",
     "doneBody": "حساب شما آماده است. برای مشاهده زنده، پوزیشن‌ها را باز کنید.",
     "viewPositions": "مشاهده پوزیشن‌ها",
+    "history": "تاریخچه",
     "addAnother": "افزودن حساب دیگر",
     "listTitle": "حساب‌ها",
     "listSubtitle": "حساب‌های MT5 متصل و آخرین همگام‌سازی.",
@@ -332,6 +333,45 @@
       "genericTitle": "اتصال ناموفق",
       "genericBody": "اطلاعات را بررسی کنید و دوباره تلاش کنید."
     }
+  },
+  "history": {
+    "title": "تاریخچه معاملات",
+    "subtitle": "معاملات بسته‌شده را فیلتر و ردیف‌های دقیق را خروجی بگیرید.",
+    "start": "از",
+    "end": "تا",
+    "symbol": "نماد",
+    "symbolPlaceholder": "EURUSD",
+    "sideLabel": "جهت",
+    "resultLabel": "نتیجه",
+    "sourceLabel": "منبع",
+    "all": "همه",
+    "side": {
+      "buy": "خرید",
+      "sell": "فروش"
+    },
+    "result": {
+      "win": "برد",
+      "loss": "باخت",
+      "breakeven": "سربه‌سر"
+    },
+    "source": {
+      "smart": "Smart",
+      "manual": "دستی",
+      "unknown": "نامشخص"
+    },
+    "apply": "اعمال فیلترها",
+    "export": "خروجی CSV",
+    "exporting": "در حال خروجی...",
+    "exportErrorTitle": "خروجی ناموفق بود",
+    "exportErrorBody": "اتصال را بررسی کنید و دوباره تلاش کنید.",
+    "loading": "در حال بارگذاری تاریخچه",
+    "errorTitle": "بارگذاری تاریخچه ناموفق بود",
+    "errorBody": "اتصال را بررسی کنید و دوباره تلاش کنید.",
+    "retry": "تلاش دوباره",
+    "emptyTitle": "معامله‌ای در این بازه نیست",
+    "emptyBody": "فیلترها را تغییر دهید یا یک معامله را ببندید.",
+    "loadMore": "بیشتر",
+    "loadingMore": "در حال بارگذاری..."
   },
   "shell": {
     "navigation": "ناوبری اصلی",
