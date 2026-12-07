@@ -133,10 +133,10 @@ async def list_events(
             .limit(limit)
         )
     ).all()
-    return [(event, _message(event, language)) for event in rows]
+    return [(event, event_message(event, language)) for event in rows]
 
 
-def _message(event: PaperEvent, language: Language) -> str:
+def event_message(event: PaperEvent, language: Language) -> str:
     copy = _EVENTS.get(event.type, _EVENTS["decision"])
     message = copy[language]
     symbol = (event.payload or {}).get("symbol")

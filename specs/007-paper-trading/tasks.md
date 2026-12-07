@@ -59,6 +59,7 @@
 - **Depends**: T-007-04, T-007-05
 
 ### T-007-07 - Stream paper instance updates
+- **Status**: done 2026-12-07
 - **Goal**: `instance:{id}` WS channel for status, positions, equity and decisions.
 - **Files**: `apps/api/src/smart_api/ws/instance.py`.
 - **Acceptance**: updates < 1 s; reconnect resumes; foreign user rejected.
