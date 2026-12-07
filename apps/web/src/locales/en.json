@@ -458,7 +458,9 @@
       "settings": "Settings",
       "settingsHint": "Language, theme and notifications",
       "help": "Help",
-      "helpHint": "FAQ and glossary"
+      "helpHint": "FAQ and glossary",
+      "risk": "Risk profile",
+      "riskHint": "Limits, sizing and protection."
     }
   },
   "strategies": {
@@ -873,5 +875,67 @@
       "sun": "Sun"
     },
     "noWindows": "No windows for this day."
+  },
+  "risk": {
+    "title": "Risk profile",
+    "subtitle": "Limits that every strategy must pass before execution.",
+    "formTitle": "Your limits",
+    "formBody": "Platform caps are applied on save and explained below.",
+    "preset": "Preset",
+    "presets": {
+      "safe": "Safe",
+      "standard": "Standard",
+      "aggressive": "Aggressive"
+    },
+    "sizingModes": {
+      "risk_percent": "Risk %",
+      "fixed_lots": "Fixed lots",
+      "fixed_money": "Fixed money"
+    },
+    "lossActions": {
+      "pause": "Pause",
+      "pause_day": "Pause for the day",
+      "stop": "Stop"
+    },
+    "directions": {
+      "both": "Both",
+      "long": "Long",
+      "short": "Short"
+    },
+    "fields": {
+      "sizingMode": "Sizing mode",
+      "sizingValue": "Sizing value",
+      "maxRisk": "Max risk per trade (%)",
+      "maxTotalRisk": "Max total open risk (%)",
+      "maxPositions": "Max open positions",
+      "maxPerSymbol": "Max per symbol",
+      "maxLots": "Max lots",
+      "dailyLoss": "Daily loss limit (%)",
+      "weeklyLoss": "Weekly loss limit (%)",
+      "lossAction": "Loss action",
+      "drawdown": "Max drawdown (%)",
+      "tradesPerDay": "Max trades per day",
+      "consecutive": "Max consecutive losses",
+      "spread": "Max spread (pips)",
+      "slippage": "Max slippage (pips)",
+      "freeMargin": "Min free margin (%)",
+      "marginLevel": "Margin level floor (%)",
+      "direction": "Allowed direction",
+      "requireStop": "Require a stop loss",
+      "minStop": "Min stop loss (pips)",
+      "maxStop": "Max stop loss (pips)",
+      "profitLock": "Profit lock",
+      "fridayFlat": "Avoid Friday late",
+      "fridayTime": "Friday close time",
+      "weekendFlat": "Avoid weekend exposure",
+      "allowedSymbols": "Allowed symbols",
+      "blockedSymbols": "Blocked symbols"
+    },
+    "symbolsHint": "Comma separated; empty means all.",
+    "capTitle": "Platform caps applied",
+    "capBody": "These values are above a hard platform limit and will be saved clamped:",
+    "saved": "Risk profile saved locally",
+    "save": "Save profile",
+    "saving": "Saving…"
   }
 }

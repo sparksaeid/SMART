@@ -77,6 +77,7 @@
 - **Depends**: T-008-07, T-008-04
 
 ### T-008-09 - Build the risk profile form
+- **Status**: done 2026-12-08
 - **Goal**: Flat form, presets, hard-cap explanation and effective values.
 - **Files**: `apps/web/src/features/risk/*`.
 - **Acceptance**: every field renders; clamped values are explained; RTL passes.
