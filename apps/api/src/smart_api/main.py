@@ -30,6 +30,7 @@ from smart_api.routers.data import router as data_router
 from smart_api.routers.history import router as history_router
 from smart_api.routers.instances import router as instances_router
 from smart_api.routers.me import router as me_router
+from smart_api.routers.news import router as news_router
 from smart_api.routers.notifications import router as notifications_router
 from smart_api.routers.settings import router as settings_router
 from smart_api.routers.stats import router as stats_router
@@ -180,6 +181,7 @@ def create_app(
     app.include_router(history_router, prefix="/api/v1")
     app.include_router(instances_router, prefix="/api/v1")
     app.include_router(me_router, prefix="/api/v1")
+    app.include_router(news_router, prefix="/api/v1")
     app.include_router(notifications_router, prefix="/api/v1")
     app.include_router(settings_router, prefix="/api/v1")
     app.include_router(stats_router, prefix="/api/v1")

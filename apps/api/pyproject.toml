@@ -14,6 +14,7 @@ dependencies = [
     "smart-core",
     "smart-brokers",
     "smart-marketdata",
+    "smart-news",
     "smart-risk",
     "smart-worker",
     "sqlalchemy[asyncio]>=2.0.36",
@@ -27,6 +28,7 @@ smartctl = "smart_api.cli.main:main"
 smart-core = { workspace = true }
 smart-brokers = { workspace = true }
 smart-marketdata = { workspace = true }
+smart-news = { workspace = true }
 smart-risk = { workspace = true }
 smart-worker = { workspace = true }
 

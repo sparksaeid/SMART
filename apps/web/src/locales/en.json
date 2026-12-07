@@ -937,5 +937,36 @@
     "saved": "Risk profile saved locally",
     "save": "Save profile",
     "saving": "Saving…"
+  },
+  "news": {
+    "title": "Economic calendar",
+    "subtitle": "High-impact events that can block new entries.",
+    "loading": "Loading the calendar…",
+    "errorTitle": "Could not load the calendar",
+    "errorBody": "Check your connection and try again.",
+    "retry": "Try again",
+    "health": {
+      "stale": "Calendar is stale",
+      "degraded": "Calendar sync failed",
+      "body": "{{count}} events cached. New entries use the last available calendar."
+    },
+    "impactFilter": "Impact",
+    "currencyFilter": "Currency",
+    "all": "All",
+    "impacts": {
+      "all": "All",
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    },
+    "affectsOnly": "Affects my instances",
+    "affectsHint": "Show only currencies used by active instances.",
+    "affects": "Affects me",
+    "nextHigh": "Next high-impact",
+    "noHigh": "No high-impact event this week",
+    "empty": "No events",
+    "emptyBody": "No calendar events match these filters.",
+    "forecast": "F",
+    "previous": "P"
   }
 }
