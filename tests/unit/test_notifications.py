@@ -11,6 +11,7 @@ from smart_api.notifications.policy import (
     effective_types,
 )
 from smart_api.notifications.types import NotificationType
+from smart_bot.notifications import render_paper_notification
 
 
 def preferences(
@@ -140,3 +141,35 @@ def test_invalid_timezone_falls_back_to_utc() -> None:
     )
     assert decision.action == "defer"
     assert decision.deliver_after == datetime(2026, 12, 6, 7, 0, tzinfo=UTC)
+
+
+def test_paper_notification_copy_localizes_positions_and_states() -> None:
+    opened = render_paper_notification(
+        "en",
+        "position_opened",
+        "Smart EURUSD",
+        "https://app",
+        symbol="EURUSD",
+        side="buy",
+        volume="0.10",
+        price="1.1000",
+    )
+    assert "Paper position opened" in opened.text
+    assert "EURUSD" in opened.text
+    assert opened.button_text == "Open instance"
+
+    closed = render_paper_notification(
+        "fa",
+        "position_closed",
+        "Smart EURUSD",
+        "https://app",
+        symbol="EURUSD",
+        price="1.1100",
+        profit="10.00",
+    )
+    assert "پوزیشن آزمایشی بسته شد" in closed.text
+    assert "10.00" in closed.text
+    assert closed.button_text == "باز کردن اجرا"
+
+    stopped = render_paper_notification("fa", "instance_stopped", "Smart", "https://app")
+    assert "پایان یافت" in stopped.text

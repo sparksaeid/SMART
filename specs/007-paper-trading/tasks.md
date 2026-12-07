@@ -87,6 +87,7 @@
 - **Depends**: T-007-06, T-008-09
 
 ### T-007-10 - Add paper notifications and the parity E2E
+- **Status**: done 2026-12-07
 - **Goal**: Position/instance notifications plus the paper replay parity and E2E flow.
 - **Files**: `apps/bot/src/smart_bot/notifications.py`, `apps/web/e2e/paper.spec.ts`.
 - **Acceptance**: notifications respect preferences; parity has zero diffs; the E2E passes.

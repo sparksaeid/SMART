@@ -48,3 +48,62 @@ def render_backtest_notification(
         button_text=copy["button"],
         url=deep_link,
     )
+
+
+@dataclass(frozen=True, slots=True)
+class PaperNotification:
+    text: str
+    button_text: str
+    url: str
+
+
+_PAPER_COPY = {
+    "en": {
+        "position_opened": "Paper position opened\n\n{name}: {side} {volume} {symbol} at {price}.",
+        "position_closed": (
+            "Paper position closed\n\n{name}: {symbol} closed at {price}. Profit {profit}."
+        ),
+        "instance_paused": "Paper run paused\n\n{name} stopped opening new positions.",
+        "instance_stopped": (
+            "Paper run stopped\n\n{name} is stopped and the simulated book is flat."
+        ),
+        "button": "Open instance",
+    },
+    "fa": {
+        "position_opened": "پوزیشن آزمایشی باز شد\n\n{name}: {side} {volume} {symbol} در {price}.",
+        "position_closed": (
+            "پوزیشن آزمایشی بسته شد\n\n{name}: {symbol} در {price} بسته شد. سود {profit}."
+        ),
+        "instance_paused": "اجرای آزمایشی موقتاً متوقف شد\n\n{name} ورود جدید را متوقف کرد.",
+        "instance_stopped": "اجرای آزمایشی پایان یافت\n\n{name} متوقف شد و حساب مجازی بسته است.",
+        "button": "باز کردن اجرا",
+    },
+}
+
+
+def render_paper_notification(
+    language: str,
+    kind: str,
+    name: str,
+    deep_link: str,
+    *,
+    symbol: str = "",
+    side: str = "",
+    volume: str = "",
+    price: str = "",
+    profit: str = "",
+) -> PaperNotification:
+    copy = _PAPER_COPY["fa" if language.lower().startswith("fa") else "en"]
+    template = copy.get(kind, copy["instance_paused"])
+    return PaperNotification(
+        text=template.format(
+            name=name,
+            symbol=symbol,
+            side=side,
+            volume=volume,
+            price=price,
+            profit=profit,
+        ),
+        button_text=copy["button"],
+        url=deep_link,
+    )

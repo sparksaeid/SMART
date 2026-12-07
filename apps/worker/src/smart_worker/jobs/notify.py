@@ -65,6 +65,19 @@ class NotifyResult:
     deliver_after: datetime | None = None
 
 
+def decide_notification(
+    preferences: NotificationPreferences,
+    notification_type: str,
+    now: datetime,
+) -> NotifyResult:
+    """Pure delivery decision shared by paper/backtest notification writers."""
+    if not preferences.types.get(notification_type, True):
+        return NotifyResult("suppressed")
+    if _inside_quiet_hours(preferences, now):
+        return NotifyResult("deferred", _next_quiet_end(preferences, now))
+    return NotifyResult("sent")
+
+
 class BacktestNotifier:
     def __init__(
         self,
@@ -89,11 +102,9 @@ class BacktestNotifier:
         now: datetime,
     ) -> NotifyResult:
         notification_type = "backtest_finished" if status == "done" else "backtest_failed"
-        if not preferences.types.get(notification_type, True):
-            return NotifyResult("suppressed")
-
-        if _inside_quiet_hours(preferences, now):
-            return NotifyResult("deferred", _next_quiet_end(preferences, now))
+        decision = decide_notification(preferences, notification_type, now)
+        if decision.action != "sent":
+            return decision
 
         if not self._log.claim(f"backtest:{run_id}:{status}"):
             return NotifyResult("duplicate")

@@ -16,6 +16,9 @@ from smart_api.audit import write_audit
 from smart_api.models.paper import PaperEvent
 from smart_api.models.strategy_instance import StrategyInstance
 from smart_api.models.user import User
+from smart_api.notifications.service import create_notification
+from smart_api.notifications.types import NotificationType
+from smart_api.repositories.base import TenantContext
 
 Action = Literal["start", "pause", "stop"]
 Language = Literal["fa", "en"]
@@ -106,6 +109,19 @@ async def transition(
         diff={"from": current, "to": target},
         request=request,
     )
+    if action in {"pause", "stop"}:
+        await create_notification(
+            session,
+            TenantContext(user.id),
+            notification_type=(
+                NotificationType.INSTANCE_PAUSED
+                if action == "pause"
+                else NotificationType.INSTANCE_STOPPED
+            ),
+            payload={"instance_id": str(instance.id), "name": instance.name},
+            timezone_name=user.timezone,
+            now=now,
+        )
     await session.commit()
     await session.refresh(instance)
     return instance

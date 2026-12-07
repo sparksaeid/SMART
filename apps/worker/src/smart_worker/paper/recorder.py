@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import json
 import uuid
 from dataclasses import dataclass
 from datetime import datetime
 from decimal import Decimal
+from typing import Any
 from uuid import UUID
 
 from smart_engine.events import Event, EventType
@@ -13,6 +15,7 @@ from smart_engine.types import AccountSnapshot, Side, SymbolSpec
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import Connection, Engine
 
+from smart_worker.jobs.notify import NotificationPreferences, decide_notification
 from smart_worker.jobs.repository import sync_database_url
 from smart_worker.paper.runner import PaperRunResult
 
@@ -128,6 +131,20 @@ class PaperRecorder:
                     "swap": swap,
                 },
             )
+            self._notify(
+                connection,
+                user_id,
+                "position_opened",
+                {
+                    "instance_id": str(instance_id),
+                    "ticket": ticket,
+                    "symbol": spec.symbol,
+                    "side": side.value,
+                    "volume": str(volume),
+                    "price": str(price),
+                },
+                occurred,
+            )
             return 0
 
         if str(open_row["side"]) == side.value:
@@ -158,7 +175,67 @@ class PaperRecorder:
                 "close_ticket": ticket,
             },
         )
+        self._notify(
+            connection,
+            user_id,
+            "position_closed",
+            {
+                "instance_id": str(instance_id),
+                "symbol": spec.symbol,
+                "side": str(open_row["side"]),
+                "volume": str(volume),
+                "price": str(price),
+                "profit": str(profit),
+            },
+            occurred,
+        )
         return 1
+
+    def _notify(
+        self,
+        connection: Connection,
+        user_id: UUID,
+        notification_type: str,
+        payload: dict[str, Any],
+        occurred: datetime,
+    ) -> None:
+        row = (
+            connection.execute(
+                text(
+                    "SELECT us.notification_types, us.quiet_hours_enabled, "
+                    "us.quiet_hours_start, us.quiet_hours_end, u.timezone "
+                    "FROM users u LEFT JOIN user_settings us ON us.user_id = u.id "
+                    "WHERE u.id = :user_id"
+                ),
+                {"user_id": user_id},
+            )
+            .mappings()
+            .first()
+        )
+        preferences = NotificationPreferences(
+            types=dict(row["notification_types"]) if row and row["notification_types"] else {},
+            quiet_hours_enabled=bool(row["quiet_hours_enabled"]) if row else False,
+            quiet_hours_start=row["quiet_hours_start"] if row else None,
+            quiet_hours_end=row["quiet_hours_end"] if row else None,
+            timezone=str(row["timezone"]) if row else "UTC",
+        )
+        decision = decide_notification(preferences, notification_type, occurred)
+        if decision.action == "suppressed":
+            return
+        connection.execute(
+            text(
+                "INSERT INTO notifications (id, user_id, type, payload, deliver_after, "
+                "created_at, updated_at) VALUES (:id, :user_id, :type, "
+                "CAST(:payload AS jsonb), :deliver_after, now(), now())"
+            ),
+            {
+                "id": uuid.uuid4(),
+                "user_id": user_id,
+                "type": notification_type,
+                "payload": json.dumps(payload),
+                "deliver_after": decision.deliver_after,
+            },
+        )
 
     def _equity(
         self,
