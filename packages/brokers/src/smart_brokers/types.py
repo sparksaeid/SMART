@@ -23,6 +23,7 @@ class BrokerSide(StrEnum):
 class DealEntry(StrEnum):
     IN = "in"
     OUT = "out"
+    INOUT = "inout"
 
 
 class DealSource(StrEnum):
