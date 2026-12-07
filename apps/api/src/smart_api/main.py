@@ -33,7 +33,12 @@ from smart_api.routers.notifications import router as notifications_router
 from smart_api.routers.settings import router as settings_router
 from smart_api.routers.strategies import router as strategies_router
 from smart_api.services.backtest_queue import BacktestQueue, LazyArqQueue
-from smart_api.services.broker_accounts import AccountValidator, UnavailableAccountValidator
+from smart_api.services.broker_accounts import (
+    AccountTerminator,
+    AccountValidator,
+    NoopAccountTerminator,
+    UnavailableAccountValidator,
+)
 from smart_api.ws.backtest import router as ws_backtest_router
 from smart_api.ws.hub import ProgressHub, RedisProgressHub
 
@@ -117,6 +122,7 @@ def create_app(
     progress_hub: ProgressHub | None = None,
     backtest_queue: BacktestQueue | None = None,
     account_validator: AccountValidator | None = None,
+    account_terminator: AccountTerminator | None = None,
 ) -> FastAPI:
     resolved = settings or get_settings()
     configure_logging(resolved.log_level, json_logs=resolved.app_env != "dev")
@@ -126,6 +132,7 @@ def create_app(
     app.state.progress_hub = progress_hub
     app.state.backtest_queue = backtest_queue
     app.state.account_validator = account_validator or UnavailableAccountValidator()
+    app.state.account_terminator = account_terminator or NoopAccountTerminator()
     app.add_exception_handler(AppError, _app_error_handler)
     app.add_exception_handler(RequestValidationError, _validation_error_handler)
 

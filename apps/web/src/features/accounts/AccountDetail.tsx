@@ -1,6 +1,6 @@
 /** Account detail with the latest broker snapshot. */
 
-import { ArrowLeft, RefreshCw, Wallet } from "lucide-react";
+import { ArrowLeft, RefreshCw, Trash2, Wallet } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
@@ -11,6 +11,7 @@ import { Banner } from "../../design/primitives/Banner";
 import { Button } from "../../design/primitives/Button";
 import { Card } from "../../design/primitives/Card";
 import { formatDateTime, formatNumber } from "../../lib/format";
+import { DeleteSheet } from "./DeleteSheet";
 import type { AccountClient, AccountDetail as AccountDetailRecord } from "./types";
 
 type LoadState = "loading" | "error" | "ready";
@@ -35,6 +36,9 @@ export function AccountDetail({ client, token, accountId }: AccountDetailProps) 
   const [state, setState] = useState<LoadState>("loading");
   const [account, setAccount] = useState<AccountDetailRecord | null>(null);
   const [reload, setReload] = useState(0);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -76,6 +80,18 @@ export function AccountDetail({ client, token, accountId }: AccountDetailProps) 
 
   const snapshot = account.snapshot;
   const money = (value: string) => formatNumber(Number(value), language);
+
+  const remove = async () => {
+    setDeleting(true);
+    setDeleteError(false);
+    try {
+      await client.delete(token, accountId);
+      navigate("/accounts");
+    } catch {
+      setDeleting(false);
+      setDeleteError(true);
+    }
+  };
 
   return (
     <div className="space-y-4">
@@ -157,7 +173,28 @@ export function AccountDetail({ client, token, accountId }: AccountDetailProps) 
         >
           {t("accounts.viewPositions")}
         </Button>
+        <Button
+          className="mt-2"
+          fullWidth
+          variant="danger"
+          leadingIcon={<Trash2 size={16} aria-hidden />}
+          onClick={() => setSheetOpen(true)}
+        >
+          {t("accounts.disconnect")}
+        </Button>
       </Card>
+
+      <DeleteSheet
+        open={sheetOpen}
+        account={account}
+        busy={deleting}
+        error={deleteError}
+        onCancel={() => {
+          setSheetOpen(false);
+          setDeleteError(false);
+        }}
+        onConfirm={() => void remove()}
+      />
     </div>
   );
 }

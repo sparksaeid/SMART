@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Annotated, cast
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, Request, Response
 from smart_brokers.errors import BrokerError
 from smart_core.config import Settings
 from smart_core.crypto import CredentialCipher, CryptoError
@@ -14,7 +14,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from smart_api.auth.dependencies import get_current_user
-from smart_api.deps import get_account_validator, get_session
+from smart_api.deps import get_account_terminator, get_account_validator, get_session
 from smart_api.models.account import BrokerAccount
 from smart_api.models.user import User
 from smart_api.schemas.account import (
@@ -25,11 +25,13 @@ from smart_api.schemas.account import (
     AccountValidationResponse,
 )
 from smart_api.services.broker_accounts import (
+    AccountTerminator,
     AccountValidator,
     RateLimitStore,
     account_response,
     create_account,
     decrypt_credentials,
+    delete_broker_account,
     enforce_validation_limit,
     snapshot_response,
     validate_credentials,
@@ -137,3 +139,14 @@ async def get_broker_account(
         account.status = "error"
     await session.commit()
     return AccountDetailResponse(**account_response(account).model_dump(), snapshot=snapshot)
+
+
+@router.delete("/{account_id}", status_code=204)
+async def remove_broker_account(
+    account_id: UUID,
+    user: Annotated[User, Depends(get_current_user)],
+    session: Annotated[AsyncSession, Depends(get_session)],
+    terminator: Annotated[AccountTerminator, Depends(get_account_terminator)],
+) -> Response:
+    await delete_broker_account(session, user, account_id, terminator=terminator)
+    return Response(status_code=204)
