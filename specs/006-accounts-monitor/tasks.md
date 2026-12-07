@@ -14,6 +14,7 @@
 - **Depends**: none
 
 ### T-006-02 - Define the BrokerGateway port and typed errors
+- **Status**: done 2026-12-07
 - **Goal**: Async gateway protocol, access levels and typed errors; simulated adapter.
 - **Files**: `packages/brokers/src/smart_brokers/{gateway,errors,simulated}.py`.
 - **Acceptance**: contract tests pass on the simulated adapter; monitor has no trade methods.
