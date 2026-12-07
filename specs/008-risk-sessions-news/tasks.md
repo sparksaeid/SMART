@@ -59,6 +59,7 @@
 - **Depends**: T-002-01
 
 ### T-008-07 - Build the news sync job and health surface
+- **Status**: done 2026-12-08
 - **Goal**: Periodic sync, revisions, cache/backoff and admin-visible health.
 - **Files**: `apps/worker/src/smart_worker/jobs/news_sync.py`.
 - **Acceptance**: sync is idempotent; a stale feed is marked; failures retry without duplicates.

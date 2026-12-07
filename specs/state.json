@@ -20,7 +20,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Start T-008-07 (news sync job and health surface): periodic idempotent sync, revisions, cache/backoff and admin-visible stale/degraded health. T-008-06 is done. No deployment before v1.0.0.",
+  "next_action": "Start T-008-08 (NewsGate): per-instance blocked windows, open-position protection action and a coverage flag when history is missing. T-008-07 is done. No deployment before v1.0.0.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -186,7 +186,8 @@
       "T-008-03 done: risk_decisions persistence, full fa/en reason catalog, account-level triggers pause the instance with audit + risk_guard_triggered notification, explicit resume endpoint and localized decision list; 3 tests; full suite 430 backend",
       "T-008-04 done: IANA-zone sessions with per-weekday windows, full-day/cross-midnight resolution, close-only-at-window-end semantics, Friday/Sunday toggles and Tokyo/London/NY/overlap/24x5 presets; 6 DST/boundary tests; full suite 436 backend",
       "T-008-05 done: /sessions with presets, IANA timezone selector, 7-day 24h timeline, live marker, overlap colouring, active-window card and per-weekday multi-window editor with close-at-end; 6 frontend tests (115 total) and 761 i18n keys",
-      "T-008-06 done: NewsEvent normalization (UTC/currency/impact/stable hash/dedupe) and keyless ForexFactoryFeed with 30m cache, retries/backoff and typed failure; 12 tests; full suite 448 backend"
+      "T-008-06 done: NewsEvent normalization (UTC/currency/impact/stable hash/dedupe) and keyless ForexFactoryFeed with 30m cache, retries/backoff and typed failure; 12 tests; full suite 448 backend",
+      "T-008-07 done: global news_events + singleton sync health, idempotent upsert with content revisions, degraded/stale health and arq news_sync_task; 1 integration test; full suite 449 backend"
     ]
   }
 }
