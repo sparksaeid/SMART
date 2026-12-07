@@ -17,7 +17,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Start T-006-08 (account list/detail): tenant-scoped GET /accounts and GET /accounts/{id}, live balance/equity/margin/leverage/currency, last sync and status dot, with fa/en loading/empty/error states. T-006-07b wiring is done; its real Aron demo check is pending owner credentials. No deployment before v1.0.0.",
+  "next_action": "Start T-006-09 (account deletion and credential wipe): confirm, stop the terminal, delete credentials/account rows and audit, with fa/en delete sheet and tenant isolation. T-006-08 is done; T-006-07b's real Aron demo check is still pending owner credentials. No deployment before v1.0.0.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -149,6 +149,7 @@
       "T-006-06 done: in-memory TerminalSupervisor with idempotent start, a 3-terminal friendly capacity guard, utilization snapshot, process health, exponential 5s-5min restart backoff, 30-minute idle stop and terminate/wait/kill shutdown; command-builder SubprocessLauncher and Wine/netns bridge command; 8 integration tests; full suite 316 backend",
       "T-006-07 done: validated account creation API (validate/create, masked login, envelope-encrypted login+investor password with account AAD, audit), per-user validation limit, account cap and typed auth/timeout/unavailable/limit errors; fa/en two-step account wizard with the new TextField primitive; 6 backend + 4 frontend tests; full suite 322 backend / 83 frontend; production validator wiring split to T-006-07b",
       "T-006-07b done (wiring): SupervisorAccountValidator starts one isolated terminal, logs in through the bridge, reads the account and always stops it; Aron <-> EURUSD. registry entry, terminal prefix/config settings and supervisor factory; 2 fake-bridge tests; real Aron demo check pending owner credentials",
+      "T-006-08 done: tenant-scoped GET /accounts and GET /accounts/{id} with masked login, status, last sync and a validator-backed snapshot; broker failure marks the account error and returns snapshot null; fa/en list/detail with loading/empty/error, status badges and refresh; 2 backend + 6 frontend tests; full suite 326 backend / 89 frontend",
       "T-006-03 done: AES-256-GCM envelope encryption with HKDF-derived per-key KEKs, random per-record data keys, key-id rotation, AAD context binding, typed failures and tail-only masking; 8 security tests; full suite 284 backend; PR #76 merged at 89ae257",
       "T-006-04 done: broker_accounts, account_credentials (envelope JSONB, no plaintext columns) and terminals with tenant indexes, status/access/mode checks, one terminal and one credential per kind, cascades and a reversible migration; 3 integration tests; full suite 287 backend; PR #77 merged at c5a551d"
     ]

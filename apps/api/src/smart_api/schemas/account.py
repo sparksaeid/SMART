@@ -44,4 +44,28 @@ class AccountResponse(BaseModel):
     access_level: str
     mode: str
     status: str
+    last_sync_at: datetime | None = None
     created_at: datetime
+
+
+class AccountListResponse(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    items: list[AccountResponse]
+
+
+class AccountSnapshotResponse(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    currency: str
+    balance: Decimal
+    equity: Decimal
+    margin_used: Decimal
+    free_margin: Decimal
+    leverage: int
+    trade_allowed: bool
+    as_of: datetime
+
+
+class AccountDetailResponse(AccountResponse):
+    snapshot: AccountSnapshotResponse | None = None

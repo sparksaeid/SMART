@@ -7,6 +7,8 @@ import { NotificationsPage } from "../features/notifications/NotificationsPage";
 import { AboutPage } from "../features/settings/AboutPage";
 import { SettingsPage } from "../features/settings/SettingsPage";
 import { AddAccountPage } from "./pages/AddAccountPage";
+import { AccountDetailPage } from "./pages/AccountDetailPage";
+import { AccountsPage } from "./pages/AccountsPage";
 import { BacktestPage } from "./pages/BacktestPage";
 import { BacktestResultPage } from "./pages/BacktestResultPage";
 import { ComparePage } from "./pages/ComparePage";
@@ -31,7 +33,9 @@ export function AppRoutes() {
         }
       >
         <Route index element={<HomePage />} />
+        <Route path="accounts" element={<AccountsPage />} />
         <Route path="accounts/add" element={<AddAccountPage />} />
+        <Route path="accounts/:accountId" element={<AccountDetailPage />} />
         <Route path="positions" element={<PositionsPage />} />
         <Route path="strategies" element={<StrategiesPage />} />
         <Route path="strategies/:key" element={<StrategyDetailPage />} />

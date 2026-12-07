@@ -29,6 +29,7 @@ const ACCOUNT: AccountRecord = {
   access_level: "investor",
   mode: "monitor",
   status: "connected",
+  last_sync_at: "2026-12-07T09:00:00Z",
   created_at: "2026-12-07T09:00:00Z",
 };
 
@@ -36,6 +37,8 @@ function makeClient(overrides: Partial<AccountClient> = {}): AccountClient {
   return {
     validate: vi.fn(async () => VALIDATION),
     create: vi.fn(async () => ACCOUNT),
+    list: vi.fn(async () => ({ items: [ACCOUNT] })),
+    get: vi.fn(async () => ({ ...ACCOUNT, snapshot: null })),
     ...overrides,
   };
 }

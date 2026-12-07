@@ -93,6 +93,7 @@
 - **Depends**: T-006-06, T-006-07
 
 ### T-006-08 - Build the account list and detail
+- **Status**: done 2026-12-07
 - **Goal**: Status dot, balances/equity/margin/leverage/currency, last sync, disconnect.
 - **Files**: `apps/web/src/features/accounts/{List,Detail}.tsx`.
 - **Acceptance**: status and balances match the API; loading/empty/error states exist.
