@@ -2,11 +2,22 @@
 
 from __future__ import annotations
 
+from datetime import datetime
+from decimal import Decimal
 from typing import Any
 from uuid import UUID
 
 from smart_core.db import Base, TenantScopedMixin, TimestampMixin, UUIDPrimaryKeyMixin
-from sqlalchemy import CheckConstraint, ForeignKeyConstraint, Index, String, Uuid, text
+from sqlalchemy import (
+    CheckConstraint,
+    DateTime,
+    ForeignKeyConstraint,
+    Index,
+    Numeric,
+    String,
+    Uuid,
+    text,
+)
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -23,6 +34,11 @@ class StrategyInstance(UUIDPrimaryKeyMixin, TenantScopedMixin, TimestampMixin, B
             ondelete="RESTRICT",
         ),
         CheckConstraint("status IN ('draft', 'active', 'archived')", name="status"),
+        CheckConstraint("mode IN ('paper', 'live')", name="mode"),
+        CheckConstraint(
+            "paper_status IN ('running', 'paused', 'stopped')",
+            name="paper_status",
+        ),
         CheckConstraint("jsonb_array_length(symbols) > 0", name="symbols"),
         Index("ix_strategy_instances_user_created", "user_id", "created_at"),
     )
@@ -41,6 +57,31 @@ class StrategyInstance(UUIDPrimaryKeyMixin, TenantScopedMixin, TimestampMixin, B
         String(16),
         default="draft",
         server_default="draft",
+        nullable=False,
+    )
+    mode: Mapped[str] = mapped_column(
+        String(8),
+        default="paper",
+        server_default="paper",
+        nullable=False,
+    )
+    paper_status: Mapped[str] = mapped_column(
+        String(9),
+        default="stopped",
+        server_default="stopped",
+        nullable=False,
+    )
+    virtual_balance: Mapped[Decimal] = mapped_column(
+        Numeric(18, 8),
+        default=Decimal("10000"),
+        server_default="10000",
+        nullable=False,
+    )
+    paper_started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    paper_state: Mapped[dict[str, Any]] = mapped_column(
+        JSONB,
+        default=dict,
+        server_default=text("'{}'::jsonb"),
         nullable=False,
     )
 

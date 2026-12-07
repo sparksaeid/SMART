@@ -9,6 +9,7 @@ from smart_api.models.audit import AuditLog
 from smart_api.models.backtest import BacktestArtifact, BacktestIdempotency, BacktestRun
 from smart_api.models.consent import Consent
 from smart_api.models.notification import Notification
+from smart_api.models.paper import PaperEquityPoint, PaperEvent
 from smart_api.models.strategy import Strategy, StrategyVersion
 from smart_api.models.strategy_instance import StrategyInstance
 from smart_api.models.user import User
@@ -24,6 +25,8 @@ __all__ = [
     "BrokerAccount",
     "Consent",
     "Notification",
+    "PaperEquityPoint",
+    "PaperEvent",
     "Strategy",
     "StrategyInstance",
     "StrategyVersion",

@@ -5,6 +5,7 @@
 **Rule**: no paper task may construct a broker trade gateway. Tests use fixture quotes.
 
 ### T-007-01 - Add paper instance state and migration
+- **Status**: done 2026-12-07
 - **Goal**: Mode, virtual balance, paper start, state blob and event/equity tables.
 - **Files**: `apps/api/src/smart_api/models/instance.py`, `migrations/versions/*_paper.py`.
 - **Acceptance**: migration up/down passes; state is tenant/instance scoped.
