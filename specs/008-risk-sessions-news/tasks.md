@@ -95,6 +95,7 @@
 - **Depends**: T-008-07
 
 ### T-008-11 - Wire risk/sessions/news into all execution modes
+- **Status**: done 2026-12-08
 - **Goal**: The same gates run in backtest, paper and replay; decisions are recorded.
 - **Files**: `packages/engine/src/smart_engine/simulator.py`, `apps/worker/src/smart_worker/paper/runner.py`.
 - **Acceptance**: a blocked intent is blocked identically in all modes; parity stays zero-diff.

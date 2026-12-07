@@ -9,6 +9,8 @@ from decimal import Decimal
 
 from smart_engine.clock import LiveClock
 from smart_engine.events import Event
+from smart_engine.gates import EntryGate, GateDecision
+from smart_engine.intents import Open
 from smart_engine.orders import OrderLifecycle
 from smart_engine.simulator import RiskApprover, Simulator, Strategy
 from smart_engine.types import AccountSnapshot, Candle, SymbolSpec
@@ -155,6 +157,8 @@ class PaperRunner:
         spread: Decimal | int | str = Decimal("0"),
         slippage: Decimal | int | str = Decimal("0"),
         risk: RiskApprover | None = None,
+        entry_gate: EntryGate | None = None,
+        on_gate: Callable[[Open, GateDecision], None] | None = None,
     ) -> None:
         if spec.symbol != symbol:
             raise ValueError("symbol spec does not match the runner symbol")
@@ -170,6 +174,8 @@ class PaperRunner:
             slippage=slippage,
             risk=risk,
             initial_balance=initial_balance,
+            entry_gate=entry_gate,
+            on_gate=on_gate,
         )
         self._bars: list[Candle] = []
         self._last_bar_open: datetime | None = None

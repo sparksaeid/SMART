@@ -1573,6 +1573,16 @@ source = { editable = "packages/news" }
 name = "smart-risk"
 version = "1.0.0"
 source = { editable = "packages/risk" }
+dependencies = [
+    { name = "smart-engine" },
+    { name = "smart-news" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "smart-engine", editable = "packages/engine" },
+    { name = "smart-news", editable = "packages/news" },
+]
 
 [[package]]
 name = "smart-strategies"

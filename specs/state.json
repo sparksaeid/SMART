@@ -20,7 +20,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Start T-008-11 (wire risk/sessions/news gates into all execution modes): blocked intents identical in backtest/paper/replay, decisions recorded, parity zero-diff. T-008-10 is done. No deployment before v1.0.0.",
+  "next_action": "Start T-008-12 (emergency stop and P8 evidence gate): hold-to-confirm stop, pause/flatten choice, audit and a recorded walkthrough. T-008-11 is done. No deployment before v1.0.0.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -190,7 +190,8 @@
       "T-008-07 done: global news_events + singleton sync health, idempotent upsert with content revisions, degraded/stale health and arq news_sync_task; 1 integration test; full suite 449 backend",
       "T-008-08 done: NewsSettings/NewsGate with impact and currency filters, +/- windows, overlap block-until, protect-open flag, symbol-derived currencies and applied=false for disabled/missing history; 5 tests (17 news); full suite 454 backend",
       "T-008-09 done: /risk flat form with presets, every risk field, local platform-cap clamp explanations (requested -> effective), fa/en + RTL; 3 frontend tests (118 total) and 813 i18n keys; profile persistence remains scheduled with instance settings",
-      "T-008-10 done: tenant-aware /news list with affects badges and filters, news health endpoint, and /news day timeline with impact/currency filters, next-high countdown and degraded banner; 3 frontend + 1 API tests; full suite 455 backend / 121 frontend / 838 i18n keys"
+      "T-008-10 done: tenant-aware /news list with affects badges and filters, news health endpoint, and /news day timeline with impact/currency filters, next-high countdown and degraded banner; 3 frontend + 1 API tests; full suite 455 backend / 121 frontend / 838 i18n keys",
+      "T-008-11 done: EntryGate/GateDecision barrier in Simulator with effective quantity and decision observer; CompositeEntryGate combines sessions/news/RiskGuard; backtest and paper pass the same gate; 3 parity tests prove identical blocks/modifications; full suite 458 backend"
     ]
   }
 }

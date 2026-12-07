@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime
 from decimal import Decimal
 from typing import Protocol
@@ -15,6 +15,7 @@ from smart_engine.context import Context, MarketDataView
 from smart_engine.events import Event, EventStream, EventType
 from smart_engine.execution import ExecutionModel, Rejected, SimulatedExecution, Unknown
 from smart_engine.fill import resolve_position_exit
+from smart_engine.gates import EntryGate, GateDecision
 from smart_engine.intents import Close, Intent, Modify, ModifyPosition, Nothing, Open
 from smart_engine.orders import OrderLifecycle
 from smart_engine.portfolio import Portfolio
@@ -63,6 +64,8 @@ class Simulator:
         risk: RiskApprover | None = None,
         execution: ExecutionModel | None = None,
         on_bar: Callable[[AccountSnapshot, datetime], None] | None = None,
+        entry_gate: EntryGate | None = None,
+        on_gate: Callable[[Open, GateDecision], None] | None = None,
     ) -> None:
         self.spec = spec
         self.strategy = strategy
@@ -85,6 +88,8 @@ class Simulator:
         self._orders: list[OrderLifecycle] = []
         self._order_counter = 0
         self._on_bar = on_bar
+        self._entry_gate = entry_gate
+        self._on_gate = on_gate
 
     @property
     def now(self) -> datetime:
@@ -113,12 +118,31 @@ class Simulator:
             },
         )
 
-    def _execute(self, intent: Open, candle: Candle) -> None:
+    def _execute(self, intent: Open, candle: Candle, *, entry: bool = True) -> None:
+        context = self._context(candle)
+        blocked: GateDecision | None = None
+        if entry and self._entry_gate is not None:
+            decision = self._entry_gate.evaluate(intent, context)
+            if self._on_gate is not None:
+                self._on_gate(intent, decision)
+            if not decision.allowed:
+                blocked = decision
+            elif decision.quantity is not None and decision.quantity != intent.quantity:
+                intent = replace(intent, quantity=decision.quantity)
+
         lifecycle = self._new_order(intent, self.now)
         lifecycle = lifecycle.transition(OrderStatus.RISK_CHECKED, at=self.now)
         lifecycle = lifecycle.transition(OrderStatus.SUBMITTED, at=self.now)
-
-        if not self.risk.approve(intent, self._context(candle)):
+        if blocked is not None:
+            lifecycle = lifecycle.transition(
+                OrderStatus.REJECTED,
+                at=self.now,
+                reason=f"gate:{blocked.reason}",
+            )
+            self._order_event(lifecycle, self.now, "rejected")
+            self._orders.append(lifecycle)
+            return
+        if not self.risk.approve(intent, context):
             lifecycle = lifecycle.transition(
                 OrderStatus.REJECTED,
                 at=self.now,
@@ -175,6 +199,7 @@ class Simulator:
                 quantity=quantity,
             ),
             candle,
+            entry=False,
         )
 
     def _resolve_exit(self, candle: Candle) -> None:
