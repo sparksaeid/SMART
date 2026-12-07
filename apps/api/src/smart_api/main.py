@@ -46,6 +46,7 @@ from smart_api.services.history import HistoryProvider, UnavailableHistoryProvid
 from smart_api.ws.account import router as ws_account_router
 from smart_api.ws.backtest import router as ws_backtest_router
 from smart_api.ws.hub import ProgressHub, RedisProgressHub
+from smart_api.ws.instance import router as ws_instance_router
 
 
 @asynccontextmanager
@@ -185,6 +186,7 @@ def create_app(
     app.include_router(strategies_router, prefix="/api/v1")
     app.include_router(ws_backtest_router, prefix="/api/v1")
     app.include_router(ws_account_router, prefix="/api/v1")
+    app.include_router(ws_instance_router, prefix="/api/v1")
 
     @app.get("/healthz", tags=["ops"])
     async def healthz() -> dict[str, str]:

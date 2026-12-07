@@ -53,6 +53,7 @@ class Settings(BaseSettings):
     account_validation_per_minute: int = Field(5, ge=1)
     account_stream_interval_seconds: float = Field(0.75, gt=0, le=10)
     account_stream_heartbeat_seconds: float = Field(15.0, gt=0, le=120)
+    instance_stream_interval_seconds: float = Field(0.5, gt=0, le=10)
 
     credential_master_key: SecretStr = SecretStr("")
     credential_key_id: str = "dev-1"
