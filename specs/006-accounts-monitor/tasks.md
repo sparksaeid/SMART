@@ -167,6 +167,7 @@
 - **Depends**: T-006-05
 
 ### T-006-15 - Add reconnect, circuit breaker and health
+- **Status**: done 2026-12-07
 - **Goal**: Typed disconnect handling, backoff, health metrics and admin visibility.
 - **Files**: `packages/brokers/src/smart_brokers/mt5/{client,health}.py`.
 - **Acceptance**: a dropped terminal becomes Disconnected; new trades block; health recovers.

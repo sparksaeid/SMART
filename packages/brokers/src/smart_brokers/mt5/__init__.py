@@ -8,6 +8,7 @@ from smart_brokers.mt5.client import (
     load_mt5_client,
 )
 from smart_brokers.mt5.gateway import Mt5MonitorGateway
+from smart_brokers.mt5.health import CircuitBreaker, CircuitState, HealthSnapshot
 from smart_brokers.mt5.mapping import (
     SMART_MAGIC,
     map_account,
@@ -19,6 +20,9 @@ from smart_brokers.mt5.mapping import (
 
 __all__ = [
     "SMART_MAGIC",
+    "CircuitBreaker",
+    "CircuitState",
+    "HealthSnapshot",
     "Mt5Client",
     "Mt5Credentials",
     "Mt5ModuleClient",

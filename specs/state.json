@@ -17,7 +17,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Start T-006-15 (reconnect, circuit breaker and health): typed disconnect handling, backoff, health metrics and admin visibility for the MT5 gateway. T-006-14 is done; T-006-10b and the real Aron demo checks await owner credentials. No deployment before v1.0.0.",
+  "next_action": "Start T-006-16 (accounts/positions/stats E2E): fixture account -> positions -> history -> detail -> stats -> delete at 360px fa/en dark/light, then finish P6. T-006-15 is done; T-006-10b and the real Aron demo checks await owner credentials. No deployment before v1.0.0.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -156,6 +156,7 @@
       "T-006-12 done: SVG position chart with OHLC candles, entry/current markers, SL/TP lines, source-precision prices, timeline/duration and floating P/L; LTR chart inside RTL pages, reduced-motion flag and empty state; 4 frontend tests; full suite 333 backend / 101 frontend",
       "T-006-13 done: pure engine account stats (today/week/month P/L, wins/losses/breakeven, win rate, profit factor, avg R, peak-to-trough drawdown, best/worst, daily calendar) with hand-computed fixtures; fa/en KPI cards and 7-column daily heatmap; 4 engine + 3 frontend tests; full suite 337 backend / 104 frontend",
       "T-006-14 done: monitor gateways expose no trade methods by construction; require_trade_access returns a TradeGateway or raises typed ReadOnlyViolation and calls an audit callback; 5 security tests assert the public surfaces and guard; full suite 342 backend",
+      "T-006-15 done: CircuitBreaker opens after transport failures, blocks calls while open, half-opens after the reset timeout and closes on success; Mt5MonitorGateway records only Disconnected/BrokerTimeout, exposes a health snapshot and leaves auth failures closed; 2 recovery tests; full suite 344 backend",
       "T-006-03 done: AES-256-GCM envelope encryption with HKDF-derived per-key KEKs, random per-record data keys, key-id rotation, AAD context binding, typed failures and tail-only masking; 8 security tests; full suite 284 backend; PR #76 merged at 89ae257",
       "T-006-04 done: broker_accounts, account_credentials (envelope JSONB, no plaintext columns) and terminals with tenant indexes, status/access/mode checks, one terminal and one credential per kind, cascades and a reversible migration; 3 integration tests; full suite 287 backend; PR #77 merged at c5a551d"
     ]

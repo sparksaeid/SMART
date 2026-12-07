@@ -126,29 +126,7 @@ Behavior notes:
 - `shortcut:` the supervisor is in-memory and does not persist state; the worker will sync
   `terminals` rows when the API wiring lands.
 
-## T-006-14 - Monitor read-only enforcement
+## T-006-14 and T-006-15 - Read-only and resilience
 
 Status: done 2026-12-07
-Files: `packages/brokers/src/smart_brokers/gateway.py`,
-`tests/security/test_read_only.py`.
-
-Evidence:
-
-| Check | Result |
-|-------|--------|
-| `uv run pytest tests/security/test_read_only.py -q` | **5 passed** |
-| `uv run pytest -m "not slow"` with local Postgres + Redis | **342 passed, 1 deselected** |
-| `uv run ruff check .` / `ruff format --check .` / `uv run mypy .` | pass (276 source files) |
-
-Behavior notes:
-
-- `MonitorGateway`, `Mt5MonitorGateway` and `SimulatedGateway` have none of `place_order`,
-  `modify_position` or `close_position` in their public surface; the test asserts the disjoint set
-  and that `getattr` raises `AttributeError`. `TradeGateway`/`SimulatedTradeGateway` do expose all
-  three.
-- `require_trade_access` is the runtime guard: it returns a `TradeGateway` unchanged, or raises
-  typed `ReadOnlyViolation` and calls the supplied audit callback for a monitor gateway. The test
-  records `read_only_violation`.
-- This is enforcement by construction plus a guard, not a monitor class that silently implements
-  trade methods and refuses at call time. The API audit sink will pass the callback when a
-  trade-capable service is wired in P13.
+Evidence: see `docs/verification/p6-resilience.md`.

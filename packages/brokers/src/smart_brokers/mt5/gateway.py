@@ -18,6 +18,7 @@ from smart_brokers.errors import (
     UnknownSymbol,
 )
 from smart_brokers.mt5.client import Mt5Client, Mt5Credentials, init_error
+from smart_brokers.mt5.health import CircuitBreaker, HealthSnapshot
 from smart_brokers.mt5.mapping import (
     SMART_MAGIC,
     map_account,
@@ -50,6 +51,7 @@ class Mt5MonitorGateway:
         leverage: int = 100,
         smart_magic: int = SMART_MAGIC,
         clock: Callable[[], datetime] | None = None,
+        breaker: CircuitBreaker | None = None,
     ) -> None:
         if timeout <= 0:
             raise ValueError("timeout must be positive")
@@ -63,20 +65,33 @@ class Mt5MonitorGateway:
         self._leverage = leverage
         self._smart_magic = smart_magic
         self._clock = clock or (lambda: datetime.now(UTC))
+        self._breaker = breaker or CircuitBreaker()
         self._connected = False
 
     @property
     def access_level(self) -> AccessLevel:
         return AccessLevel.MONITOR
 
+    @property
+    def health(self) -> HealthSnapshot:
+        return self._breaker.snapshot
+
     async def _call(self, function: Callable[..., T], *args: Any, **kwargs: Any) -> T:
+        self._breaker.ensure_closed()
         try:
-            return await asyncio.wait_for(
+            result = await asyncio.wait_for(
                 asyncio.to_thread(function, *args, **kwargs), timeout=self._timeout
             )
         except TimeoutError as exc:
             # shortcut: a timed-out worker thread cannot be killed; the supervisor restarts it.
+            self._breaker.record_failure()
             raise BrokerTimeout(f"MT5 call exceeded {self._timeout:g}s") from exc
+        except BrokerError as exc:
+            if isinstance(exc, (BrokerTimeout, Disconnected)):
+                self._breaker.record_failure()
+            raise
+        self._breaker.record_success()
+        return result
 
     def _ensure_connected(self) -> None:
         if not self._connected:
