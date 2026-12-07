@@ -6,7 +6,7 @@ export interface TextFieldProps {
   label: string;
   value: string;
   onChange: (value: string) => void;
-  type?: "text" | "password" | "number" | "date";
+  type?: "text" | "password" | "number" | "date" | "time";
   hint?: string;
   error?: string;
   dir?: "ltr" | "rtl";

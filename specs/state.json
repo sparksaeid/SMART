@@ -20,7 +20,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Start T-008-05 (sessions timeline UI): 24h timeline, current marker, overlaps, active windows and the window editor in fa/en RTL. T-008-04 is done. No deployment before v1.0.0.",
+  "next_action": "Start T-008-06 (news provider and normalization): keyless feed adapter, cache, schema validation, retries and UTC/currency mapping. T-008-05 is done. No deployment before v1.0.0.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -184,7 +184,8 @@
       "T-008-01 done: flat validated RiskProfile with all sizing/cap/loss/session fields, cross-field rules, Safe/Standard/Aggressive presets, explicit RiskCaps and clamping with ClampedField explanations; 23 tests; full suite 408 backend",
       "T-008-02 done: RiskGuard with clamped profile, ordered gates, fixed-lots/risk-percent/fixed-money sizing, lot/risk/total caps and typed accept/modify/reject decisions carrying effective quantity and risk; 19 tests; full suite 427 backend",
       "T-008-03 done: risk_decisions persistence, full fa/en reason catalog, account-level triggers pause the instance with audit + risk_guard_triggered notification, explicit resume endpoint and localized decision list; 3 tests; full suite 430 backend",
-      "T-008-04 done: IANA-zone sessions with per-weekday windows, full-day/cross-midnight resolution, close-only-at-window-end semantics, Friday/Sunday toggles and Tokyo/London/NY/overlap/24x5 presets; 6 DST/boundary tests; full suite 436 backend"
+      "T-008-04 done: IANA-zone sessions with per-weekday windows, full-day/cross-midnight resolution, close-only-at-window-end semantics, Friday/Sunday toggles and Tokyo/London/NY/overlap/24x5 presets; 6 DST/boundary tests; full suite 436 backend",
+      "T-008-05 done: /sessions with presets, IANA timezone selector, 7-day 24h timeline, live marker, overlap colouring, active-window card and per-weekday multi-window editor with close-at-end; 6 frontend tests (115 total) and 761 i18n keys"
     ]
   }
 }
