@@ -28,7 +28,7 @@ export function HomePage() {
           className="mt-4"
           fullWidth
           leadingIcon={<Plus size={18} aria-hidden />}
-          onClick={() => navigate("/more")}
+          onClick={() => navigate("/accounts/add")}
         >
           {t("shell.connectAccount")}
         </Button>

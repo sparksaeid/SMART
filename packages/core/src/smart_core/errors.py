@@ -15,6 +15,10 @@ class ErrorCode(StrEnum):
     VALIDATION_ERROR = "validation_error"
     RATE_LIMITED = "rate_limited"
     CONFLICT = "conflict"
+    ACCOUNT_LIMIT = "account_limit"
+    BROKER_AUTH = "broker_auth"
+    BROKER_TIMEOUT = "broker_timeout"
+    BROKER_UNAVAILABLE = "broker_unavailable"
     INTERNAL_ERROR = "internal_error"
 
 

@@ -8,7 +8,7 @@ import { Card } from "../../design/primitives/Card";
 import { ListRow } from "../../design/primitives/ListRow";
 
 const ROWS: { key: string; Icon: LucideIcon; path?: string }[] = [
-  { key: "accounts", Icon: UserRound },
+  { key: "accounts", Icon: UserRound, path: "/accounts/add" },
   { key: "news", Icon: Newspaper },
   { key: "sessions", Icon: CalendarDays },
   { key: "settings", Icon: Settings, path: "/settings" },
