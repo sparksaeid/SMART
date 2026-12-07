@@ -18,6 +18,7 @@ from smart_api.auth.jwt import create_access_token
 from smart_api.main import create_app
 from smart_api.models.user import User
 from smart_api.schemas.account_stream import AccountUpdate, PositionUpdate
+from smart_api.services.account_stream import StreamCredentials
 from smart_brokers.types import BrokerAccountInfo
 from smart_core.config import Settings
 from sqlalchemy import text
@@ -72,7 +73,7 @@ class FakeStream:
     def __init__(self, update: AccountUpdate | None = None) -> None:
         self.update = update
 
-    async def read(self, account_id: UUID) -> AccountUpdate | None:
+    async def read(self, account_id: UUID, credentials: StreamCredentials) -> AccountUpdate | None:
         return self.update
 
 

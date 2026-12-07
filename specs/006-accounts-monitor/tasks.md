@@ -120,6 +120,7 @@
 - **Depends**: T-006-06
 
 ### T-006-10b - Wire the account stream to a persistent terminal
+- **Status**: done 2026-12-07 (wiring; real demo check pending owner credentials)
 - **Goal**: Keep one terminal/gateway per monitored account, feed `AccountStreamProvider`, restart
   on terminal loss and stop it on delete.
 - **Files**: `apps/api/src/smart_api/services/account_stream.py`,

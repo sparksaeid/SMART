@@ -127,7 +127,27 @@ Behavior notes:
 
 ## T-006-10b - Persistent stream wiring
 
-Status: pending
-The transport and hook are complete; the production provider must keep one terminal/gateway per
-monitored account, restart on loss and stop it on delete. The real demo check needs owner
-credentials.
+Status: done 2026-12-07 (wiring; real demo check pending owner credentials)
+Files: `apps/api/src/smart_api/services/account_stream.py`,
+`tests/integration/test_account_stream_wiring.py`.
+
+Evidence:
+
+| Check | Result |
+|-------|--------|
+| `uv run pytest tests/integration/test_account_stream_wiring.py -q` | **3 passed** |
+| `uv run pytest -m "not slow"` with local Postgres + Redis | **348 passed, 1 deselected** |
+| `uv run ruff check .` / `ruff format --check .` / `uv run mypy .` | pass (281 source files) |
+
+Behavior notes:
+
+- `SupervisorAccountStream` keeps one `TerminalSpec`/bridge channel/gateway per account. It starts
+  the terminal through the supervisor, connects the private bridge, logs in, reads account and
+  positions, and maps them to `AccountUpdate` (equity/floating P/L and live position rows).
+- A bridge failure drops the session, closes the channel and stops the terminal; the next read
+  starts a fresh one. `stop(account_id)` is the deletion terminator and ignores unknown/non-UUID
+  ids. The test proves the position mapping, the active-terminal count and cleanup on stop/failure.
+- The WebSocket endpoint decrypts the stored investor credentials per connection and passes them to
+  the provider; missing/corrupt credentials produce an `unavailable` frame rather than a crash.
+- The real Aron demo stream and 07b validation check are still pending owner credentials; the
+  fake-bridge tests cover the lifecycle without pretending a live terminal ran.

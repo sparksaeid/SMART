@@ -11,12 +11,17 @@ from uuid import UUID
 from fastapi import APIRouter, Query, WebSocket, WebSocketDisconnect
 from smart_brokers.errors import BrokerError
 from smart_core.config import Settings
+from smart_core.crypto import CredentialCipher, CryptoError
 from sqlalchemy import select
 
 from smart_api.auth.jwt import TokenError, decode_access_token
 from smart_api.models.account import BrokerAccount
 from smart_api.models.user import User
-from smart_api.services.account_stream import AccountStreamProvider
+from smart_api.services.account_stream import (
+    AccountStreamProvider,
+    StreamCredentials,
+)
+from smart_api.services.broker_accounts import decrypt_credentials
 
 router = APIRouter()
 
@@ -42,6 +47,7 @@ async def account_stream(
         return
 
     factory = websocket.app.state.session_factory
+    stream_credentials: StreamCredentials | None = None
     async with factory() as session:
         user = await session.get(User, subject)
         if user is None or user.status != "active" or user.deleted_at is not None:
@@ -56,6 +62,19 @@ async def account_stream(
         if account is None:
             await websocket.close(code=4404)
             return
+        try:
+            login, password = await decrypt_credentials(
+                session,
+                account,
+                CredentialCipher.from_settings(settings),
+            )
+            stream_credentials = StreamCredentials(
+                login=int(login),
+                password=password,
+                server=account.server,
+            )
+        except (CryptoError, ValueError):
+            stream_credentials = None
 
     provider = cast(AccountStreamProvider, websocket.app.state.account_stream)
     interval = settings.account_stream_interval_seconds
@@ -65,7 +84,11 @@ async def account_stream(
     async def send_updates() -> None:
         while True:
             try:
-                update = await provider.read(account_id)
+                update = (
+                    await provider.read(account_id, stream_credentials)
+                    if stream_credentials is not None
+                    else None
+                )
             except BrokerError:
                 update = None
             if update is None:
