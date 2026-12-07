@@ -68,6 +68,7 @@
 - **Depends**: T-008-06
 
 ### T-008-08 - Implement the NewsGate and no-data banner
+- **Status**: done 2026-12-08
 - **Goal**: Blocked windows per instance, open-position protection action and coverage flag.
 - **Files**: `packages/news/src/smart_news/gate.py`.
 - **Acceptance**: high-impact windows block entries; missing history sets `applied=false`.
