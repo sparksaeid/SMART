@@ -50,6 +50,7 @@
 - **Depends**: T-008-04, T-001-07
 
 ### T-008-06 - Add the news provider and normalization
+- **Status**: done 2026-12-08
 - **Goal**: Keyless feed adapter with cache, schema validation, retries and UTC/currency mapping.
 - **Files**: `packages/news/src/smart_news/{provider,calendar_feed,normalize}.py`.
 - **Acceptance**: fixtures normalize identically; a malformed feed is rejected and health degraded.
