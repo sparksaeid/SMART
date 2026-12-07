@@ -5,6 +5,7 @@
 **Rule**: tests-first for limits, DST and news gates. No real calendar API in tests.
 
 ### T-008-01 - Define the risk profile schema and presets
+- **Status**: done 2026-12-08
 - **Goal**: Flat profile model, validation, Safe/Standard/Aggressive presets and clamping.
 - **Files**: `packages/risk/src/smart_risk/{profile,presets}.py`.
 - **Acceptance**: every field validates; presets merge and clamp; hard caps are explicit.

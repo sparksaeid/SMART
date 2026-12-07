@@ -1,9 +1,10 @@
 ﻿{
   "schema_version": 1,
   "updated_on": "2026-12-07",
-  "phase": 7,
-  "phase_name": "Paper trading",
-  "phase_status": "complete",
+  "phase": 8,
+  "phase_name": "Risk, sessions and news",
+  "phase_status": "in_progress",
+  "phase8_started_on": "2026-12-08",
   "phase7_completed_on": "2026-12-07",
   "phase6_completed_on": "2026-12-07",
   "phase0_completed_on": "2026-12-04",
@@ -12,14 +13,14 @@
   "phase3_completed_on": "2026-12-06",
   "phase4_completed_on": "2026-12-06",
   "phase5_completed_on": "2026-12-07",
-  "current_feature": "007-paper-trading",
-  "current_feature_status": "complete",
+  "current_feature": "008-risk-sessions-news",
+  "current_feature_status": "in_progress",
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Start P8 risk, sessions and news UX: Risk Guard, session windows, news protection and their paper/live gates. P7 is complete (T-007-01..10); release remains unreleased 1.0.0 and not deployed.",
+  "next_action": "Start T-008-02 (Risk Guard core): accept/modify/reject intents in the documented check order with effective risk values. T-008-01 is done. No deployment before v1.0.0.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -178,6 +179,9 @@
       "T-007-09 done: accumulated paper_run_seconds with start/pause/stop, pure eligibility over days/checklist/risk disclosure, versioned audited checklist endpoint, live-eligibility API and LiveGate UI with exact remaining/missing items and no auto-live; 7 tests; full suite 383 backend / 109 frontend / 722 i18n keys",
       "GitHub Actions partial outage on 2026-12-07 blocked CI for stacked PRs #103 (WS), #104 (UI) and #105 (live gate); Actions recovered, all four PRs (#103..#106) merged green, and main run 47910886679 passed with 384 Python + 3 skipped + 109 frontend + 16 E2E (387 backend)",
       "T-007-10 done: paper position/instance notifications reuse the delivery policy (suppression, quiet hours); fa/en bot copy; paper-vs-backtest parity has zero diffs across bars, orders, events and final account; Playwright paper flow passes for fa/en x dark/light at 360px; P7 complete with 385 backend / 109 frontend / 16 E2E / 722 i18n keys"
+    ],
+    "p8": [
+      "T-008-01 done: flat validated RiskProfile with all sizing/cap/loss/session fields, cross-field rules, Safe/Standard/Aggressive presets, explicit RiskCaps and clamping with ClampedField explanations; 23 tests; full suite 408 backend"
     ]
   }
 }
