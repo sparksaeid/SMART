@@ -104,3 +104,29 @@ Behavior notes:
   preserves the last success. `health()` reports healthy/stale (>2h)/degraded with event count and
   timestamps; the next success recovers.
 - `news_sync_task` is the arq entrypoint; the worker uses the keyless provider from T-008-06.
+
+## T-008-08 - NewsGate and coverage
+
+Status: done 2026-12-08
+Files: `packages/news/src/smart_news/gate.py`, `tests/unit/news/test_gate.py`.
+
+Evidence:
+
+| Check | Result |
+|-------|--------|
+| `uv run pytest tests/unit/news -q` | **17 passed** |
+| `uv run pytest -m "not slow"` | **454 passed, 1 skipped, 1 deselected** |
+| `uv run ruff check .` / `ruff format --check .` / `uv run mypy .` | pass (332 files) |
+
+Behavior notes:
+
+- `NewsSettings` holds enable, impact set, minutes before/after, protect-open-positions, manual
+  currencies and instance symbols. Defaults protect high-impact events ±30 minutes.
+- `NewsGate.evaluate(now, settings)` blocks only while inside a matching event window
+  (`start <= now < end`), ignores non-selected impacts/currencies, and returns the affecting events,
+  latest block end, next future event and the protect action.
+- Currencies derive from symbols (`EURUSD` -> EUR/USD, `XAUUSD` -> XAU/USD) unless manually
+  overridden. `history_available=False` (or disabled news) returns `applied=false` so the backtest
+  can show the "not applied (no data)" banner instead of silently filtering.
+- Tests cover boundaries, impact/currency filters, overlapping events, protection, disabled/missing
+  history and symbol derivation.
