@@ -5,6 +5,7 @@ import { ConsentGate } from "../features/auth/ConsentGate";
 import { NotificationPreferencesPage } from "../features/notifications/NotificationPreferencesPage";
 import { NotificationsPage } from "../features/notifications/NotificationsPage";
 import { AboutPage } from "../features/settings/AboutPage";
+import { RiskProfilePage } from "./pages/RiskProfilePage";
 import { SettingsPage } from "../features/settings/SettingsPage";
 import { AddAccountPage } from "./pages/AddAccountPage";
 import { SessionsPage } from "./pages/SessionsPage";
@@ -55,6 +56,7 @@ export function AppRoutes() {
         <Route path="backtest/:runId/result" element={<BacktestResultPage />} />
         <Route path="more" element={<MorePage />} />
         <Route path="sessions" element={<SessionsPage />} />
+        <Route path="risk" element={<RiskProfilePage />} />
         <Route path="notifications" element={<NotificationsPage />} />
         <Route path="notifications/preferences" element={<NotificationPreferencesPage />} />
         <Route path="settings" element={<SettingsPage />} />

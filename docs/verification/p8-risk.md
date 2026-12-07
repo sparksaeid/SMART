@@ -85,3 +85,29 @@ Behavior notes:
 - `POST /instances/{id}/resume` requires the risk-pause marker and clears it explicitly, restoring
   running state without auto-resuming; a second resume is 409. `GET /instances/{id}/risk-decisions`
   returns localized decision messages.
+
+## T-008-09 - Risk profile form
+
+Status: done 2026-12-08
+Files: `apps/web/src/features/risk/{RiskProfileForm,types}.tsx`,
+`apps/web/src/app/pages/RiskProfilePage.tsx`, `apps/web/src/app/router.tsx`,
+`apps/web/src/app/pages/MorePage.tsx`, `apps/web/src/locales/{en,fa}.json`.
+
+Evidence:
+
+| Check | Result |
+|-------|--------|
+| `npm --prefix apps/web run test -- --run` | **118 passed** (3 new risk tests) |
+| `npm --prefix apps/web run lint` / `typecheck` / `build` / `format:check` | pass |
+| `python scripts/check_i18n_keys.py` | pass (813 keys) |
+
+Behavior notes:
+
+- `/risk` (linked from More) renders one flat form: Safe/Standard/Aggressive presets, sizing mode and
+  value, all risk/loss/position/lot/spread/margin limits, loss action, direction, stop-loss rules,
+  profit lock, Friday/weekend switches with time, and comma-separated allow/block symbols.
+- A local clamp mirrors the platform caps; any value above a ceiling or below a floor shows a
+  warning banner with `requested → effective` for each changed field before save.
+- Errors, units and preset names are fa/en (813 keys); logical spacing keeps the same component
+  tree valid in RTL. `shortcut:` the page currently saves locally; `GET/PUT /risk-profiles`
+  persistence is scheduled with the instance-settings wiring.

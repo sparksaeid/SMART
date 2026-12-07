@@ -1,5 +1,12 @@
 import type { LucideIcon } from "lucide-react";
-import { CalendarDays, CircleQuestionMark, Newspaper, Settings, UserRound } from "lucide-react";
+import {
+  CalendarDays,
+  CircleQuestionMark,
+  Newspaper,
+  Settings,
+  ShieldCheck,
+  UserRound,
+} from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
@@ -11,6 +18,7 @@ const ROWS: { key: string; Icon: LucideIcon; path?: string }[] = [
   { key: "accounts", Icon: UserRound, path: "/accounts" },
   { key: "news", Icon: Newspaper },
   { key: "sessions", Icon: CalendarDays, path: "/sessions" },
+  { key: "risk", Icon: ShieldCheck, path: "/risk" },
   { key: "settings", Icon: Settings, path: "/settings" },
   { key: "help", Icon: CircleQuestionMark },
 ];
