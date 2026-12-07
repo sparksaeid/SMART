@@ -84,5 +84,7 @@ class StrategyInstance(UUIDPrimaryKeyMixin, TenantScopedMixin, TimestampMixin, B
         server_default=text("'{}'::jsonb"),
         nullable=False,
     )
+    paper_lease_owner: Mapped[str | None] = mapped_column(String(128))
+    paper_lease_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
     strategy_version: Mapped[StrategyVersion] = relationship()

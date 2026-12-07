@@ -16,7 +16,10 @@ from smart_engine.types import Timeframe as EngineTimeframe
 from smart_marketdata.types import Quote
 from smart_marketdata.types import Timeframe as MarketTimeframe
 
+from smart_worker.paper.state import PaperCheckpoint
+
 BarCallback = Callable[[Candle, AccountSnapshot], None]
+CheckpointCallback = Callable[[dict[str, object]], None]
 
 
 class PaperRunError(RuntimeError):
@@ -67,7 +70,7 @@ class BarBuilder:
         if quote.symbol != self.symbol:
             raise ValueError(f"quote symbol {quote.symbol} does not match {self.symbol}")
         price = quote.mid
-        open_time = self._floor(quote.time)
+        open_time = self.floor(quote.time)
         if self._current is None or open_time == self._current.open_time:
             if self._current is None:
                 self._current = _Bar(open_time, price, price, price, price, quote.spread, 1)
@@ -101,7 +104,39 @@ class BarBuilder:
             spread=bar.spread,
         )
 
-    def _floor(self, moment: datetime) -> datetime:
+    def dump(self) -> dict[str, object] | None:
+        bar = self._current
+        if bar is None:
+            return None
+        return {
+            "open_time": bar.open_time.isoformat(),
+            "open": str(bar.open),
+            "high": str(bar.high),
+            "low": str(bar.low),
+            "close": str(bar.close),
+            "spread": str(bar.spread),
+            "ticks": bar.ticks,
+        }
+
+    def load(self, payload: dict[str, object] | None) -> None:
+        if self._current is not None:
+            raise RuntimeError("bar builder already has an open bar")
+        if payload is None:
+            return
+        moment = datetime.fromisoformat(str(payload["open_time"]))
+        if moment.tzinfo is None or moment != self.floor(moment):
+            raise ValueError("partial bar must start on a timeframe boundary")
+        self._current = _Bar(
+            open_time=moment.astimezone(UTC),
+            open=Decimal(str(payload["open"])),
+            high=Decimal(str(payload["high"])),
+            low=Decimal(str(payload["low"])),
+            close=Decimal(str(payload["close"])),
+            spread=Decimal(str(payload["spread"])),
+            ticks=int(str(payload["ticks"])),
+        )
+
+    def floor(self, moment: datetime) -> datetime:
         seconds = int(moment.timestamp())
         step = int(self.timeframe.duration.total_seconds())
         return datetime.fromtimestamp(seconds - seconds % step, tz=UTC)
@@ -135,30 +170,75 @@ class PaperRunner:
             risk=risk,
             initial_balance=initial_balance,
         )
+        self._bars: list[Candle] = []
+        self._last_bar_open: datetime | None = None
+        self._order_cursor = 0
+        self._event_cursor = 0
+
+    def export_checkpoint(self) -> dict[str, object]:
+        return PaperCheckpoint(
+            symbol=self.symbol,
+            timeframe=self.timeframe.value,
+            bars=tuple(self._bars),
+            partial=self._builder.dump(),
+            last_bar_open=self._last_bar_open,
+        ).to_payload()
+
+    def restore(self, payload: dict[str, object]) -> None:
+        checkpoint = PaperCheckpoint.from_payload(payload)
+        if checkpoint.symbol != self.symbol or checkpoint.timeframe != self.timeframe.value:
+            raise ValueError("checkpoint does not match this paper runner")
+        if self._bars or self._builder.dump() is not None:
+            raise RuntimeError("paper runner already has state")
+        for bar in checkpoint.bars:
+            self._engine.step(bar)
+        self._bars = list(checkpoint.bars)
+        self._last_bar_open = checkpoint.last_bar_open
+        self._builder.load(checkpoint.partial)
+        if checkpoint.bars:
+            result = self._engine.result()
+            self._order_cursor = len(result.orders)
+            self._event_cursor = len(result.events)
 
     async def run(
         self,
         quotes: AsyncIterator[Quote],
         *,
         on_bar: BarCallback | None = None,
+        on_checkpoint: CheckpointCallback | None = None,
     ) -> PaperRunResult:
-        bars: list[Candle] = []
+        session: list[Candle] = []
         async for quote in quotes:
             self._source.value = quote.time
             _ = self.clock.now
+            if (
+                self._last_bar_open is not None
+                and self._builder.floor(quote.time) <= self._last_bar_open
+            ):
+                raise PaperRunError("quote is older than the checkpoint")
             candle = self._builder.update(quote)
             if candle is None:
                 continue
+            if self._last_bar_open is not None and candle.open_time <= self._last_bar_open:
+                raise PaperRunError("bar was already processed")
             snapshot = self._engine.step(candle)
-            bars.append(candle)
+            session.append(candle)
+            self._bars.append(candle)
+            self._last_bar_open = candle.open_time
             if on_bar is not None:
                 on_bar(candle, snapshot)
-        if not bars:
+            if on_checkpoint is not None:
+                on_checkpoint(self.export_checkpoint())
+        if not session and not self._bars:
             raise PaperRunError("quote stream produced no closed bars")
         result = self._engine.result()
+        orders = result.orders[self._order_cursor :]
+        events = result.events[self._event_cursor :]
+        self._order_cursor = len(result.orders)
+        self._event_cursor = len(result.events)
         return PaperRunResult(
-            bars=tuple(bars),
-            events=result.events,
-            orders=result.orders,
+            bars=tuple(session),
+            events=events,
+            orders=orders,
             final=result.final,
         )
