@@ -11,7 +11,7 @@ from uuid import UUID, uuid4
 import pytest
 from alembic import command
 from alembic.config import Config
-from smart_api.models.paper import PaperEquityPoint, PaperEvent
+from smart_api.models.paper import EquityPoint, PaperEvent
 from smart_api.models.strategy import Strategy, StrategyVersion
 from smart_api.models.strategy_instance import StrategyInstance
 from smart_api.models.user import User
@@ -96,7 +96,7 @@ async def seed(url: str) -> tuple[UUID, UUID]:
                         type="started",
                         payload={"balance": "10000"},
                     ),
-                    PaperEquityPoint(
+                    EquityPoint(
                         user_id=user.id,
                         instance_id=instance.id,
                         recorded_at=NOW,
@@ -124,8 +124,8 @@ async def inspect(url: str, instance_id: UUID) -> tuple[str, str, Decimal, int, 
             )
             points = await session.scalar(
                 select(func.count())
-                .select_from(PaperEquityPoint)
-                .where(PaperEquityPoint.instance_id == instance_id)
+                .select_from(EquityPoint)
+                .where(EquityPoint.instance_id == instance_id)
             )
             if instance is None:
                 return "missing", "missing", Decimal("0"), int(events or 0), int(points or 0)
@@ -180,7 +180,7 @@ def test_constraints_and_instance_cascade() -> None:
                     await session.commit()
             async with factory() as session:
                 session.add(
-                    PaperEquityPoint(
+                    EquityPoint(
                         user_id=user_id,
                         instance_id=instance_id,
                         recorded_at=NOW,
@@ -230,7 +230,7 @@ def test_migration_upgrade_and_downgrade() -> None:
         engine = create_async_engine(url, poolclass=NullPool)
         try:
             async with engine.connect() as connection:
-                for table in ("paper_events", "paper_equity_points"):
+                for table in ("paper_events", "equity_points"):
                     result = await connection.execute(
                         text("SELECT to_regclass(:name)"),
                         {"name": f"public.{table}"},

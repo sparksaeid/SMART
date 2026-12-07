@@ -15,6 +15,7 @@ from sqlalchemy import (
     Index,
     Numeric,
     String,
+    UniqueConstraint,
     Uuid,
     text,
 )
@@ -49,8 +50,8 @@ class PaperEvent(UUIDPrimaryKeyMixin, TenantScopedMixin, TimestampMixin, Base):
     )
 
 
-class PaperEquityPoint(UUIDPrimaryKeyMixin, TenantScopedMixin, TimestampMixin, Base):
-    __tablename__ = "paper_equity_points"
+class EquityPoint(UUIDPrimaryKeyMixin, TenantScopedMixin, TimestampMixin, Base):
+    __tablename__ = "equity_points"
     __table_args__ = (
         ForeignKeyConstraint(["user_id"], ["users.id"], ondelete="CASCADE"),
         ForeignKeyConstraint(
@@ -58,15 +59,23 @@ class PaperEquityPoint(UUIDPrimaryKeyMixin, TenantScopedMixin, TimestampMixin, B
             ["strategy_instances.id"],
             ondelete="CASCADE",
         ),
+        CheckConstraint("source IN ('paper', 'live')", name="source"),
         CheckConstraint("balance >= 0", name="balance"),
+        UniqueConstraint("instance_id", "recorded_at", "source", name="instance_recorded"),
         Index(
-            "ix_paper_equity_instance_recorded",
+            "ix_equity_instance_recorded",
             "instance_id",
             "recorded_at",
         ),
     )
 
     instance_id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), nullable=False)
+    source: Mapped[str] = mapped_column(
+        String(8),
+        default="paper",
+        server_default="paper",
+        nullable=False,
+    )
     recorded_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     balance: Mapped[Decimal] = mapped_column(Numeric(18, 8), nullable=False)
     equity: Mapped[Decimal] = mapped_column(Numeric(18, 8), nullable=False)
