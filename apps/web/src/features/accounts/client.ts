@@ -4,6 +4,8 @@ import { apiRequest } from "../../lib/api";
 import type {
   AccountClient,
   AccountCredentialsPayload,
+  AccountDetail,
+  AccountListResponse,
   AccountRecord,
   AccountValidation,
 } from "./types";
@@ -26,6 +28,18 @@ export const accountClient: AccountClient = {
       method: "POST",
       headers: authHeaders(token),
       body: JSON.stringify(payload),
+    });
+  },
+
+  list(token) {
+    return apiRequest<AccountListResponse>("/api/v1/accounts", {
+      headers: authHeaders(token),
+    });
+  },
+
+  get(token, accountId) {
+    return apiRequest<AccountDetail>(`/api/v1/accounts/${accountId}`, {
+      headers: authHeaders(token),
     });
   },
 };

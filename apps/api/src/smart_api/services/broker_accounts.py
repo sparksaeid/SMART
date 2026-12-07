@@ -13,7 +13,12 @@ from smart_brokers.errors import (
     Disconnected,
 )
 from smart_brokers.types import BrokerAccountInfo
-from smart_core.crypto import CredentialCipher, mask_secret
+from smart_core.crypto import (
+    CredentialCipher,
+    CredentialEnvelope,
+    CryptoError,
+    mask_secret,
+)
 from smart_core.errors import AppError, ErrorCode
 from smart_core.ids import uuid7
 from sqlalchemy import func, select
@@ -25,6 +30,7 @@ from smart_api.models.user import User
 from smart_api.schemas.account import (
     AccountCredentials,
     AccountResponse,
+    AccountSnapshotResponse,
     AccountValidationResponse,
 )
 
@@ -127,7 +133,41 @@ def account_response(account: BrokerAccount) -> AccountResponse:
         access_level=account.access_level,
         mode=account.mode,
         status=account.status,
+        last_sync_at=account.last_sync_at,
         created_at=account.created_at,
+    )
+
+
+def snapshot_response(info: BrokerAccountInfo) -> AccountSnapshotResponse:
+    return AccountSnapshotResponse(
+        currency=info.currency,
+        balance=info.balance,
+        equity=info.equity,
+        margin_used=info.margin_used,
+        free_margin=info.free_margin,
+        leverage=info.leverage,
+        trade_allowed=info.trade_allowed,
+        as_of=info.as_of,
+    )
+
+
+async def decrypt_credentials(
+    session: AsyncSession,
+    account: BrokerAccount,
+    cipher: CredentialCipher,
+) -> tuple[str, str]:
+    rows = (
+        await session.scalars(
+            select(AccountCredential).where(AccountCredential.account_id == account.id)
+        )
+    ).all()
+    envelopes = {row.kind: CredentialEnvelope.from_dict(row.envelope) for row in rows}
+    if "login" not in envelopes or "password" not in envelopes:
+        raise CryptoError("account credentials are incomplete")
+    aad = f"account:{account.id}"
+    return (
+        cipher.decrypt(envelopes["login"], aad=aad),
+        cipher.decrypt(envelopes["password"], aad=aad),
     )
 
 
