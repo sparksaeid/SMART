@@ -17,7 +17,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Start T-006-06a (private Wine bridge transport): a per-terminal JSON-lines RPC channel that implements Mt5Client, with typed timeouts/disconnects and no credentials in argv/logs. T-006-01/02/05 are done; T-006-06 (supervisor) follows. Cap active terminals at 2-3 on the current VPS; no deployment before v1.0.0.",
+  "next_action": "Start T-006-06 (TerminalSupervisor and capacity guard): start/stop/health/restart/idle-stop isolated Wine terminals, wire the private bridge channel, and enforce a 2-3 terminal cap on the current VPS. T-006-01/02/05/06a are done. No deployment before v1.0.0.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -145,6 +145,7 @@
       "T-006-01 done: isolated Wine/MT5 spike on the VPS proved login, account info, positions, history, M1 rates, symbol specs and a demo order round-trip (retcode 10009) with Aron demo; measured ~193 MB/8% CPU per terminal plus ~60 MB Python; ADR-0006 chooses the official MetaTrader5 package under Wine with per-account prefix/netns; cleanup left signal-trader untouched; evidence in docs/verification/mt5-spike.md",
       "T-006-02 done: read-only MonitorGateway and TradeGateway protocols with typed errors, frozen account/position/deal/order types and a deterministic simulated adapter; the monitor surface has no trade methods; 4 contract tests; full suite 291 backend; PR #79 merged at 6cb4f5c",
       "T-006-05 done: MT5 read-only adapter with a lazy vendor client, recorded-fixture mapping for account/positions/deals/specs/quotes, Aron suffix resolution, typed init/timeout/disconnect errors and a monitor-only gateway; 8 unit tests; full suite 299 backend; evidence in docs/verification/p6-mt5.md",
+      "T-006-06a done: JSON-lines bridge server for the Wine Python and a worker-side Mt5Client over a locked TCP channel; vendor records round-trip, timeouts/disconnects/errors are typed, and the password is scrubbed from errors and absent from argv; 9 integration tests; full suite 308 backend",
       "T-006-03 done: AES-256-GCM envelope encryption with HKDF-derived per-key KEKs, random per-record data keys, key-id rotation, AAD context binding, typed failures and tail-only masking; 8 security tests; full suite 284 backend; PR #76 merged at 89ae257",
       "T-006-04 done: broker_accounts, account_credentials (envelope JSONB, no plaintext columns) and terminals with tenant indexes, status/access/mode checks, one terminal and one credential per kind, cascades and a reversible migration; 3 integration tests; full suite 287 backend; PR #77 merged at c5a551d"
     ]

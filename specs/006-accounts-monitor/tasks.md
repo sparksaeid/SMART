@@ -50,6 +50,7 @@
 - **Depends**: T-006-01, T-006-02
 
 ### T-006-06a - Add the private Wine bridge transport
+- **Status**: done 2026-12-07
 - **Goal**: Implement `Mt5Client` over a per-terminal JSON-lines RPC channel so the Linux
   worker can use the in-Wine adapter without importing `MetaTrader5` locally.
 - **Files**: `packages/brokers/src/smart_brokers/mt5/bridge.py`,
