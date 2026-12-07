@@ -48,6 +48,7 @@ class Settings(BaseSettings):
     rate_limit_read_per_minute: int = Field(120, ge=1)
     rate_limit_write_per_minute: int = Field(60, ge=1)
     rate_limit_window_seconds: int = Field(60, ge=1)
+    account_validation_per_minute: int = Field(5, ge=1)
 
     credential_master_key: SecretStr = SecretStr("")
     credential_key_id: str = "dev-1"
@@ -56,7 +57,7 @@ class Settings(BaseSettings):
     live_trading_enabled: bool = True
     min_paper_days: int = Field(7, ge=0)
     max_accounts_per_user: int = Field(3, ge=1)
-    max_active_terminals: int = Field(20, ge=1)
+    max_active_terminals: int = Field(3, ge=1)
     backtest_max_concurrent_per_user: int = Field(2, ge=1)
     backtest_max_years: int = Field(5, ge=1)
     backtest_daily_quota: int = Field(30, ge=1)

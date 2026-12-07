@@ -71,6 +71,7 @@
 - **Depends**: T-006-06a
 
 ### T-006-07 - Add the account wizard and validation API
+- **Status**: done 2026-12-07
 - **Goal**: Broker -> credentials -> verify wizard; validate before save; friendly errors.
 - **Files**: `apps/api/src/smart_api/routers/accounts.py`, `apps/web/src/features/accounts/AddAccount/*`.
 - **Acceptance**: wrong server/password/timeout messages; nothing saved on failure; rate-limited.
@@ -78,13 +79,25 @@
 - **Requirements**: FR-010, FR-011, FR-012, SEC-007
 - **Depends**: T-006-04, T-006-05
 
+### T-006-07b - Wire account validation to the terminal supervisor
+- **Goal**: Replace the unavailable validator with a one-shot supervisor-backed MT5 login: start
+  the isolated terminal, connect the bridge, read the account, then stop the terminal.
+- **Files**: `apps/api/src/smart_api/services/account_validation.py`,
+  `apps/worker/src/smart_worker/terminals/*`, `deploy/` terminal wrapper.
+- **Acceptance**: a real Aron demo login validates through the bridge; auth/timeout/disconnect map
+  to the existing API codes; the terminal stops after the attempt.
+- **Test**: `tests/integration/test_account_validation_wiring.py` (fake bridge) plus a recorded
+  VPS demo check.
+- **Requirements**: FR-011, SEC-007, TP-2, TP-5
+- **Depends**: T-006-06, T-006-07
+
 ### T-006-08 - Build the account list and detail
 - **Goal**: Status dot, balances/equity/margin/leverage/currency, last sync, disconnect.
 - **Files**: `apps/web/src/features/accounts/{List,Detail}.tsx`.
 - **Acceptance**: status and balances match the API; loading/empty/error states exist.
 - **Test**: `apps/web/src/features/accounts/*.test.tsx`
 - **Requirements**: FR-013, FR-015
-- **Depends**: T-006-07
+- **Depends**: T-006-07b
 
 ### T-006-09 - Add account deletion and credential wipe
 - **Goal**: Confirm, stop the terminal, wipe ciphertext and audit; revoke provider connection.

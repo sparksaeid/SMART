@@ -12,6 +12,7 @@ dependencies = [
     "pyjwt>=2.9",
     "redis>=5.2",
     "smart-core",
+    "smart-brokers",
     "smart-marketdata",
     "sqlalchemy[asyncio]>=2.0.36",
     "uvicorn[standard]>=0.32",
@@ -22,6 +23,7 @@ smartctl = "smart_api.cli.main:main"
 
 [tool.uv.sources]
 smart-core = { workspace = true }
+smart-brokers = { workspace = true }
 smart-marketdata = { workspace = true }
 
 [build-system]

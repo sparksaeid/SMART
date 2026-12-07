@@ -21,6 +21,7 @@ from sqlalchemy import text
 from smart_api.db import create_engine, create_session_factory
 from smart_api.middleware.rate_limit import RateLimitMiddleware
 from smart_api.middleware.security import SecurityHeadersMiddleware
+from smart_api.routers.accounts import router as accounts_router
 from smart_api.routers.admin_data import router as admin_data_router
 from smart_api.routers.auth import router as auth_router
 from smart_api.routers.backtests import router as backtests_router
@@ -32,6 +33,7 @@ from smart_api.routers.notifications import router as notifications_router
 from smart_api.routers.settings import router as settings_router
 from smart_api.routers.strategies import router as strategies_router
 from smart_api.services.backtest_queue import BacktestQueue, LazyArqQueue
+from smart_api.services.broker_accounts import AccountValidator, UnavailableAccountValidator
 from smart_api.ws.backtest import router as ws_backtest_router
 from smart_api.ws.hub import ProgressHub, RedisProgressHub
 
@@ -114,6 +116,7 @@ def create_app(
     *,
     progress_hub: ProgressHub | None = None,
     backtest_queue: BacktestQueue | None = None,
+    account_validator: AccountValidator | None = None,
 ) -> FastAPI:
     resolved = settings or get_settings()
     configure_logging(resolved.log_level, json_logs=resolved.app_env != "dev")
@@ -122,6 +125,7 @@ def create_app(
     app.state.settings = resolved
     app.state.progress_hub = progress_hub
     app.state.backtest_queue = backtest_queue
+    app.state.account_validator = account_validator or UnavailableAccountValidator()
     app.add_exception_handler(AppError, _app_error_handler)
     app.add_exception_handler(RequestValidationError, _validation_error_handler)
 
@@ -151,6 +155,7 @@ def create_app(
         return response
 
     app.include_router(auth_router, prefix="/api/v1")
+    app.include_router(accounts_router, prefix="/api/v1")
     app.include_router(backtests_router, prefix="/api/v1")
     app.include_router(admin_data_router, prefix="/api/v1")
     app.include_router(consent_router, prefix="/api/v1")

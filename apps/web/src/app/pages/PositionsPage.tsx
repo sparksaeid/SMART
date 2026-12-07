@@ -16,7 +16,7 @@ export function PositionsPage() {
         title={t("shell.positionsEmpty")}
         description={t("shell.positionsEmptyBody")}
         actionLabel={t("shell.connectAccount")}
-        onAction={() => navigate("/more")}
+        onAction={() => navigate("/accounts/add")}
       />
     </Card>
   );
