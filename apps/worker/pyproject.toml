@@ -11,6 +11,7 @@ dependencies = [
     "smart-engine",
     "smart-brokers",
     "smart-marketdata",
+    "smart-news",
     "smart-strategy-sdk",
     "smart-risk",
     "sqlalchemy>=2.0.36",
@@ -21,6 +22,7 @@ smart-core = { workspace = true }
 smart-engine = { workspace = true }
 smart-brokers = { workspace = true }
 smart-marketdata = { workspace = true }
+smart-news = { workspace = true }
 smart-strategy-sdk = { workspace = true }
 smart-risk = { workspace = true }
 
