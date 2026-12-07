@@ -102,6 +102,7 @@
 - **Depends**: T-006-07b
 
 ### T-006-09 - Add account deletion and credential wipe
+- **Status**: done 2026-12-07
 - **Goal**: Confirm, stop the terminal, wipe ciphertext and audit; revoke provider connection.
 - **Files**: `apps/api/src/smart_api/services/accounts.py`, `apps/web/src/features/accounts/DeleteSheet.tsx`.
 - **Acceptance**: terminal stops, ciphertext is gone, syncs stop, audit entry exists.

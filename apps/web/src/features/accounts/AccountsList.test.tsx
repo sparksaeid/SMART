@@ -25,6 +25,7 @@ function makeClient(overrides: Partial<AccountClient> = {}): AccountClient {
     create: vi.fn(),
     list: vi.fn(async () => ({ items: [ACCOUNT] })),
     get: vi.fn(),
+    delete: vi.fn(),
     ...overrides,
   };
 }

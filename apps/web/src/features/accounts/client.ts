@@ -42,4 +42,11 @@ export const accountClient: AccountClient = {
       headers: authHeaders(token),
     });
   },
+
+  delete(token, accountId) {
+    return apiRequest<void>(`/api/v1/accounts/${accountId}`, {
+      method: "DELETE",
+      headers: authHeaders(token),
+    });
+  },
 };

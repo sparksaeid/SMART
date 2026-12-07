@@ -43,6 +43,15 @@ class RateLimitStore(Protocol):
     async def ttl(self, key: str) -> int: ...
 
 
+class AccountTerminator(Protocol):
+    def stop(self, account_id: str) -> None: ...
+
+
+class NoopAccountTerminator:
+    def stop(self, account_id: str) -> None:
+        return None
+
+
 class AccountValidator(Protocol):
     async def validate(
         self,
@@ -262,3 +271,36 @@ async def enforce_validation_limit(
         raise
     except Exception:  # pragma: no cover - Redis outage policy
         return
+
+
+async def delete_broker_account(
+    session: AsyncSession,
+    user: User,
+    account_id: UUID,
+    *,
+    terminator: AccountTerminator | None = None,
+) -> None:
+    account = await session.scalar(
+        select(BrokerAccount).where(
+            BrokerAccount.id == account_id,
+            BrokerAccount.user_id == user.id,
+        )
+    )
+    if account is None:
+        raise AppError(ErrorCode.NOT_FOUND, "Account not found", status_code=404)
+    if terminator is not None:
+        terminator.stop(str(account.id))
+    await write_audit(
+        session,
+        actor_id=user.id,
+        action="account.deleted",
+        entity="broker_account",
+        entity_id=str(account.id),
+        diff={
+            "broker": account.broker,
+            "server": account.server,
+            "login_masked": account.login_masked,
+        },
+    )
+    await session.delete(account)
+    await session.commit()

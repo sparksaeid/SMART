@@ -99,6 +99,40 @@ Behavior notes:
 - Disconnect/delete is intentionally T-006-09; the detail screen links to positions and refresh
   but does not pretend a delete endpoint exists yet.
 
+## T-006-09 - Account deletion and credential wipe
+
+Status: done 2026-12-07
+Files: `apps/api/src/smart_api/services/broker_accounts.py`,
+`apps/api/src/smart_api/routers/accounts.py`,
+`apps/web/src/features/accounts/{AccountDetail,DeleteSheet}.tsx`,
+`tests/integration/test_account_delete.py`.
+
+Evidence:
+
+| Check | Result |
+|-------|--------|
+| `uv run pytest tests/integration/test_account_delete.py -q` | **2 passed** |
+| `npm --prefix apps/web run test` | **91 passed** (2 new delete-flow tests) |
+| `uv run pytest -m "not slow"` with local Postgres + Redis | **328 passed, 1 deselected** |
+| `uv run ruff check .` / `ruff format --check .` / `uv run mypy .` | pass (265 source files) |
+| `npm --prefix apps/web run lint` / `typecheck` / `build` / `format:check` | pass |
+
+Behavior notes:
+
+- `DELETE /accounts/{id}` is tenant-scoped: a foreign id returns 404 and never reaches the
+  terminator. It calls the injected `AccountTerminator` (default no-op), writes an
+  `account.deleted` audit entry with broker/server/masked login, deletes the account and relies on
+  the FK cascade to remove both credential envelopes and the terminal row, then returns 204.
+- The test asserts zero accounts, zero credential envelopes, exactly one deletion audit for that
+  id, the terminator call and a 404 on repeat. The foreign-user test asserts the account and audit
+  remain untouched.
+- The detail screen adds a danger action that opens a modal sheet with the masked login, an
+  irreversible warning and cancel/confirm; Escape and backdrop close it unless the request is in
+  flight. A failed delete keeps the sheet open with a localized error.
+- `AccountTerminator` is the seam for the live supervisor. Monitoring terminals are not long-lived
+  yet (T-006-10); when they are, the same account id will stop the process before the rows go away.
+  The default no-op is explicit, not a claim that a live process was stopped.
+
 ## Remaining account work
 
 - T-006-07b: supervisor-backed validation against a real Aron demo.

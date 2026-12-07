@@ -1,4 +1,5 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { MemoryRouter } from "react-router-dom";
 
@@ -34,6 +35,7 @@ function makeClient(overrides: Partial<AccountClient> = {}): AccountClient {
     create: vi.fn(),
     list: vi.fn(),
     get: vi.fn(async () => DETAIL),
+    delete: vi.fn(),
     ...overrides,
   };
 }
@@ -83,5 +85,37 @@ describe("AccountDetail", () => {
 
     expect(await screen.findByText("Could not load the account")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Try again" })).toBeInTheDocument();
+  });
+
+  it("confirms disconnect and calls the delete endpoint", async () => {
+    const user = userEvent.setup();
+    const client = makeClient();
+    renderScreen(client);
+
+    await screen.findByText("••••5678");
+    await user.click(screen.getByRole("button", { name: "Disconnect account" }));
+    const dialog = screen.getByRole("dialog");
+    expect(within(dialog).getByText("This cannot be undone")).toBeInTheDocument();
+    await user.click(within(dialog).getByRole("button", { name: "Disconnect account" }));
+
+    await waitFor(() => expect(client.delete).toHaveBeenCalledWith("token", "account-1"));
+  });
+
+  it("keeps the sheet open and shows an error when delete fails", async () => {
+    const user = userEvent.setup();
+    const client = makeClient({
+      delete: vi.fn(async () => {
+        throw new Error("network");
+      }),
+    });
+    renderScreen(client);
+
+    await screen.findByText("••••5678");
+    await user.click(screen.getByRole("button", { name: "Disconnect account" }));
+    const dialog = screen.getByRole("dialog");
+    await user.click(within(dialog).getByRole("button", { name: "Disconnect account" }));
+
+    expect(await screen.findByText("Could not disconnect")).toBeInTheDocument();
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
   });
 });

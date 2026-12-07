@@ -56,4 +56,5 @@ export interface AccountClient {
   create(token: string, payload: AccountCredentialsPayload): Promise<AccountRecord>;
   list(token: string): Promise<AccountListResponse>;
   get(token: string, accountId: string): Promise<AccountDetail>;
+  delete(token: string, accountId: string): Promise<void>;
 }
