@@ -131,6 +131,7 @@
 - **Depends**: T-006-07b, T-006-10
 
 ### T-006-11 - Build history filters and CSV export
+- **Status**: done 2026-12-07
 - **Goal**: Date/symbol/side/result/source filters, infinite scroll and export.
 - **Files**: `apps/api/src/smart_api/routers/history.py`, `apps/web/src/features/history/*`.
 - **Acceptance**: filters match the fixture; export rows are exact and tenant-scoped.
@@ -144,7 +145,7 @@
 - **Acceptance**: markers/prices match the trade; RTL and reduced-motion pass.
 - **Test**: `apps/web/src/features/positions/PositionDetail.test.tsx`
 - **Requirements**: FR-022, UX-012
-- **Depends**: T-006-10
+- **Depends**: T-006-10b
 
 ### T-006-13 - Compute account statistics
 - **Goal**: P/L periods, win rate, profit factor, avg R, max DD, best/worst, calendar heatmap.

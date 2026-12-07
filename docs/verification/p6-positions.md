@@ -34,6 +34,39 @@ Behavior notes:
   1 s -> 15 s exponential backoff; malformed frames are ignored and unmount closes the socket.
   It is ready for the positions/detail screens in T-006-11/T-006-12.
 
+## T-006-11 - History filters and CSV export
+
+Status: done 2026-12-07
+Files: `apps/api/src/smart_api/routers/history.py`,
+`apps/api/src/smart_api/services/history.py`,
+`apps/web/src/features/history/{HistoryScreen,client,types}.tsx`,
+`tests/integration/test_history_api.py`.
+
+Evidence:
+
+| Check | Result |
+|-------|--------|
+| `uv run pytest tests/integration/test_history_api.py -q` | **2 passed** |
+| `npm --prefix apps/web run test` | **97 passed** (3 new history tests) |
+| `uv run pytest -m "not slow"` with local Postgres + Redis | **333 passed, 1 deselected** |
+| `uv run ruff check .` / `ruff format --check .` / `uv run mypy .` | pass (273 source files) |
+| `npm --prefix apps/web run lint` / `typecheck` / `build` / `format:check` | pass |
+
+Behavior notes:
+
+- `GET /accounts/{id}/history` is tenant-scoped and filters by date range, canonical symbol, side,
+  result (win/loss/breakeven) and source (smart/manual/unknown), newest first. Keyset pagination
+  uses a base64 cursor of `(closed_at, deal_id)` and a 1-200 limit; a malformed cursor is 422.
+- `GET /accounts/{id}/history/export` applies the same filters, writes an exact UTF-8 BOM CSV with
+  deal/position/symbol/side/volume/price/profit/commission/swap/entry/source/result/closed_at and
+  sets an attachment filename. Foreign accounts are 404 on both endpoints.
+- The Mini App history screen has date/symbol/side/result/source controls, a load-more fallback plus
+  an IntersectionObserver sentinel for infinite scroll, result badges, signed P/L, and a CSV
+  download. Loading/empty/error/export-error states are localized in fa/en.
+- `HistoryProvider` is the seam for the terminal-backed deal source; the default returns an empty
+  page until T-006-10b wires the persistent gateway. The API/CSV contract is already exact and
+  tenant-safe.
+
 ## T-006-10b - Persistent stream wiring
 
 Status: pending

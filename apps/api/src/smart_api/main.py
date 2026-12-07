@@ -27,6 +27,7 @@ from smart_api.routers.auth import router as auth_router
 from smart_api.routers.backtests import router as backtests_router
 from smart_api.routers.consent import router as consent_router
 from smart_api.routers.data import router as data_router
+from smart_api.routers.history import router as history_router
 from smart_api.routers.instances import router as instances_router
 from smart_api.routers.me import router as me_router
 from smart_api.routers.notifications import router as notifications_router
@@ -40,6 +41,7 @@ from smart_api.services.broker_accounts import (
     NoopAccountTerminator,
     UnavailableAccountValidator,
 )
+from smart_api.services.history import HistoryProvider, UnavailableHistoryProvider
 from smart_api.ws.account import router as ws_account_router
 from smart_api.ws.backtest import router as ws_backtest_router
 from smart_api.ws.hub import ProgressHub, RedisProgressHub
@@ -126,6 +128,7 @@ def create_app(
     account_validator: AccountValidator | None = None,
     account_terminator: AccountTerminator | None = None,
     account_stream: AccountStreamProvider | None = None,
+    history_provider: HistoryProvider | None = None,
 ) -> FastAPI:
     resolved = settings or get_settings()
     configure_logging(resolved.log_level, json_logs=resolved.app_env != "dev")
@@ -137,6 +140,7 @@ def create_app(
     app.state.account_validator = account_validator or UnavailableAccountValidator()
     app.state.account_terminator = account_terminator or NoopAccountTerminator()
     app.state.account_stream = account_stream or UnavailableAccountStream()
+    app.state.history_provider = history_provider or UnavailableHistoryProvider()
     app.add_exception_handler(AppError, _app_error_handler)
     app.add_exception_handler(RequestValidationError, _validation_error_handler)
 
@@ -171,6 +175,7 @@ def create_app(
     app.include_router(admin_data_router, prefix="/api/v1")
     app.include_router(consent_router, prefix="/api/v1")
     app.include_router(data_router, prefix="/api/v1")
+    app.include_router(history_router, prefix="/api/v1")
     app.include_router(instances_router, prefix="/api/v1")
     app.include_router(me_router, prefix="/api/v1")
     app.include_router(notifications_router, prefix="/api/v1")
