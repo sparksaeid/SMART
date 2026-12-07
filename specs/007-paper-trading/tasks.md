@@ -32,6 +32,7 @@
 - **Depends**: T-007-02, T-002-10
 
 ### T-007-04 - Checkpoint and resume instance state
+- **Status**: done 2026-12-07
 - **Goal**: Durable state after each batch, lease-based single runner and crash resume.
 - **Files**: `apps/worker/src/smart_worker/paper/state.py`.
 - **Acceptance**: three kill/restart cycles produce zero duplicate trades.
