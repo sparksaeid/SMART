@@ -14,6 +14,7 @@ dependencies = [
     "smart-core",
     "smart-brokers",
     "smart-marketdata",
+    "smart-worker",
     "sqlalchemy[asyncio]>=2.0.36",
     "uvicorn[standard]>=0.32",
 ]
@@ -25,6 +26,7 @@ smartctl = "smart_api.cli.main:main"
 smart-core = { workspace = true }
 smart-brokers = { workspace = true }
 smart-marketdata = { workspace = true }
+smart-worker = { workspace = true }
 
 [build-system]
 requires = ["hatchling>=1.27"]

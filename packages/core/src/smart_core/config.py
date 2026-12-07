@@ -43,6 +43,8 @@ class Settings(BaseSettings):
     redis_url: str = "redis://localhost:6379/0"
     data_dir: Path = Path("./data")
     strategies_dir: Path = Path("packages/strategies")
+    brokers_config_path: Path = Path("brokers.yaml")
+    terminal_prefix_root: Path = Path("/opt/smart/terminals")
 
     rate_limit_auth_per_minute: int = Field(10, ge=1)
     rate_limit_read_per_minute: int = Field(120, ge=1)

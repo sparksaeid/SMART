@@ -80,6 +80,7 @@
 - **Depends**: T-006-04, T-006-05
 
 ### T-006-07b - Wire account validation to the terminal supervisor
+- **Status**: done 2026-12-07 (wiring; real demo check pending owner credentials)
 - **Goal**: Replace the unavailable validator with a one-shot supervisor-backed MT5 login: start
   the isolated terminal, connect the bridge, read the account, then stop the terminal.
 - **Files**: `apps/api/src/smart_api/services/account_validation.py`,
