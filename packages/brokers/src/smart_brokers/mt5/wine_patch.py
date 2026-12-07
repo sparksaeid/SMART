@@ -23,11 +23,11 @@ _CALLBACKS: list[Any] = []
 
 
 def apply_ipc_patch() -> bool:
-    if getattr(ctypes, "WinDLL", None) is None:
+    WinDLL = vars(ctypes).get("WinDLL")
+    winfunctype = vars(ctypes).get("WINFUNCTYPE")
+    if WinDLL is None or winfunctype is None:
         return False
     try:
-        WinDLL = getattr(ctypes, "WinDLL")
-        winfunctype = getattr(ctypes, "WINFUNCTYPE")
         kernel32 = WinDLL("kernel32", use_last_error=True)
         get_module_handle = kernel32.GetModuleHandleW
         get_module_handle.argtypes = [wintypes.LPCWSTR]
