@@ -1,3 +1,53 @@
-"""Broker gateway ports and adapters."""
+"""Broker gateway ports, typed errors and adapters."""
+
+from smart_brokers.errors import (
+    AuthError,
+    BrokerError,
+    BrokerTimeout,
+    CapacityError,
+    Disconnected,
+    InvalidRequest,
+    PositionNotFound,
+    ReadOnlyViolation,
+    UnknownSymbol,
+)
+from smart_brokers.gateway import MonitorGateway, TradeGateway
+from smart_brokers.simulated import SimulatedGateway, SimulatedTradeGateway
+from smart_brokers.types import (
+    AccessLevel,
+    BrokerAccountInfo,
+    BrokerDeal,
+    BrokerPosition,
+    BrokerSide,
+    DealEntry,
+    DealSource,
+    OrderReceipt,
+    OrderRequest,
+)
+
+__all__ = [
+    "AccessLevel",
+    "AuthError",
+    "BrokerAccountInfo",
+    "BrokerDeal",
+    "BrokerError",
+    "BrokerPosition",
+    "BrokerSide",
+    "BrokerTimeout",
+    "CapacityError",
+    "DealEntry",
+    "DealSource",
+    "Disconnected",
+    "InvalidRequest",
+    "MonitorGateway",
+    "OrderReceipt",
+    "OrderRequest",
+    "PositionNotFound",
+    "ReadOnlyViolation",
+    "SimulatedGateway",
+    "SimulatedTradeGateway",
+    "TradeGateway",
+    "UnknownSymbol",
+]
 
 __version__ = "1.0.0"

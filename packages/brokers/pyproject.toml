@@ -3,7 +3,11 @@ name = "smart-brokers"
 version = "1.0.0"
 description = "Broker gateway ports and adapters."
 requires-python = ">=3.12,<3.13"
-dependencies = []
+dependencies = ["smart-core", "smart-marketdata"]
+
+[tool.uv.sources]
+smart-core = { workspace = true }
+smart-marketdata = { workspace = true }
 
 [build-system]
 requires = ["hatchling>=1.27"]
