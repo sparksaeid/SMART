@@ -17,7 +17,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Start T-006-10 (positions and equity WebSocket): account:{id} channel with tenant checks, live P/L, heartbeat/reconnect and the positions UI. T-006-09 is done; T-006-07b's real Aron demo check is still pending owner credentials. No deployment before v1.0.0.",
+  "next_action": "Start T-006-11 (history filters and CSV export): date/symbol/side/result/source filters, infinite scroll, tenant-scoped export. T-006-10 is done; T-006-10b (persistent stream) and the real Aron demo checks await owner credentials. No deployment before v1.0.0.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -151,6 +151,7 @@
       "T-006-07b done (wiring): SupervisorAccountValidator starts one isolated terminal, logs in through the bridge, reads the account and always stops it; Aron <-> EURUSD. registry entry, terminal prefix/config settings and supervisor factory; 2 fake-bridge tests; real Aron demo check pending owner credentials",
       "T-006-08 done: tenant-scoped GET /accounts and GET /accounts/{id} with masked login, status, last sync and a validator-backed snapshot; broker failure marks the account error and returns snapshot null; fa/en list/detail with loading/empty/error, status badges and refresh; 2 backend + 6 frontend tests; full suite 326 backend / 89 frontend",
       "T-006-09 done: tenant-scoped DELETE /accounts/{id} with terminator seam, account.deleted audit, cascade credential/terminal wipe and 204; foreign id 404 and repeat 404; fa/en confirmation sheet with irreversible warning, Escape/backdrop close and failure state; 2 backend + 2 frontend tests; full suite 328 backend / 91 frontend",
+      "T-006-10 done: tenant-scoped account WebSocket with 4401/4404 auth, account/positions snapshots every 0.75s, 15s heartbeat, ping/pong, unavailable frames and a reconnecting usePositions hook with 1s-15s backoff; 3 backend + 3 frontend tests; full suite 331 backend / 94 frontend; persistent provider wiring split to T-006-10b",
       "T-006-03 done: AES-256-GCM envelope encryption with HKDF-derived per-key KEKs, random per-record data keys, key-id rotation, AAD context binding, typed failures and tail-only masking; 8 security tests; full suite 284 backend; PR #76 merged at 89ae257",
       "T-006-04 done: broker_accounts, account_credentials (envelope JSONB, no plaintext columns) and terminals with tenant indexes, status/access/mode checks, one terminal and one credential per kind, cascades and a reversible migration; 3 integration tests; full suite 287 backend; PR #77 merged at c5a551d"
     ]

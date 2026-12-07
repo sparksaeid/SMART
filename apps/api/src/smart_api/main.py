@@ -32,6 +32,7 @@ from smart_api.routers.me import router as me_router
 from smart_api.routers.notifications import router as notifications_router
 from smart_api.routers.settings import router as settings_router
 from smart_api.routers.strategies import router as strategies_router
+from smart_api.services.account_stream import AccountStreamProvider, UnavailableAccountStream
 from smart_api.services.backtest_queue import BacktestQueue, LazyArqQueue
 from smart_api.services.broker_accounts import (
     AccountTerminator,
@@ -39,6 +40,7 @@ from smart_api.services.broker_accounts import (
     NoopAccountTerminator,
     UnavailableAccountValidator,
 )
+from smart_api.ws.account import router as ws_account_router
 from smart_api.ws.backtest import router as ws_backtest_router
 from smart_api.ws.hub import ProgressHub, RedisProgressHub
 
@@ -123,6 +125,7 @@ def create_app(
     backtest_queue: BacktestQueue | None = None,
     account_validator: AccountValidator | None = None,
     account_terminator: AccountTerminator | None = None,
+    account_stream: AccountStreamProvider | None = None,
 ) -> FastAPI:
     resolved = settings or get_settings()
     configure_logging(resolved.log_level, json_logs=resolved.app_env != "dev")
@@ -133,6 +136,7 @@ def create_app(
     app.state.backtest_queue = backtest_queue
     app.state.account_validator = account_validator or UnavailableAccountValidator()
     app.state.account_terminator = account_terminator or NoopAccountTerminator()
+    app.state.account_stream = account_stream or UnavailableAccountStream()
     app.add_exception_handler(AppError, _app_error_handler)
     app.add_exception_handler(RequestValidationError, _validation_error_handler)
 
@@ -173,6 +177,7 @@ def create_app(
     app.include_router(settings_router, prefix="/api/v1")
     app.include_router(strategies_router, prefix="/api/v1")
     app.include_router(ws_backtest_router, prefix="/api/v1")
+    app.include_router(ws_account_router, prefix="/api/v1")
 
     @app.get("/healthz", tags=["ops"])
     async def healthz() -> dict[str, str]:
