@@ -51,6 +51,7 @@
 - **Depends**: T-005-14, T-003-12
 
 ### T-011-06 - Set up backups and run a restore drill
+- **Status**: done 2026-12-08
 - **Goal**: Nightly pg_dump + candle snapshot, off-server target, restore into a disposable DB.
 - **Files**: `deploy/backup/*`, `docs/runbooks/backup-restore.md`.
 - **Acceptance**: restore completes within RTO; health and a sample backtest pass; recorded.
