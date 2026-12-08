@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
-from typing import Literal
+from typing import Literal, cast
 from uuid import UUID
 
 from smart_core.config import Settings
@@ -14,8 +14,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from smart_api.models.backtest import BacktestRun
 from smart_api.models.user import User
+from smart_api.models.user_limit import UserLimit
+from smart_api.schemas.admin_users import Overflow
 
-Overflow = Literal["reject", "queue"]
 Action = Literal["allow", "queue", "reject"]
 
 
@@ -121,7 +122,20 @@ async def check_limits(
     now: datetime,
     overrides: Mapping[UUID, LimitPolicy] | None = None,
 ) -> LimitDecision:
-    policy = policy_for_user(user, settings, overrides)
+    if overrides is not None and user.id in overrides:
+        policy = overrides[user.id]
+    else:
+        stored = await session.scalar(select(UserLimit).where(UserLimit.user_id == user.id))
+        policy = (
+            LimitPolicy(
+                max_concurrent=stored.max_concurrent,
+                max_years=stored.max_years,
+                daily_quota=stored.daily_quota,
+                overflow=cast(Overflow, stored.overflow),
+            )
+            if stored is not None
+            else policy_from_settings(settings)
+        )
     return evaluate_limits(
         active_runs=await active_run_count(session, user.id),
         runs_today=await runs_today_count(session, user.id, now),

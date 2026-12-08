@@ -23,6 +23,7 @@
 - **Depends**: T-005-09, T-006-15
 
 ### T-010-03 - Build user search, support view and suspension
+- **Status**: done 2026-12-08
 - **Goal**: Search, redacted support view, suspend/unsuspend, limits/quota editing.
 - **Files**: `apps/api/src/smart_api/routers/admin_users.py`, `apps/web/src/features/admin/Users/*`.
 - **Acceptance**: no credential fields returned; suspension blocks API; actions audited.

@@ -17,6 +17,7 @@ from smart_api.models.strategy import Strategy, StrategyVersion
 from smart_api.models.strategy_instance import StrategyInstance
 from smart_api.models.trade import Trade
 from smart_api.models.user import User
+from smart_api.models.user_limit import UserLimit
 from smart_api.models.user_settings import UserSettings
 from smart_api.models.version_deprecation import VersionDeprecation
 
@@ -42,6 +43,7 @@ __all__ = [
     "Terminal",
     "Trade",
     "User",
+    "UserLimit",
     "UserSettings",
     "VersionDeprecation",
 ]
