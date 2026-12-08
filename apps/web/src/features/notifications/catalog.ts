@@ -25,6 +25,7 @@ export const TYPE_ICONS: Record<NotificationType, LucideIcon> = {
   risk_guard_triggered: ShieldAlert,
   instance_paused: PauseCircle,
   instance_stopped: Square,
+  version_force_stopped: PauseCircle,
   connection_lost: WifiOff,
   connection_restored: Wifi,
   news_protection: Newspaper,
@@ -44,6 +45,7 @@ export const TYPE_GROUPS: { key: string; types: NotificationType[] }[] = [
       "connection_restored",
       "instance_paused",
       "instance_stopped",
+      "version_force_stopped",
       "news_protection",
     ],
   },
@@ -61,5 +63,6 @@ export const TYPE_GROUPS: { key: string; types: NotificationType[] }[] = [
 export const CRITICAL_TYPES: NotificationType[] = [
   "risk_guard_triggered",
   "instance_stopped",
+  "version_force_stopped",
   "connection_lost",
 ];

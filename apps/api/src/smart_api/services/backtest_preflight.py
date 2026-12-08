@@ -36,13 +36,44 @@ def build_snapshot(
         raise PreflightError("instance is not runnable")
     if not instance.params:
         raise PreflightError("instance has no parameters")
+    return _snapshot(instance, version, dict(instance.params), request, now)
 
+
+def build_snapshot_for_version(
+    instance: StrategyInstance,
+    pinned: StrategyVersion,
+    version: StrategyVersion,
+    params: dict[str, Any],
+    request: BacktestRequest,
+    *,
+    now: datetime,
+) -> BacktestSnapshot:
+    if version.strategy_id != pinned.strategy_id:
+        raise PreflightError("version belongs to a different strategy")
+    if request.instance_id != instance.id:
+        raise PreflightError("request instance does not match the snapshot")
+    if version.status != "published":
+        raise PreflightError("only published strategy versions can run")
+    if instance.status not in {"draft", "active"}:
+        raise PreflightError("instance is not runnable")
+    if not params:
+        raise PreflightError("version has no parameters")
+    return _snapshot(instance, version, params, request, now)
+
+
+def _snapshot(
+    instance: StrategyInstance,
+    version: StrategyVersion,
+    params: dict[str, Any],
+    request: BacktestRequest,
+    now: datetime,
+) -> BacktestSnapshot:
     strategy = StrategySnapshot(
         instance_id=instance.id,
         name=instance.name,
         strategy_key=version.strategy.key,
         version=version.version,
-        params=dict(instance.params),
+        params=params,
         symbols=list(instance.symbols),
         timeframe=Timeframe(instance.timeframe),
     )

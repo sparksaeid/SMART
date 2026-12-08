@@ -8,6 +8,7 @@ export type NotificationType =
   | "risk_guard_triggered"
   | "instance_paused"
   | "instance_stopped"
+  | "version_force_stopped"
   | "connection_lost"
   | "connection_restored"
   | "news_protection"

@@ -13,6 +13,7 @@ class NotificationType(StrEnum):
     RISK_GUARD_TRIGGERED = "risk_guard_triggered"
     INSTANCE_PAUSED = "instance_paused"
     INSTANCE_STOPPED = "instance_stopped"
+    VERSION_FORCE_STOPPED = "version_force_stopped"
     CONNECTION_LOST = "connection_lost"
     CONNECTION_RESTORED = "connection_restored"
     NEWS_PROTECTION = "news_protection"
@@ -25,6 +26,7 @@ CRITICAL_TYPES: frozenset[NotificationType] = frozenset(
     {
         NotificationType.RISK_GUARD_TRIGGERED,
         NotificationType.INSTANCE_STOPPED,
+        NotificationType.VERSION_FORCE_STOPPED,
         NotificationType.CONNECTION_LOST,
     }
 )

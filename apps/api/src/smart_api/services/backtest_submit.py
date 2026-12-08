@@ -22,10 +22,15 @@ from smart_api.models.user import User
 from smart_api.schemas.backtest import BacktestRequest
 from smart_api.services.backtest_cache import CoverageGate, prepare_submission
 from smart_api.services.backtest_limits import check_limits
-from smart_api.services.backtest_preflight import PreflightError, build_snapshot
+from smart_api.services.backtest_preflight import (
+    PreflightError,
+    build_snapshot,
+    build_snapshot_for_version,
+)
 from smart_api.services.backtest_queue import BacktestQueue
 from smart_api.services.backtest_service import create_run
 from smart_api.services.data_coverage import DEFAULT_BROKER
+from smart_api.services.upgrade import migrate_params
 
 
 @dataclass(frozen=True, slots=True)
@@ -43,6 +48,7 @@ async def submit_backtest(
     queue: BacktestQueue,
     request: Request | None = None,
     now: datetime | None = None,
+    version_id: UUID | None = None,
 ) -> SubmitOutcome:
     current = now or datetime.now(UTC)
     instance = await session.scalar(
@@ -58,10 +64,34 @@ async def submit_backtest(
     if instance is None:
         raise AppError(ErrorCode.NOT_FOUND, "Instance not found", status_code=404)
 
+    pinned = instance.strategy_version
     try:
-        snapshot = build_snapshot(instance, instance.strategy_version, payload, now=current)
+        if version_id is not None and version_id != pinned.id:
+            candidate = await session.scalar(
+                select(StrategyVersion)
+                .options(selectinload(StrategyVersion.strategy))
+                .where(StrategyVersion.id == version_id)
+            )
+            if candidate is None:
+                raise AppError(ErrorCode.NOT_FOUND, "Version not found", status_code=404)
+            params = migrate_params(
+                dict(instance.params),
+                candidate.params_schema,
+                candidate.defaults,
+            )
+            snapshot = build_snapshot_for_version(
+                instance, pinned, candidate, params, payload, now=current
+            )
+        else:
+            snapshot = build_snapshot(instance, pinned, payload, now=current)
     except PreflightError as exc:
         raise AppError(ErrorCode.VALIDATION_ERROR, str(exc), status_code=422) from exc
+    except AppError:
+        raise
+    except Exception as exc:
+        raise AppError(
+            ErrorCode.VALIDATION_ERROR, "parameter migration failed", status_code=422
+        ) from exc
     if len(snapshot.symbols) != 1:
         raise AppError(
             ErrorCode.VALIDATION_ERROR,

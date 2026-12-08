@@ -16,6 +16,7 @@ from smart_api.audit import write_audit
 from smart_api.models.paper import PaperEvent
 from smart_api.models.strategy_instance import StrategyInstance
 from smart_api.models.user import User
+from smart_api.models.version_deprecation import VersionDeprecation
 from smart_api.notifications.service import create_notification
 from smart_api.notifications.types import NotificationType
 from smart_api.repositories.base import TenantContext
@@ -66,6 +67,18 @@ async def transition(
                 ErrorCode.VALIDATION_ERROR,
                 "Virtual balance must be positive",
                 status_code=422,
+            )
+        force_stopped = await session.scalar(
+            select(VersionDeprecation.id).where(
+                VersionDeprecation.version_id == instance.strategy_version_id,
+                VersionDeprecation.force_stopped_at.is_not(None),
+            )
+        )
+        if force_stopped is not None:
+            raise AppError(
+                ErrorCode.CONFLICT,
+                "This strategy version was force-stopped; upgrade the instance before resuming",
+                status_code=409,
             )
     elif action == "pause" and current != "running":
         raise AppError(ErrorCode.CONFLICT, "Paper instance is not running", status_code=409)

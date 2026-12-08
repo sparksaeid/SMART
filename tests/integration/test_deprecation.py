@@ -51,7 +51,7 @@ def auth(token: str) -> dict[str, str]:
     return {"Authorization": f"Bearer {token}"}
 
 
-async def seed(url: str) -> tuple[str, str, UUID, UUID]:
+async def seed(url: str) -> tuple[str, str, UUID, UUID, UUID]:
     engine = create_async_engine(url, poolclass=NullPool)
     factory = async_sessionmaker(engine, expire_on_commit=False)
     try:
@@ -86,6 +86,20 @@ async def seed(url: str) -> tuple[str, str, UUID, UUID]:
             )
             session.add(version)
             await session.flush()
+            candidate = StrategyVersion(
+                strategy_id=strategy.id,
+                version="1.1.0",
+                status="published",
+                published_at=NOW,
+                changelog_en="Next.",
+                changelog_fa="بعدی.",
+                params_schema={"type": "object", "properties": {}},
+                defaults={},
+                min_engine_version="1.0.0",
+                content_hash="sha256:" + "b" * 64,
+            )
+            session.add(candidate)
+            await session.flush()
             instance = StrategyInstance(
                 user_id=user.id,
                 strategy_version_id=version.id,
@@ -98,7 +112,7 @@ async def seed(url: str) -> tuple[str, str, UUID, UUID]:
             )
             session.add(instance)
             await session.commit()
-            return str(admin.id), str(user.id), version.id, instance.id
+            return str(admin.id), str(user.id), version.id, candidate.id, instance.id
     finally:
         await engine.dispose()
 
@@ -110,7 +124,7 @@ def test_deprecated_warning_and_admin_force_stop() -> None:
     config = Config("alembic.ini")
     config.set_main_option("sqlalchemy.url", url)
     command.upgrade(config, "head")
-    admin_id, user_id, version_id, instance_id = asyncio.run(seed(url))
+    admin_id, user_id, version_id, candidate_id, instance_id = asyncio.run(seed(url))
     admin_token = create_access_token(admin_id, JWT_SECRET)
     user_token = create_access_token(user_id, JWT_SECRET)
 
@@ -145,6 +159,27 @@ def test_deprecated_warning_and_admin_force_stop() -> None:
             after = client.get(f"/api/v1/instances/{instance_id}", headers=auth(user_token))
             assert after.json()["paper_status"] == "paused"
             assert after.json()["version_warning"]["force_stopped_at"] is not None
+
+            resume = client.post(f"/api/v1/instances/{instance_id}/start", headers=auth(user_token))
+            assert resume.status_code == 409
+            assert "force-stopped" in resume.json()["error"]["message"]
+
+            client.post(
+                f"/api/v1/admin/strategies/{candidate_id}/deprecate",
+                json={"message_en": "Next old.", "message_fa": "بعدی قدیمی."},
+                headers=auth(admin_token),
+            )
+            client.post(
+                f"/api/v1/admin/strategies/{candidate_id}/force-stop",
+                headers=auth(admin_token),
+            )
+            upgrade = client.post(
+                f"/api/v1/instances/{instance_id}/upgrade",
+                json={"version_id": str(candidate_id)},
+                headers=auth(user_token),
+            )
+            assert upgrade.status_code == 409
+            assert "force-stopped" in upgrade.json()["error"]["message"]
     finally:
         pass
 
@@ -159,7 +194,7 @@ def test_deprecated_warning_and_admin_force_stop() -> None:
                 notification = await session.scalar(
                     select(Notification).where(
                         Notification.user_id == UUID(user_id),
-                        Notification.type == "instance_stopped",
+                        Notification.type == "version_force_stopped",
                     )
                 )
                 assert notification is not None

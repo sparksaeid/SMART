@@ -121,6 +121,10 @@
         "title": "Announcement",
         "body": "A new message from the Smart team."
       }
+    },
+    "version_force_stopped": {
+      "title": "Strategy version force-stopped",
+      "body": "An administrator force-stopped this strategy version. The instance stays paused until you upgrade."
     }
   },
   "settings": {
@@ -978,5 +982,67 @@
     "emptyBody": "No calendar events match these filters.",
     "forecast": "F",
     "previous": "P"
+  },
+  "versioning": {
+    "open": "Version & updates",
+    "title": "Update available",
+    "currentTo": "{{current}} → {{latest}}",
+    "upToDate": "{{current}} is up to date",
+    "breaking": "Breaking",
+    "available": "Compatible",
+    "none": "Up to date",
+    "breakingTitle": "Major version",
+    "breakingBody": "This is a major change and cannot be applied by a normal upgrade.",
+    "backtestBoth": "Backtest both",
+    "upgrade": "Upgrade to v{{version}}",
+    "rollback": "Roll back",
+    "kinds": {
+      "added": "Added",
+      "removed": "Removed",
+      "changed": "Changed"
+    },
+    "historyTitle": "Version history",
+    "noHistory": "No version changes yet.",
+    "actions": {
+      "created": "Created",
+      "upgrade": "Upgrade",
+      "rollback": "Rollback"
+    },
+    "confirm": {
+      "upgrade": {
+        "title": "Upgrade this instance?",
+        "body": "Parameters are migrated and the instance is re-pinned. Your previous version stays in history.",
+        "action": "Upgrade now"
+      },
+      "rollback": {
+        "title": "Roll back this instance?",
+        "body": "The exact previous version and parameters are restored. This is audited.",
+        "action": "Roll back now"
+      }
+    },
+    "actionError": "Version change failed",
+    "errorBody": "Check your connection and try again.",
+    "loading": "Loading version information…",
+    "errorTitle": "Could not load versions",
+    "retry": "Try again",
+    "working": "Working…",
+    "cancel": "Cancel",
+    "back": "Back",
+    "periodTitle": "Choose a backtest period",
+    "periodBody": "No previous backtest was found for this instance. Pick the period to compare both versions.",
+    "periodStart": "Start date",
+    "periodEnd": "End date",
+    "periodAction": "Run both versions",
+    "periodInvalid": "Invalid period",
+    "periodInvalidBody": "The end date must be after the start date.",
+    "compareRunningTitle": "Comparing versions",
+    "compareRunningBody": "Both versions run with the same period, symbols, costs and data. Compare opens when both finish.",
+    "compareStarting": "Starting",
+    "compareCurrent": "Current version",
+    "compareCandidate": "New version",
+    "compareFailedTitle": "Comparison did not finish",
+    "compareFailedBody": "One of the runs failed or was canceled. You can retry.",
+    "compareRetry": "Try again",
+    "compareWaiting": "You can leave this screen; runs continue in the background."
   }
 }

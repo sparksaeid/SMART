@@ -173,3 +173,7 @@ def test_paper_notification_copy_localizes_positions_and_states() -> None:
 
     stopped = render_paper_notification("fa", "instance_stopped", "Smart", "https://app")
     assert "پایان یافت" in stopped.text
+
+    forced = render_paper_notification("en", "version_force_stopped", "Smart", "https://app")
+    assert "Paused by an administrator" in forced.text
+    assert "force-stopped" in forced.text

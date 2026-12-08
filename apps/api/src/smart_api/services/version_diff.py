@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any, Literal
+from uuid import UUID
 
 from smart_strategy_sdk.versioning import parse_semver
 
@@ -32,6 +33,7 @@ class UpdateCard:
     changelog_fa: str
     changes: tuple[ParamChange, ...]
     reason: str
+    latest_version_id: UUID | None = None
 
 
 def diff_params(
@@ -135,4 +137,5 @@ def build_update(
             if breaking
             else "incompatible or older"
         ),
+        latest_version_id=candidate.id,
     )

@@ -1,10 +1,13 @@
 ﻿{
   "schema_version": 1,
-  "updated_on": "2026-12-07",
-  "phase": 9,
-  "phase_name": "Versioning and upgrades",
+  "updated_on": "2026-12-08",
+  "phase": 10,
+  "phase_name": "Admin panel",
   "phase_status": "in_progress",
+  "phase10_started_on": "2026-12-08",
+  "phase9_completed_on": "2026-12-08",
   "phase9_started_on": "2026-12-08",
+  "phase8_completed_on": "2026-12-08",
   "phase7_completed_on": "2026-12-07",
   "phase6_completed_on": "2026-12-07",
   "phase0_completed_on": "2026-12-04",
@@ -13,14 +16,14 @@
   "phase3_completed_on": "2026-12-06",
   "phase4_completed_on": "2026-12-06",
   "phase5_completed_on": "2026-12-07",
-  "current_feature": "009-versioning",
+  "current_feature": "010-admin",
   "current_feature_status": "in_progress",
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Start T-009-08 (update/compare/upgrade UI): update card, changelog/diff, backtest-both, Compare, upgrade/rollback confirmations at 360px fa/en. T-009-07 is done. No deployment before v1.0.0.",
+  "next_action": "Start T-010-01 (admin role enforcement and audit middleware): server-side admin dependency, 403 tests and audit for every admin mutation. P9 is complete. No deployment before v1.0.0.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -201,7 +204,8 @@
       "T-009-04 done: backtest-both pair plan clones one snapshot, changes only version/params/hash, keeps all market inputs shared and produces distinct canonical cache keys plus valid metric deltas; 2 tests; full suite 480 backend",
       "T-009-05 done: row-locked compatible upgrade, schema-validated param migration with rename support, explicit resume policy, append-only upgrade history and audit, all committed atomically; failure keeps old pin; 2 tests; full suite 482 backend",
       "T-009-06 done: row-locked rollback to the exact previous history pin/params, published-version check, append-only rollback history and audit, double-rollback refused; 1 test; full suite 483 backend",
-      "T-009-07 done: separate version_deprecations metadata, admin deprecate/force-stop endpoints, version warning on instance detail, force-stop pausing/notifying/auditing affected instances; 1 test; full suite 484 backend"
+      "T-009-07 done: separate version_deprecations metadata, admin deprecate/force-stop endpoints, version warning on instance detail, force-stop pausing with a critical version_force_stopped notification, resume/upgrade guards and audit; 1 test; full suite 484 backend",
+      "T-009-08 done: versioning screen with update card, fa/en changelog, added/removed/changed diff, breaking banner, compare-versions submission (last period or explicit dates), dual-run polling into Compare, confirmed upgrade/rollback and history; fa/en x dark/light E2E at 360px; 4 frontend + 2 API + 4 E2E tests; 486 backend / 127 frontend / 898 i18n keys"
     ]
   }
 }

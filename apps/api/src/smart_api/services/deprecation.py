@@ -109,7 +109,7 @@ async def force_stop_version(
         await create_notification(
             session,
             TenantContext(instance.user_id),
-            notification_type=NotificationType.INSTANCE_STOPPED,
+            notification_type=NotificationType.VERSION_FORCE_STOPPED,
             payload={"instance_id": str(instance.id), "version_force_stop": True},
             timezone_name="UTC",
             now=moment,

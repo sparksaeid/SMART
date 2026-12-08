@@ -162,7 +162,7 @@ def test_notification_center_and_preferences() -> None:
             preferences = client.get("/api/v1/notifications/preferences", headers=_auth(token_a))
             assert preferences.status_code == 200
             body = preferences.json()
-            assert len(body["types"]) == 12
+            assert len(body["types"]) == 13
             assert body["types"]["backtest_finished"] is False
             assert body["quiet_hours_enabled"] is True
             assert body["quiet_hours_start"] == "22:00"
