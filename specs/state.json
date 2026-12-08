@@ -23,7 +23,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Start T-010-04 (strategy publish/deprecate/force-stop UI): publish with checks, deprecate, force-stop, adoption by version and changelog editing. T-010-03 is done. No deployment before v1.0.0.",
+  "next_action": "Start T-010-05 (instance operations and global stop): filter instances, force pause/stop, global emergency stop, maintenance toggle, typed confirmation and audit. T-010-04 is done. No deployment before v1.0.0.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -210,7 +210,8 @@
     "p10": [
       "T-010-01 done: admin dependency moved to auth/admin.py, OpenAPI-enumerated 403 coverage for every admin operation, and admin_audit middleware recording actor/target/method/status/request id for every admin mutation and every denied admin request; 2 security tests; full suite 488 backend",
       "T-010-02 done: admin health endpoint with active users/instances, paper running, queued/running backtests, arq depth, 24h backtest failure ratio and terminal counts, five timestamped components, worker heartbeat every 30s with 90s TTL, feed/terminal degradation; 3 integration tests; full suite 491 backend",
-      "T-010-03 done: admin user search and redacted support view with instances/backtests, suspend/unsuspend blocked for admins/deleted users, persisted user_limits overrides enforced by check_limits, and audited with from/to values; migration a1f4c7e29b83; 1 integration test; full suite 492 backend"
+      "T-010-03 done: admin user search and redacted support view with instances/backtests, suspend/unsuspend blocked for admins/deleted users, persisted user_limits overrides enforced by check_limits, and audited with from/to values; migration a1f4c7e29b83; 1 integration test; full suite 492 backend",
+      "T-010-04 done: admin strategy catalog with adoption/deprecation, draft-only publish gated by unit+golden tests and on-disk hash, draft-only bilingual changelog edit, existing deprecate/force-stop, desktop-friendly page with confirmations and admin entry; 2 integration + 2 unit + 3 frontend tests; full suite 496 backend / 130 frontend / 948 i18n keys"
     ]
   }
 }

@@ -2,6 +2,7 @@ import type { LucideIcon } from "lucide-react";
 import {
   CalendarDays,
   CircleQuestionMark,
+  Database,
   Newspaper,
   Settings,
   ShieldCheck,
@@ -13,6 +14,7 @@ import { useNavigate } from "react-router-dom";
 import { Badge } from "../../design/primitives/Badge";
 import { Card } from "../../design/primitives/Card";
 import { ListRow } from "../../design/primitives/ListRow";
+import { useAuth } from "../../features/auth/AuthContext";
 
 const ROWS: { key: string; Icon: LucideIcon; path?: string }[] = [
   { key: "accounts", Icon: UserRound, path: "/accounts" },
@@ -23,13 +25,21 @@ const ROWS: { key: string; Icon: LucideIcon; path?: string }[] = [
   { key: "help", Icon: CircleQuestionMark },
 ];
 
+const ADMIN_ROW: { key: string; Icon: LucideIcon; path?: string } = {
+  key: "adminStrategies",
+  Icon: Database,
+  path: "/admin/strategies",
+};
+
 export function MorePage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const { user } = useAuth();
+  const rows = user?.role === "admin" ? [...ROWS, ADMIN_ROW] : ROWS;
 
   return (
     <Card padded={false} className="px-4">
-      {ROWS.map(({ key, Icon, path }) => (
+      {rows.map(({ key, Icon, path }) => (
         <ListRow
           key={key}
           title={t(`shell.more.${key}`)}

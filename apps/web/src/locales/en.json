@@ -464,7 +464,9 @@
       "help": "Help",
       "helpHint": "FAQ and glossary",
       "risk": "Risk profile",
-      "riskHint": "Limits, sizing and protection."
+      "riskHint": "Limits, sizing and protection.",
+      "adminStrategies": "Strategy admin",
+      "adminStrategiesHint": "Publish, deprecate and force-stop versions"
     }
   },
   "strategies": {
@@ -1044,5 +1046,75 @@
     "compareFailedBody": "One of the runs failed or was canceled. You can retry.",
     "compareRetry": "Try again",
     "compareWaiting": "You can leave this screen; runs continue in the background."
+  },
+  "admin": {
+    "strategies": {
+      "title": "Strategy catalog",
+      "subtitle": "Publish verified drafts, edit changelogs, deprecate versions and stop a version in an emergency.",
+      "back": "Back",
+      "loading": "Loading strategy catalog…",
+      "errorTitle": "Could not load strategies",
+      "errorBody": "Check your connection and try again.",
+      "retry": "Try again",
+      "forbiddenTitle": "Admin access required",
+      "forbiddenBody": "This area is limited to administrators.",
+      "emptyTitle": "No strategies yet",
+      "emptyBody": "Publish a strategy with the CLI to create the first version.",
+      "adoption": "{{count}} instances",
+      "deprecated": "Deprecated",
+      "forceStopped": "Force-stopped",
+      "status": {
+        "draft": "Draft",
+        "published": "Published",
+        "active": "Active",
+        "archived": "Archived"
+      },
+      "actions": {
+        "publish": "Publish",
+        "changelog": "Edit changelog",
+        "deprecate": "Deprecate",
+        "forceStop": "Force stop"
+      },
+      "fields": {
+        "messageEn": "English warning",
+        "messageFa": "Persian warning",
+        "changelogEn": "English changelog",
+        "changelogFa": "Persian changelog",
+        "requiredTitle": "Both languages are required",
+        "requiredBody": "Fill in the English and Persian text."
+      },
+      "dialogs": {
+        "publish": {
+          "title": "Publish v{{version}}?",
+          "body": "Tests and the golden run must pass before the version becomes immutable and available to users.",
+          "action": "Run checks and publish"
+        },
+        "deprecate": {
+          "title": "Deprecate v{{version}}?",
+          "body": "Running instances keep working and show this warning.",
+          "action": "Deprecate version"
+        },
+        "forceStop": {
+          "title": "Force-stop v{{version}}?",
+          "body": "Every running or paused instance on this version is paused immediately and notified. The version cannot be resumed until the instance is upgraded.",
+          "action": "Force-stop version"
+        },
+        "changelog": {
+          "title": "Edit changelog for v{{version}}",
+          "body": "Drafts only. Published versions are immutable.",
+          "action": "Save changelog"
+        }
+      },
+      "notices": {
+        "title": "Done",
+        "published": "v{{version}} published.",
+        "deprecated": "v{{version}} deprecated.",
+        "stopped": "v{{version}} force-stopped; {{count}} instances paused.",
+        "changelogSaved": "Changelog for v{{version}} saved."
+      },
+      "actionError": "Action failed",
+      "working": "Working…",
+      "cancel": "Cancel"
+    }
   }
 }
