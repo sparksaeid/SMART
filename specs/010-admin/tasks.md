@@ -14,6 +14,7 @@
 - **Depends**: T-001-04, T-001-13
 
 ### T-010-02 - Build the health/metrics aggregation
+- **Status**: done 2026-12-08
 - **Goal**: Active users/instances, running runs, queue depth, error rate, terminal/feed health.
 - **Files**: `apps/api/src/smart_api/services/health.py`, `apps/worker/src/smart_worker/health.py`.
 - **Acceptance**: fixture metrics render with `as of` timestamps; a failing component is visible.
