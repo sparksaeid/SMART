@@ -84,7 +84,7 @@ async def _seed_owned_rows(database_url: str, telegram_id: int) -> None:
                 Notification(
                     user_id=user.id,
                     type="position_opened",
-                    payload={"symbol": "EURUSD"},
+                    payload={"symbol": "EURUSD", "owner": f"canary-{telegram_id}"},
                 )
             )
             await session.commit()
@@ -254,7 +254,8 @@ def test_settings_export_and_delete_flow() -> None:
             assert exported["user"]["telegram_id"] == 4001
             assert exported["consents"][0]["version"] == "1.0.0"
             assert exported["notifications"][0]["type"] == "position_opened"
-            assert "4002" not in export_json.text
+            assert "canary-4001" in export_json.text
+            assert "canary-4002" not in export_json.text
 
             export_csv = client.post(
                 "/api/v1/me/export",
@@ -277,6 +278,9 @@ def test_settings_export_and_delete_flow() -> None:
                 user_csv = archive.read("user.csv").decode("utf-8-sig")
                 assert "4001" in user_csv
                 assert "4002" not in user_csv
+                notifications_csv = archive.read("notifications.csv").decode("utf-8-sig")
+                assert "canary-4001" in notifications_csv
+                assert "canary-4002" not in notifications_csv
 
             wrong_confirm = client.request(
                 "DELETE",

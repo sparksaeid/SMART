@@ -68,7 +68,8 @@ rotation dry-run: active=dev-1; envelopes=none; rewrapped=0
 rotation apply: active=dev-1; envelopes=none; rewrapped=0
 restore: database dump -> restore -> row counts match
 reliability: upgrade -> downgrade -1 -> upgrade head; 5 suites passed
-backend: 510 passed, 2 skipped
+backend: 513 passed, 2 skipped
+coverage: 85% total (engine 96.3%, sessions 100%, risk 93.0%, news 94.6%)
 frontend: 138 passed, 43 E2E
 i18n: 1,196 keys
 docs links: ok

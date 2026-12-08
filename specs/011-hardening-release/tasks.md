@@ -87,6 +87,7 @@
 - **Depends**: T-011-06
 
 ### T-011-10 - Run the full release qualification
+- **Status**: blocked 2026-12-09 by Q24/Q25 live-scope decision
 - **Goal**: Full CI + coverage + audits + e2e + restore + performance on the candidate.
 - **Files**: `docs/verification/release-1.0.0.md`.
 - **Acceptance**: all mandatory suites pass; coverage thresholds met; evidence linked.

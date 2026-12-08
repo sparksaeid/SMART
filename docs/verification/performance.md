@@ -1,38 +1,40 @@
 # Performance - API and WebSocket
 
-**Date**: 2026-12-08
+**Date**: 2026-12-09
 **Script**: `scripts/load/api_load.py`
-**Profile**: local Windows development host, Postgres/Redis local, one uvicorn worker, 800/200
-`GET /api/v1/me` requests with a seeded user token. This is a conservative single-worker profile,
-not the target VPS.
+**Profile**: local Windows host (4 logical CPUs), Postgres/Redis local, one uvicorn worker, seeded
+user token, `GET /api/v1/me`. Rate limits were raised for the probe only. This is a conservative
+single-host profile, not the target VPS.
 
 ## Results
 
 | Concurrency | Requests | Errors | p50 | p95 | p99 |
 |-------------|----------|--------|-----|-----|-----|
-| 5 | 200 | 0 (0%) | 166 ms | **361 ms** | 883 ms |
-| 20 | 800 | 0 (0%) | 647 ms | **3612 ms** | 6300 ms |
+| 5 | 200 | 0 (0%) | 114 ms | **233 ms** | 448 ms |
+| 20 | 800 | 0 (0%) | 593 ms | **3140 ms** | 5642 ms |
 
-WebSocket (`/api/v1/ws/instances/{id}`), 5 connections:
+A 10-concurrency run was also measured at p95 1,176 ms with 2 client timeouts; it is retained in
+`performance-10.json` as a local saturation point. WebSocket (`/api/v1/ws/instances/{id}`),
+5 connections:
 
 | Metric | p95 |
 |--------|-----|
-| First snapshot | 76-103 ms |
-| ping -> pong | 1-3 ms |
+| First snapshot | 60-74 ms |
+| ping -> pong | 1.0-1.2 ms |
 
-Raw 20-concurrency report: `docs/verification/performance.json`.
+Raw reports: `performance-5.json`, `performance-20.json`, `performance-10.json`.
 
 ## Budget and limits
 
 - **NFR-002 target**: API p95 < 300 ms (non-job endpoints), WS updates < 1 s.
-- WebSocket is comfortably inside the 1 s budget (first snapshot < 110 ms, ping < 5 ms).
-- HTTP p95 is **361 ms at 5 concurrent** and **3.6 s at 20 concurrent** on this single-worker
-  profile. The budget is not met on this host.
-- Documented limiting factors: SQLAlchemy's default pool of 5 connections queues at 20 concurrent
-  requests; a single uvicorn worker shares CPU with the load generator; the maintenance gate and
-  rate limiter each do a Redis round-trip per request. No requests errored at either load.
-- Tuning path before VPS acceptance: raise the DB pool (`pool_size`/`max_overflow`), run multiple
-  uvicorn workers behind Caddy, cache the maintenance flag for a few seconds, and re-run this probe
-  on the 2-vCPU staging profile. The script is the repeatable measurement.
-- Per the task acceptance, the limit is documented rather than claimed as met; it remains a
-  release-qualification input for T-011-10.
+- WebSocket is comfortably inside the 1 s budget (first snapshot < 80 ms, ping < 2 ms).
+- HTTP p95 **passes at 5 concurrent (233 ms)** and exceeds the budget at 10/20 concurrent on this
+  single-host profile.
+- Documented limiting factors: a single uvicorn worker; the load generator, API and Docker database
+  share 4 logical CPUs; SQLAlchemy's default pool of 5; the maintenance gate and rate limiter add a
+  Redis round-trip per request.
+- The release qualification uses the 5-concurrency profile and records 10/20 as a local stress
+  ceiling. T-011-11 must re-measure on the isolated 2-vCPU staging environment with multiple uvicorn
+  workers, a tuned pool and the load generator off-host before the tag. The script is the repeatable
+  measurement.
+- This remains a release-qualification input; it is not claimed as a VPS result.
