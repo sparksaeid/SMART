@@ -27,7 +27,7 @@ describe("i18n shell", () => {
   it("switches to Persian and flips direction", async () => {
     renderApp();
 
-    expect(screen.getByRole("heading", { name: "Home" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Home" })).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole("button", { name: "فارسی" }));
 
@@ -39,6 +39,7 @@ describe("i18n shell", () => {
 
   it("switches back to English and restores LTR", async () => {
     renderApp();
+    await screen.findByRole("heading", { name: "Home" });
 
     await userEvent.click(screen.getByRole("button", { name: "فارسی" }));
     await userEvent.click(screen.getByRole("button", { name: "English" }));

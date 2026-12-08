@@ -1392,5 +1392,8 @@
       "previewCount": "{{count}} recipients",
       "sent": "Targeted {{targeted}}; queued {{queued}}, deferred {{deferred}}."
     }
+  },
+  "common": {
+    "loading": "Loading Smart…"
   }
 }

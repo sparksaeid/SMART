@@ -26,7 +26,7 @@ describe("mini app shell", () => {
   it("renders five tabs and navigates with the back control", async () => {
     renderAt("/");
 
-    expect(screen.getByRole("heading", { name: "Home" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Home" })).toBeInTheDocument();
     const navigation = screen.getByRole("navigation", { name: "Primary navigation" });
     expect(within(navigation).getAllByRole("link")).toHaveLength(5);
 
@@ -42,32 +42,35 @@ describe("mini app shell", () => {
     expect(await screen.findByRole("heading", { name: "Home" })).toBeInTheDocument();
   });
 
-  it("lands on the deep-linked tab", () => {
+  it("lands on the deep-linked tab", async () => {
     renderAt("/backtest");
 
-    expect(screen.getByRole("heading", { name: "Backtest" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Backtest" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Backtest" })).toHaveAttribute("aria-current", "page");
   });
 
   it("opens the notification center from the header bell", async () => {
     renderAt("/");
+    await screen.findByRole("heading", { name: "Home" });
 
     await userEvent.click(screen.getByRole("button", { name: "Notifications" }));
 
     expect(await screen.findByRole("heading", { name: "Notifications" })).toBeInTheDocument();
   });
 
-  it("renders the notification settings route with a back control", () => {
+  it("renders the notification settings route with a back control", async () => {
     renderAt("/notifications/preferences");
 
-    expect(screen.getByRole("heading", { name: "Notifications" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Notifications" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Back" })).toBeInTheDocument();
   });
 
-  it("keeps the design route outside the tab shell", () => {
+  it("keeps the design route outside the tab shell", async () => {
     renderAt("/design");
 
-    expect(screen.getByRole("heading", { level: 1, name: "Design system" })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "Design system" }),
+    ).toBeInTheDocument();
     expect(
       screen.queryByRole("navigation", { name: "Primary navigation" }),
     ).not.toBeInTheDocument();
