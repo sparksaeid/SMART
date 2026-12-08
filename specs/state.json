@@ -20,7 +20,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Start T-009-02 (instance version history and pin checks): append-only history table, immutable pin resolution and runner cache busting. T-009-01 is done. No deployment before v1.0.0.",
+  "next_action": "Start T-009-03 (update card and parameter diff): latest compatible version, changelog and new/removed/changed params with fa/en labels. T-009-02 is done. No deployment before v1.0.0.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -195,7 +195,8 @@
       "T-008-12 done: hold-to-confirm emergency stop endpoint (>=1200ms, confirmed, tenant 404), pause + optional flatten request, audit + critical notification; always-on hold progress UI with pause/flatten dialog; 1 API + 2 UI tests; P8 complete at 459 backend / 123 frontend / 16 E2E / 846 i18n keys; Q24 tracks remaining instance config persistence"
     ],
     "p9": [
-      "T-009-01 done: strict SemVer parsing/ordering, publish hash/order/engine rules, same-major update compatibility, and ORM immutability for published rows (draft->published allowed); 15 tests; full suite 474 backend"
+      "T-009-01 done: strict SemVer parsing/ordering, publish hash/order/engine rules, same-major update compatibility, and ORM immutability for published rows (draft->published allowed); 15 tests; full suite 474 backend",
+      "T-009-02 done: append-only instance_version_history, initial pin history on creation, published-only pin resolution and cache-key busting on pin changes; migration d2b7f4c85e64; 1 integration test; full suite 475 backend"
     ]
   }
 }
