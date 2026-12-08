@@ -11,7 +11,7 @@ from smart_marketdata.types import Timeframe
 class CsvImportRequest(BaseModel):
     symbol: str = Field(pattern=r"^[A-Za-z0-9._-]{3,20}$")
     timeframe: Timeframe
-    csv: str = Field(min_length=1)
+    csv: str = Field(min_length=1, max_length=5_000_000)
 
 
 class CsvImportResponse(BaseModel):

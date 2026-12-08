@@ -7,6 +7,7 @@ import logging
 import sys
 import threading
 from collections.abc import Mapping, MutableMapping
+from contextlib import suppress
 from pathlib import Path
 from typing import Any, cast
 
@@ -55,6 +56,9 @@ def configure_logging(
     if log_dir is not None:
         log_dir.mkdir(parents=True, exist_ok=True)
         _sink_path = log_dir / "smart.jsonl"
+        _sink_path.touch(exist_ok=True)
+        with suppress(OSError):
+            _sink_path.chmod(0o600)
     else:
         _sink_path = None
 

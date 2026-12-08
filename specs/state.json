@@ -24,7 +24,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Start T-011-01 (security review): auth, tenant, credentials, logs, rate limits, headers, dependencies and admin, with every finding fixed or accepted and evidence recorded. P10 is complete. No deployment before v1.0.0.",
+  "next_action": "Start T-011-02 (privacy flows): prove tenant-scoped export and deletion including credentials/terminal stop while audit remains. T-011-01 is done with no open critical/high. No deployment before v1.0.0.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -219,6 +219,9 @@
       "T-010-08 done: scrubbed JSONL log sink with request/user contextvars, admin log search by request/user/level/text over a bounded tail, audit search by actor/action/entity/request, logs/audit UI with pagination; 1 security + 2 frontend tests; full suite 503 backend / 136 frontend / 1051 i18n keys",
       "T-010-09 done: audited platform flags with live/risk ceilings and quota overrides consumed by backtest limits, guard clamp contract, broadcast preview/send with localized payloads and delivery counts, and a bot delivery loop marking delivered_at; 2 integration tests; full suite 505 backend / 136 frontend / 1051 i18n keys",
       "T-010-10 done: desktop admin shell with dashboard/users/instances/flags pages, typed STOP ALL global stop, maintenance toggle, suspend/limits and broadcast preview/send; 4 desktop E2E scenarios (en/fa x dark/light) and 24 total E2E; 136 frontend / 1192 i18n keys"
+    ],
+    "p11": [
+      "T-011-01 done: documented auth/tenant/credential/log/rate-limit/header/dependency/admin review; pip-audit and npm audit clean, gitleaks green, two low findings fixed (CSV size caps, private JSONL permissions), four accepted info risks; full suite 507 backend with 2 skipped and 1192 i18n keys; no open critical/high; Q24/Q25 remain release blockers"
     ]
   }
 }
