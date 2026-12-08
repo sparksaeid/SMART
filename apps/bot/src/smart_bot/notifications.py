@@ -71,6 +71,10 @@ _PAPER_COPY = {
             "Paused by an administrator\n\n{name} uses a strategy version that was "
             "force-stopped. Upgrade the instance to resume."
         ),
+        "platform_emergency_stop": (
+            "Trading paused by an administrator\n\nAll live instances were paused. "
+            "Review the platform status before resuming."
+        ),
         "button": "Open instance",
     },
     "fa": {
@@ -83,6 +87,10 @@ _PAPER_COPY = {
         "version_force_stopped": (
             "توسط مدیر موقتاً متوقف شد\n\n{name} از نسخه‌ای استفاده می‌کند که متوقف شده است. "
             "برای ادامه، اجرا را ارتقا دهید."
+        ),
+        "platform_emergency_stop": (
+            "معاملات توسط مدیر متوقف شد\n\nهمه اجراهای زنده متوقف شدند. "
+            "پیش از ادامه، وضعیت پلتفرم را بررسی کنید."
         ),
         "button": "باز کردن اجرا",
     },

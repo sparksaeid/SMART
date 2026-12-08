@@ -88,7 +88,7 @@ async def transition(
     now = datetime.now(UTC)
     paused = current == "paused"
     if action in {"pause", "stop"}:
-        _accumulate_runtime(instance, now)
+        accumulate_runtime(instance, now)
     instance.paper_status = target
     if action == "start":
         instance.status = "active"
@@ -179,7 +179,7 @@ def event_message(event: PaperEvent, language: Language) -> str:
     return message
 
 
-def _accumulate_runtime(instance: StrategyInstance, now: datetime) -> None:
+def accumulate_runtime(instance: StrategyInstance, now: datetime) -> None:
     since = instance.paper_run_since
     if since is None:
         return

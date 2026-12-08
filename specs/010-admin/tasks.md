@@ -41,6 +41,7 @@
 - **Depends**: T-009-07, T-010-01
 
 ### T-010-05 - Build instance operations and global stop
+- **Status**: done 2026-12-08
 - **Goal**: Filter instances, force pause/stop, global emergency stop, maintenance toggle.
 - **Files**: `apps/api/src/smart_api/routers/admin_instances.py`, `apps/api/src/smart_api/services/global_stop.py`.
 - **Acceptance**: global stop reaches live instances within one batch; typed confirmation; audited.

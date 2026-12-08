@@ -182,7 +182,7 @@ def test_settings_export_and_delete_flow() -> None:
             assert body["theme"] == "auto"
             assert body["haptics_enabled"] is True
             assert body["number_format"] == "locale"
-            assert len(body["notifications"]["types"]) == 13
+            assert len(body["notifications"]["types"]) == 14
 
             updated = client.patch(
                 "/api/v1/settings",
