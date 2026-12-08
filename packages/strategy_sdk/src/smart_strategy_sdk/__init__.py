@@ -16,6 +16,14 @@ from smart_strategy_sdk.loader import (
 from smart_strategy_sdk.params import StrategyParams
 from smart_strategy_sdk.schema import SchemaError, export_params_schema
 from smart_strategy_sdk.strategy import Strategy
+from smart_strategy_sdk.versioning import (
+    SemVer,
+    VersionCompatibility,
+    VersioningError,
+    check_publish,
+    is_compatible_update,
+    parse_semver,
+)
 
 __all__ = [
     "Close",
@@ -28,15 +36,21 @@ __all__ = [
     "Nothing",
     "Open",
     "SchemaError",
+    "SemVer",
     "Strategy",
     "StrategyHashError",
     "StrategyLoadError",
     "StrategyManifest",
     "StrategyManifestError",
     "StrategyParams",
+    "VersionCompatibility",
+    "VersioningError",
+    "check_publish",
     "compute_content_hash",
     "export_params_schema",
+    "is_compatible_update",
     "load_strategy",
+    "parse_semver",
 ]
 
 __version__ = "1.0.0"

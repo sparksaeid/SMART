@@ -1,11 +1,10 @@
 ﻿{
   "schema_version": 1,
   "updated_on": "2026-12-07",
-  "phase": 8,
-  "phase_name": "Risk, sessions and news",
-  "phase_status": "complete",
-  "phase8_started_on": "2026-12-08",
-  "phase8_completed_on": "2026-12-08",
+  "phase": 9,
+  "phase_name": "Versioning and upgrades",
+  "phase_status": "in_progress",
+  "phase9_started_on": "2026-12-08",
   "phase7_completed_on": "2026-12-07",
   "phase6_completed_on": "2026-12-07",
   "phase0_completed_on": "2026-12-04",
@@ -14,14 +13,14 @@
   "phase3_completed_on": "2026-12-06",
   "phase4_completed_on": "2026-12-06",
   "phase5_completed_on": "2026-12-07",
-  "current_feature": "008-risk-sessions-news",
-  "current_feature_status": "complete",
+  "current_feature": "009-versioning",
+  "current_feature_status": "in_progress",
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Start P9 versioning (T-009-01..): strategy version upgrades/rollbacks, pinned instances and admin version availability. P8 is complete; Q24 tracks persisted instance risk/session/news configuration and worker flatten consumption. Release remains unreleased 1.0.0 and not deployed.",
+  "next_action": "Start T-009-02 (instance version history and pin checks): append-only history table, immutable pin resolution and runner cache busting. T-009-01 is done. No deployment before v1.0.0.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -194,6 +193,9 @@
       "T-008-10 done: tenant-aware /news list with affects badges and filters, news health endpoint, and /news day timeline with impact/currency filters, next-high countdown and degraded banner; 3 frontend + 1 API tests; full suite 455 backend / 121 frontend / 838 i18n keys",
       "T-008-11 done: EntryGate/GateDecision barrier in Simulator with effective quantity and decision observer; CompositeEntryGate combines sessions/news/RiskGuard; backtest and paper pass the same gate; 3 parity tests prove identical blocks/modifications; full suite 458 backend",
       "T-008-12 done: hold-to-confirm emergency stop endpoint (>=1200ms, confirmed, tenant 404), pause + optional flatten request, audit + critical notification; always-on hold progress UI with pause/flatten dialog; 1 API + 2 UI tests; P8 complete at 459 backend / 123 frontend / 16 E2E / 846 i18n keys; Q24 tracks remaining instance config persistence"
+    ],
+    "p9": [
+      "T-009-01 done: strict SemVer parsing/ordering, publish hash/order/engine rules, same-major update compatibility, and ORM immutability for published rows (draft->published allowed); 15 tests; full suite 474 backend"
     ]
   }
 }

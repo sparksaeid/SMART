@@ -16,10 +16,13 @@ from sqlalchemy import (
     Text,
     UniqueConstraint,
     Uuid,
+    event,
+    inspect,
     text,
 )
 from sqlalchemy.dialects.postgresql import JSONB
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy.engine import Connection
+from sqlalchemy.orm import Mapped, Mapper, mapped_column, relationship
 
 
 class Strategy(UUIDPrimaryKeyMixin, TimestampMixin, Base):
@@ -87,3 +90,28 @@ class StrategyVersion(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
     strategy: Mapped[Strategy] = relationship(back_populates="versions")
+
+
+@event.listens_for(StrategyVersion, "before_update")
+def _published_version_is_immutable(
+    mapper: Mapper[StrategyVersion],
+    connection: Connection,
+    target: StrategyVersion,
+) -> None:
+    del mapper, connection
+    status = inspect(target).attrs.status
+    if "published" in status.history.deleted or (
+        target.status == "published" and not status.history.has_changes()
+    ):
+        raise ValueError("published strategy versions are immutable")
+
+
+@event.listens_for(StrategyVersion, "before_delete")
+def _published_version_cannot_be_deleted(
+    mapper: Mapper[StrategyVersion],
+    connection: Connection,
+    target: StrategyVersion,
+) -> None:
+    del mapper, connection
+    if target.status == "published":
+        raise ValueError("published strategy versions cannot be deleted")
