@@ -28,6 +28,7 @@ from smart_api.middleware.rate_limit import RateLimitMiddleware
 from smart_api.middleware.security import SecurityHeadersMiddleware
 from smart_api.routers.accounts import router as accounts_router
 from smart_api.routers.admin_data import router as admin_data_router
+from smart_api.routers.admin_flags import router as admin_flags_router
 from smart_api.routers.admin_health import router as admin_health_router
 from smart_api.routers.admin_instances import router as admin_instances_router
 from smart_api.routers.admin_logs import router as admin_logs_router
@@ -220,6 +221,7 @@ def create_app(
     app.include_router(accounts_router, prefix="/api/v1")
     app.include_router(backtests_router, prefix="/api/v1")
     app.include_router(admin_data_router, prefix="/api/v1")
+    app.include_router(admin_flags_router, prefix="/api/v1")
     app.include_router(admin_health_router, prefix="/api/v1")
     app.include_router(admin_instances_router, prefix="/api/v1")
     app.include_router(admin_logs_router, prefix="/api/v1")

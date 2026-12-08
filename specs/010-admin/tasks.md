@@ -77,6 +77,7 @@
 - **Depends**: T-001-13, T-010-01
 
 ### T-010-09 - Add flags, platform limits and broadcast
+- **Status**: done 2026-12-08
 - **Goal**: Edit live flag/risk ceilings/quotas; broadcast preview/target/send with delivery counts.
 - **Files**: `apps/api/src/smart_api/routers/admin_flags.py`, `apps/api/src/smart_api/services/broadcast.py`.
 - **Acceptance**: flag changes clamp in the Risk Guard; broadcast preview matches delivery; audited.
