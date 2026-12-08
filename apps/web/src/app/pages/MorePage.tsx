@@ -3,6 +3,7 @@ import {
   CalendarDays,
   CircleQuestionMark,
   Database,
+  HardDrive,
   Newspaper,
   Settings,
   ShieldCheck,
@@ -25,17 +26,24 @@ const ROWS: { key: string; Icon: LucideIcon; path?: string }[] = [
   { key: "help", Icon: CircleQuestionMark },
 ];
 
-const ADMIN_ROW: { key: string; Icon: LucideIcon; path?: string } = {
-  key: "adminStrategies",
-  Icon: Database,
-  path: "/admin/strategies",
-};
+const ADMIN_ROWS: { key: string; Icon: LucideIcon; path?: string }[] = [
+  {
+    key: "adminStrategies",
+    Icon: Database,
+    path: "/admin/strategies",
+  },
+  {
+    key: "adminData",
+    Icon: HardDrive,
+    path: "/admin/data",
+  },
+];
 
 export function MorePage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { user } = useAuth();
-  const rows = user?.role === "admin" ? [...ROWS, ADMIN_ROW] : ROWS;
+  const rows = user?.role === "admin" ? [...ROWS, ...ADMIN_ROWS] : ROWS;
 
   return (
     <Card padded={false} className="px-4">

@@ -41,6 +41,7 @@ Owner decisions are recorded here and reflected in the relevant spec/ADR.
 | Q22 | Multi-symbol backtests in 1.0.0? | The engine is single-symbol; the API rejects more than one symbol with 422 `single_symbol_only` and the UI must offer one symbol until a shared-portfolio engine lands. | P5/P6 |
 | Q23 | Which exact MT5 terminal build/installer/template should the P6 demo check use? | **Resolved by owner 2026-12-07**: use the clean template read-only; the check passed. The bridge now applies the vendored Wine IPC patch, maps `trade_contract_size`, and normalizes the +2h Aron server clock to UTC. See `docs/verification/p6-demo-check.md`. | P6 |
 | Q24 | Where do the risk/session/news settings persist and how does the worker consume them? | Safe default for now: the risk form, sessions page and news page are standalone, and the gate barrier exists in the engine. `GET/PUT` per-instance configuration and worker consumption of `flatten_requested` are still required before the P13 live acceptance; no release claim until then. | P9/P11/P13 |
+| Q25 | Which production provider supplies historical candles for the admin re-sync trigger? | Safe default for now: CSV import is the production data path; `/admin/data/resync` uses an injected `MarketDataProvider` and returns 503 `broker_unavailable` when none is configured. Wire the MT5 historical provider before P13 live acceptance. | P10/P11/P13 |
 
 When an answer arrives: update this table, the relevant spec/plan/task, and the ADR if a
 technical decision changed. Do not silently re-decide.

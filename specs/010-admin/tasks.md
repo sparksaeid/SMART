@@ -50,6 +50,7 @@
 - **Depends**: T-008-12, T-010-01
 
 ### T-010-06 - Build data coverage and quality admin
+- **Status**: done 2026-12-08
 - **Goal**: Coverage map, quality report, re-sync trigger and CSV import.
 - **Files**: `apps/api/src/smart_api/routers/admin_data.py`, `apps/web/src/features/admin/Data/*`.
 - **Acceptance**: coverage/quality match manifests; re-sync/import is audited and idempotent.
