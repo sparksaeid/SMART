@@ -106,6 +106,27 @@ def test_settings_derivation_reads_the_master_secret() -> None:
         CredentialCipher.from_settings(missing)
 
 
+def test_previous_keys_allow_zero_downtime_rotation() -> None:
+    old = CryptoTestSettings(
+        jwt_secret="s" * 32,
+        credential_master_key="old-master-secret",
+        credential_key_id="k1",
+    )
+    envelope = CredentialCipher.from_settings(old).encrypt("broker-secret", aad="account:7")
+
+    rotated = CryptoTestSettings(
+        jwt_secret="s" * 32,
+        credential_master_key="new-master-secret",
+        credential_key_id="k2",
+        credential_previous_keys="k1:old-master-secret",
+    )
+    service = CredentialCipher.from_settings(rotated)
+
+    assert service.decrypt(envelope, aad="account:7") == "broker-secret"
+    fresh = service.encrypt("broker-secret", aad="account:7")
+    assert fresh.key_id == "k2"
+
+
 def test_envelope_serialization_and_validation() -> None:
     envelope = cipher().encrypt("s3cret", aad="account:42")
     restored = CredentialEnvelope.from_dict(envelope.as_dict())

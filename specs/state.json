@@ -24,7 +24,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Start T-011-09 (docs and runbooks): complete README, architecture, ADRs, API, strategy guide, design doc, FAQ and runbooks, then run a link check and execute every runbook command. T-011-08 is done. No deployment before v1.0.0.",
+  "next_action": "Start T-011-10 (full release qualification): run every gate against one candidate commit, collect the signed checklist and record remaining blockers. T-011-09 is done. No deployment before v1.0.0.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -235,6 +235,8 @@
       "T-011-07 done: axe-core 4.14.1 reports zero critical/serious violations on design, home, more and admin in dark/light; fixed 25 contrast failures with readable text tokens and strong solid fills, added 44px targets, shared dialog focus trap with focus restore, keyboard and RTL E2E; 11 accessibility E2E, 137 frontend unit, 35 E2E total"
       ,
       "T-011-08 done: reviewed design/home/stats/backtest/paper/version/admin in dark/light x en/fa with 40 captured screens; fixed RTL numeric alignment, stats precision and duplicate headings, nested route titles and double back links, and Persian terminology; 1,196 i18n keys, 138 frontend unit, 43 E2E"
+      ,
+      "T-011-09 done: rewrote README/architecture/design doc, added generated API reference (86 operations), strategy guide, en/fa FAQ, ADR-0007, deploy/rollback/key-rotation/incident runbooks, docs link checker in CI, and rotation support with previous KEKs; executed docs links, API generation, local health, restore, reliability and key-rotation drills; production deploy/rollback branches remain a T-011-11 staging gate; backend 510 passed / 2 skipped"
     ]
   }
 }
