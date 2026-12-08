@@ -15,6 +15,7 @@ from smart_api.models.instance_version import InstanceVersionHistory
 from smart_api.models.strategy import StrategyVersion
 from smart_api.models.strategy_instance import StrategyInstance
 from smart_api.models.user import User
+from smart_api.models.version_deprecation import VersionDeprecation
 from smart_api.services.strategy_params import merge_and_validate
 from smart_api.services.versioning import record_pin
 
@@ -71,6 +72,14 @@ async def upgrade_instance(
         raise UpgradeError("version not found")
     if candidate.status != "published" or candidate.strategy_id != current.strategy_id:
         raise UpgradeError("candidate must be a published version of the same strategy")
+    force_stopped = await session.scalar(
+        select(VersionDeprecation.id).where(
+            VersionDeprecation.version_id == candidate.id,
+            VersionDeprecation.force_stopped_at.is_not(None),
+        )
+    )
+    if force_stopped is not None:
+        raise UpgradeError("candidate version was force-stopped")
     try:
         compatible = is_compatible_update(
             current.version,

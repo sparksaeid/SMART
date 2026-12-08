@@ -149,6 +149,14 @@ export function PaperDetail({ client, token, instanceId }: PaperDetailProps) {
         {t("paper.back")}
       </Button>
 
+      <Button
+        fullWidth
+        variant="secondary"
+        onClick={() => navigate(`/instances/${detail.id}/version`)}
+      >
+        {t("versioning.open")}
+      </Button>
+
       <Card className="p-5">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">

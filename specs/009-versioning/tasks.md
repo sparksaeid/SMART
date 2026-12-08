@@ -69,9 +69,10 @@
 - **Depends**: T-009-02
 
 ### T-009-08 - Build the update/compare/upgrade UI
+- **Status**: done 2026-12-08
 - **Goal**: Update card, changelog/diff, backtest-both, Compare, upgrade/rollback confirmations.
 - **Files**: `apps/web/src/features/versioning/*`.
 - **Acceptance**: the flow works at 360 px fa/en; destructive actions confirm; warnings are clear.
-- **Test**: `apps/web/src/features/versioning/*.test.tsx`, `apps/web/e2e/upgrade.spec.ts`
+- **Test**: `apps/web/src/features/versioning/*.test.tsx`, `apps/web/e2e/upgrade.spec.ts`, `tests/integration/test_version_compare_api.py`
 - **Requirements**: FR-082, FR-083, UX-017
 - **Depends**: T-009-05, T-009-06, T-005-14

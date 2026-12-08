@@ -26,6 +26,7 @@ import { PositionsPage } from "./pages/PositionsPage";
 import { RunningBacktestPage } from "./pages/RunningBacktestPage";
 import { StrategiesPage } from "./pages/StrategiesPage";
 import { StrategyDetailPage } from "./pages/StrategyDetailPage";
+import { VersioningPage } from "./pages/VersioningPage";
 import { Shell } from "./Shell";
 
 export function AppRoutes() {
@@ -51,6 +52,7 @@ export function AppRoutes() {
         <Route path="strategies/:key" element={<StrategyDetailPage />} />
         <Route path="strategies/:key/:version/setup" element={<InstanceSetupPage />} />
         <Route path="instances/:instanceId" element={<PaperInstancePage />} />
+        <Route path="instances/:instanceId/version" element={<VersioningPage />} />
         <Route path="backtest" element={<BacktestPage />} />
         <Route path="backtest/compare" element={<ComparePage />} />
         <Route path="backtest/:runId" element={<RunningBacktestPage />} />

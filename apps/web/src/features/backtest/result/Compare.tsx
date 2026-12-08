@@ -62,6 +62,7 @@ export function Compare({ client = compareClient, token }: CompareProps) {
   const [params] = useSearchParams();
   const language: Language = i18n.resolvedLanguage === "fa" ? "fa" : "en";
   const initialFirst = useMemo(() => params.get("first"), [params]);
+  const initialSecond = useMemo(() => params.get("second"), [params]);
   const [runs, setRuns] = useState<BacktestStatus[]>([]);
   const [load, setLoad] = useState<"loading" | "error" | "ready">("loading");
   const [selected, setSelected] = useState<string[]>([]);
@@ -80,8 +81,11 @@ export function Compare({ client = compareClient, token }: CompareProps) {
         }
         const done = page.items.filter((run) => run.status === "done");
         setRuns(done);
-        if (initialFirst && done.some((run) => run.id === initialFirst)) {
-          setSelected([initialFirst]);
+        const preselected = [initialFirst, initialSecond].filter(
+          (runId): runId is string => runId !== null && done.some((run) => run.id === runId),
+        );
+        if (preselected.length > 0) {
+          setSelected([...new Set(preselected)].slice(0, 2));
         }
         setLoad("ready");
       })
@@ -93,7 +97,7 @@ export function Compare({ client = compareClient, token }: CompareProps) {
     return () => {
       active = false;
     };
-  }, [client, initialFirst, reload, token]);
+  }, [client, initialFirst, initialSecond, reload, token]);
 
   const toggle = (runId: string) => {
     setComparison(null);

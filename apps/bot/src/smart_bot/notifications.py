@@ -67,6 +67,10 @@ _PAPER_COPY = {
         "instance_stopped": (
             "Paper run stopped\n\n{name} is stopped and the simulated book is flat."
         ),
+        "version_force_stopped": (
+            "Paused by an administrator\n\n{name} uses a strategy version that was "
+            "force-stopped. Upgrade the instance to resume."
+        ),
         "button": "Open instance",
     },
     "fa": {
@@ -76,6 +80,10 @@ _PAPER_COPY = {
         ),
         "instance_paused": "اجرای آزمایشی موقتاً متوقف شد\n\n{name} ورود جدید را متوقف کرد.",
         "instance_stopped": "اجرای آزمایشی پایان یافت\n\n{name} متوقف شد و حساب مجازی بسته است.",
+        "version_force_stopped": (
+            "توسط مدیر موقتاً متوقف شد\n\n{name} از نسخه‌ای استفاده می‌کند که متوقف شده است. "
+            "برای ادامه، اجرا را ارتقا دهید."
+        ),
         "button": "باز کردن اجرا",
     },
 }
