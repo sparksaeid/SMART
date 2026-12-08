@@ -9,6 +9,13 @@ import { AdminStrategiesPage } from "./pages/AdminStrategiesPage";
 import { AdminDataPage } from "./pages/AdminDataPage";
 import { AdminNewsPage } from "./pages/AdminNewsPage";
 import { AdminLogsPage } from "./pages/AdminLogsPage";
+import {
+  AdminDashboardPage,
+  AdminFlagsPage,
+  AdminInstancesPage,
+  AdminUsersPage,
+} from "./pages/AdminPages";
+import { AdminLayout } from "../features/admin/shell/AdminLayout";
 import { RiskProfilePage } from "./pages/RiskProfilePage";
 import { SettingsPage } from "../features/settings/SettingsPage";
 import { AddAccountPage } from "./pages/AddAccountPage";
@@ -69,11 +76,23 @@ export function AppRoutes() {
         <Route path="notifications/preferences" element={<NotificationPreferencesPage />} />
         <Route path="settings" element={<SettingsPage />} />
         <Route path="settings/about" element={<AboutPage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Route>
+      <Route
+        element={
+          <ConsentGate>
+            <AdminLayout />
+          </ConsentGate>
+        }
+      >
+        <Route path="admin" element={<AdminDashboardPage />} />
+        <Route path="admin/users" element={<AdminUsersPage />} />
+        <Route path="admin/instances" element={<AdminInstancesPage />} />
         <Route path="admin/strategies" element={<AdminStrategiesPage />} />
         <Route path="admin/data" element={<AdminDataPage />} />
         <Route path="admin/news" element={<AdminNewsPage />} />
         <Route path="admin/logs" element={<AdminLogsPage />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="admin/flags" element={<AdminFlagsPage />} />
       </Route>
     </Routes>
   );
