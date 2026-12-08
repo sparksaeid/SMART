@@ -474,7 +474,9 @@
       "adminData": "Market data",
       "adminDataHint": "Coverage, quality, re-sync and import",
       "adminNews": "News admin",
-      "adminNewsHint": "Provider health, sync and CSV import"
+      "adminNewsHint": "Provider health, sync and CSV import",
+      "adminLogs": "Logs & audit",
+      "adminLogsHint": "Search logs and the audit trail"
     }
   },
   "strategies": {
@@ -1194,6 +1196,40 @@
       "csv": "CSV content",
       "importAction": "Import CSV",
       "importDone": "{{rows}} rows read; {{inserted}} new events."
+    },
+    "logs": {
+      "title": "Logs and audit",
+      "subtitle": "Search scrubbed structured logs and the append-only audit trail.",
+      "back": "Back",
+      "tabs": {
+        "logs": "Logs",
+        "audit": "Audit"
+      },
+      "requestId": "Request id",
+      "userId": "User id",
+      "level": "Level",
+      "text": "Text",
+      "actorId": "Actor id",
+      "action": "Action",
+      "entity": "Entity",
+      "search": "Search",
+      "loading": "Loading logs…",
+      "forbiddenTitle": "Admin access required",
+      "forbiddenBody": "This area is limited to administrators.",
+      "errorTitle": "Could not load logs",
+      "errorBody": "Check the filters and try again.",
+      "retry": "Try again",
+      "empty": "No entries match these filters.",
+      "count": "{{total}} entries",
+      "previous": "Previous",
+      "next": "Next",
+      "time": "Time",
+      "event": "Event",
+      "data": "Data",
+      "actor": "Actor",
+      "target": "Target",
+      "diff": "Diff",
+      "allLevels": "All levels"
     }
   }
 }

@@ -474,7 +474,9 @@
       "adminData": "داده بازار",
       "adminDataHint": "پوشش، کیفیت، همگام‌سازی و ورود داده",
       "adminNews": "مدیریت اخبار",
-      "adminNewsHint": "سلامت منبع، همگام‌سازی و ورود CSV"
+      "adminNewsHint": "سلامت منبع، همگام‌سازی و ورود CSV",
+      "adminLogs": "لاگ و audit",
+      "adminLogsHint": "جست‌وجوی لاگ‌ها و audit"
     }
   },
   "strategies": {
@@ -1194,6 +1196,40 @@
       "csv": "محتوای CSV",
       "importAction": "ورود CSV",
       "importDone": "{{rows}} ردیف خوانده شد؛ {{inserted}} رویداد جدید."
+    },
+    "logs": {
+      "title": "لاگ‌ها و audit",
+      "subtitle": "جست‌وجو در لاگ‌های ساخت‌یافته پاک‌سازی‌شده و audit فقط‌افزودنی.",
+      "back": "بازگشت",
+      "tabs": {
+        "logs": "لاگ‌ها",
+        "audit": "Audit"
+      },
+      "requestId": "شناسه درخواست",
+      "userId": "شناسه کاربر",
+      "level": "سطح",
+      "text": "متن",
+      "actorId": "شناسه عامل",
+      "action": "عملیات",
+      "entity": "موجودیت",
+      "search": "جست‌وجو",
+      "loading": "در حال بارگذاری لاگ‌ها…",
+      "forbiddenTitle": "دسترسی مدیر لازم است",
+      "forbiddenBody": "این بخش فقط برای مدیران است.",
+      "errorTitle": "لاگ‌ها بارگذاری نشد",
+      "errorBody": "فیلترها را بررسی و دوباره تلاش کنید.",
+      "retry": "تلاش دوباره",
+      "empty": "هیچ ردیفی با این فیلترها نیست.",
+      "count": "{{total}} ردیف",
+      "previous": "قبلی",
+      "next": "بعدی",
+      "time": "زمان",
+      "event": "رویداد",
+      "data": "داده",
+      "actor": "عامل",
+      "target": "هدف",
+      "diff": "تغییرات",
+      "allLevels": "همه سطوح"
     }
   }
 }

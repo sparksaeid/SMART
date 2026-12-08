@@ -42,6 +42,7 @@ class Settings(BaseSettings):
     database_url: str = "postgresql+asyncpg://smart:smart@localhost:5432/smart"
     redis_url: str = "redis://localhost:6379/0"
     data_dir: Path = Path("./data")
+    log_dir: Path | None = None
     strategies_dir: Path = Path("packages/strategies")
     brokers_config_path: Path = Path("brokers.yaml")
     terminal_prefix_root: Path = Path("/opt/smart/terminals")

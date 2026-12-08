@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Annotated
 from uuid import UUID
 
+import structlog
 from fastapi import Depends, Request
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from smart_core.config import Settings
@@ -55,6 +56,7 @@ async def get_current_user(
         raise AppError(ErrorCode.UNAUTHORIZED, "Authentication required", status_code=401)
     if user.status != "active" or user.deleted_at is not None:
         raise AppError(ErrorCode.FORBIDDEN, "Account is not active", status_code=403)
+    structlog.contextvars.bind_contextvars(user_id=str(user.id))
     return user
 
 
