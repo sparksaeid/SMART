@@ -19,6 +19,15 @@ class InstanceCreate(BaseModel):
     name: str | None = Field(default=None, max_length=64)
 
 
+class VersionWarningResponse(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    message_en: str
+    message_fa: str
+    deprecated_at: datetime
+    force_stopped_at: datetime | None
+
+
 class InstanceResponse(BaseModel):
     model_config = ConfigDict(frozen=True)
 
@@ -35,6 +44,7 @@ class InstanceResponse(BaseModel):
     virtual_balance: Decimal
     paper_started_at: datetime | None
     created_at: datetime
+    version_warning: VersionWarningResponse | None = None
 
 
 class InstanceStateResponse(BaseModel):

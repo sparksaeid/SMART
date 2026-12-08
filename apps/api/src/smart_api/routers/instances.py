@@ -35,8 +35,10 @@ from smart_api.schemas.instance import (
     RiskDecisionResponse,
     UpgradeRequest,
     UpgradeResponse,
+    VersionWarningResponse,
 )
 from smart_api.services import risk as risk_service
+from smart_api.services.deprecation import version_warning
 from smart_api.services.emergency import EmergencyStopError, emergency_stop
 from smart_api.services.live_eligibility import CHECKLIST, CHECKLIST_VERSION, evaluate
 from smart_api.services.paper import list_events, transition
@@ -66,7 +68,11 @@ def _symbols(values: list[str]) -> list[str]:
     return cleaned
 
 
-def _response(instance: StrategyInstance, version: StrategyVersion) -> InstanceResponse:
+def _response(
+    instance: StrategyInstance,
+    version: StrategyVersion,
+    warning: Any = None,
+) -> InstanceResponse:
     return InstanceResponse(
         id=instance.id,
         name=instance.name,
@@ -81,6 +87,16 @@ def _response(instance: StrategyInstance, version: StrategyVersion) -> InstanceR
         virtual_balance=instance.virtual_balance,
         paper_started_at=instance.paper_started_at,
         created_at=instance.created_at,
+        version_warning=(
+            VersionWarningResponse(
+                message_en=warning.message_en,
+                message_fa=warning.message_fa,
+                deprecated_at=warning.deprecated_at,
+                force_stopped_at=warning.force_stopped_at,
+            )
+            if warning is not None
+            else None
+        ),
     )
 
 
@@ -194,7 +210,8 @@ async def get_instance(
     instance = cast(StrategyInstance | None, await session.scalar(statement))
     if instance is None:
         raise AppError(ErrorCode.NOT_FOUND, "Instance not found", status_code=404)
-    return _response(instance, instance.strategy_version)
+    warning = await version_warning(session, instance.strategy_version_id)
+    return _response(instance, instance.strategy_version, warning)
 
 
 @router.post("/{instance_id}/start", response_model=InstanceStateResponse)

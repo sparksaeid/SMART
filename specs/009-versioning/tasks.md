@@ -60,6 +60,7 @@
 - **Depends**: T-009-05
 
 ### T-009-07 - Add deprecation and force-stop
+- **Status**: done 2026-12-08
 - **Goal**: Deprecated warnings and an admin force-stop with a localized pause reason.
 - **Files**: `apps/api/src/smart_api/services/deprecation.py`, `apps/api/src/smart_api/routers/admin_strategies.py`.
 - **Acceptance**: deprecated instances run with a warning; force-stop pauses and notifies.
