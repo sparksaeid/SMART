@@ -53,7 +53,8 @@ def test_context_and_tampering_fail_authentication() -> None:
         cipher().decrypt(envelope, aad="account:43")
 
     payload = envelope.as_dict()
-    payload["ciphertext"] = "A" + envelope.ciphertext[1:]
+    replacement = "B" if envelope.ciphertext[0] != "B" else "C"
+    payload["ciphertext"] = replacement + envelope.ciphertext[1:]
     tampered = CredentialEnvelope.from_dict(payload)
     with pytest.raises(DecryptError):
         cipher().decrypt(tampered, aad="account:42")
