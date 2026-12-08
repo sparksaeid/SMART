@@ -53,4 +53,12 @@ export const paperClient: PaperClient = {
       },
     );
   },
+
+  emergencyStop(token, id, mode, holdMs) {
+    return apiRequest<InstanceState>(`/api/v1/instances/${encodeURIComponent(id)}/emergency-stop`, {
+      method: "POST",
+      headers: authHeaders(token),
+      body: JSON.stringify({ mode, hold_ms: holdMs, confirmed: true }),
+    });
+  },
 };

@@ -238,7 +238,7 @@ for (const language of ["en", "fa"] as const) {
       await expect(page.getByText("Position opened EURUSD")).toBeVisible();
       await expect(page.getByText(copy.eligibilityTitle)).toBeVisible();
 
-      await page.getByRole("button", { name: copy.stop }).click();
+      await page.getByRole("button", { name: copy.stop, exact: true }).click();
       const dialog = page.getByRole("dialog");
       await expect(dialog.getByText(copy.stopTitle)).toBeVisible();
       await dialog.getByRole("button", { name: copy.stopAction }).click();

@@ -16,6 +16,7 @@ import { formatDateTime, formatNumber } from "../../lib/format";
 import type { Language } from "../strategies/types";
 import { Controls } from "./Controls";
 import { Decisions } from "./Decisions";
+import { EmergencyStop } from "./EmergencyStop";
 import { LiveGate } from "./LiveGate";
 import { useInstanceStream } from "./useInstanceStream";
 import type {
@@ -211,6 +212,8 @@ export function PaperDetail({ client, token, instanceId }: PaperDetailProps) {
         instance={{ id: detail.id, paper_status: status }}
         onChanged={changed}
       />
+
+      <EmergencyStop client={client} token={token} instanceId={detail.id} onChanged={changed} />
 
       {eligibility !== null && (
         <LiveGate

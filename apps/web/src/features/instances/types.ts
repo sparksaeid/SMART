@@ -28,6 +28,7 @@ export interface InstanceState {
   paper_status: PaperStatus;
   virtual_balance: string;
   paper_started_at: string | null;
+  flatten_requested?: boolean;
 }
 
 export interface InstancePosition {
@@ -89,6 +90,7 @@ export interface LiveEligibility {
 }
 
 export type PaperAction = "start" | "pause" | "stop";
+export type EmergencyMode = "pause" | "flatten";
 
 export interface PaperClient {
   get(token: string, id: string): Promise<InstanceDetail>;
@@ -96,4 +98,10 @@ export interface PaperClient {
   control(token: string, id: string, action: PaperAction): Promise<InstanceState>;
   eligibility(token: string, id: string): Promise<LiveEligibility>;
   acceptChecklist(token: string, id: string, version: string): Promise<LiveEligibility>;
+  emergencyStop(
+    token: string,
+    id: string,
+    mode: EmergencyMode,
+    holdMs: number,
+  ): Promise<InstanceState>;
 }

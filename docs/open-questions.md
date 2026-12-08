@@ -36,10 +36,11 @@ Owner decisions are recorded here and reflected in the relevant spec/ADR.
 | Q17 | Sentry and Grafana: enable in 1.0.0 or keep optional? | Optional, disabled by default; structured logs and `/metrics` first. | P11 |
 | Q18 | Reuse anything from the previous SMART project? | **Resolved by owner 2026-12-04**: the previous project is now **SMART 2** and is completely separate. Do not read, edit, delete, migrate or reuse it. This repository is the new SMART. | P0+ |
 | Q19 | Exact broker symbol suffixes and contract specs for Aron. | Config-driven mapping; verify in the P6 spike. | P4/P6 |
-| Q20 | Which free economic-calendar feed for v1? | Provider interface + caching; choose and record in an ADR during P8. | P8 |
+| Q20 | Which free economic-calendar feed for v1? | **Resolved 2026-12-08**: keyless Forex Factory weekly JSON (`nfs.faireconomy.media`) behind the cached provider; schema and failure behavior are tested. | P8 |
 | Q21 | Should MetaAPI be implemented for 1.0.0? | **Resolved by owner 2026-12-05**: No. v1 uses the VPS and self-hosted MT5 terminals under Wine; MetaAPI remains a documented future adapter only. | P6/P13 |
 | Q22 | Multi-symbol backtests in 1.0.0? | The engine is single-symbol; the API rejects more than one symbol with 422 `single_symbol_only` and the UI must offer one symbol until a shared-portfolio engine lands. | P5/P6 |
 | Q23 | Which exact MT5 terminal build/installer/template should the P6 demo check use? | **Resolved by owner 2026-12-07**: use the clean template read-only; the check passed. The bridge now applies the vendored Wine IPC patch, maps `trade_contract_size`, and normalizes the +2h Aron server clock to UTC. See `docs/verification/p6-demo-check.md`. | P6 |
+| Q24 | Where do the risk/session/news settings persist and how does the worker consume them? | Safe default for now: the risk form, sessions page and news page are standalone, and the gate barrier exists in the engine. `GET/PUT` per-instance configuration and worker consumption of `flatten_requested` are still required before the P13 live acceptance; no release claim until then. | P9/P11/P13 |
 
 When an answer arrives: update this table, the relevant spec/plan/task, and the ADR if a
 technical decision changed. Do not silently re-decide.
