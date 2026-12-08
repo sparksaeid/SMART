@@ -155,6 +155,7 @@ for (const language of ["en", "fa"] as const) {
       await dialog.getByRole("button", { name: copy.action }).click();
       await expect(page.getByText(copy.done)).toBeVisible();
 
+      await page.evaluate(() => window.scrollTo(0, 0));
       await page.screenshot({
         path: `../../docs/design/p9-${language}-${theme}-360-upgrade.png`,
         fullPage: true,

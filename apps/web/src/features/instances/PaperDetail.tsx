@@ -1,6 +1,6 @@
 /** Paper instance detail: PAPER badge, equity, positions, controls and decisions. */
 
-import { ArrowLeft, Gauge, Layers, LineChart } from "lucide-react";
+import { Gauge, Layers, LineChart } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
@@ -140,15 +140,6 @@ export function PaperDetail({ client, token, instanceId }: PaperDetailProps) {
 
   return (
     <div className="space-y-4">
-      <Button
-        variant="ghost"
-        size="sm"
-        leadingIcon={<ArrowLeft size={16} className="rtl:-scale-x-100" aria-hidden />}
-        onClick={() => navigate("/strategies")}
-      >
-        {t("paper.back")}
-      </Button>
-
       <Button
         fullWidth
         variant="secondary"

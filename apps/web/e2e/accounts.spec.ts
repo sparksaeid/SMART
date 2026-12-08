@@ -231,6 +231,8 @@ const COPY = {
     historyTitle: "Trade history",
     back: "Back",
     statsTitle: "Account statistics",
+    statsScreenTitle: "Statistics",
+    statsSummary: "Performance summary",
     winRate: "Win rate",
     disconnect: "Disconnect account",
     deleteTitle: "Disconnect this account?",
@@ -248,6 +250,8 @@ const COPY = {
     historyTitle: "تاریخچه معاملات",
     back: "بازگشت",
     statsTitle: "آمار حساب",
+    statsScreenTitle: "آمار",
+    statsSummary: "خلاصهٔ عملکرد",
     winRate: "نرخ برد",
     disconnect: "قطع حساب",
     deleteTitle: "این حساب قطع شود؟",
@@ -310,14 +314,16 @@ for (const language of ["en", "fa"] as const) {
       await expect(page.getByText("••••5678")).toBeVisible();
       await page.getByRole("button", { name: copy.statsTitle }).click();
       await expect(
-        page.getByRole("main").getByRole("heading", { name: copy.statsTitle }),
+        page.getByRole("heading", { level: 1, name: copy.statsScreenTitle }),
       ).toBeVisible();
+      await expect(page.getByRole("heading", { name: copy.statsSummary })).toBeVisible();
       await expect(page.getByText(copy.winRate)).toBeVisible();
+      await page.evaluate(() => window.scrollTo(0, 0));
       await page.screenshot({
         path: `../../docs/design/p6-${language}-${theme}-360-stats.png`,
         fullPage: true,
       });
-      await page.getByRole("main").getByRole("button", { name: copy.back }).click();
+      await page.locator("header").getByRole("button", { name: copy.back }).click();
 
       await page.getByRole("button", { name: copy.disconnect }).click();
       const dialog = page.getByRole("dialog");

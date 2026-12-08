@@ -305,6 +305,7 @@ for (const width of [360, 430] as const) {
         await expect(
           page.getByText(/Showing 60 of 300 candles|نمایش ۶۰ از ۳۰۰ کندل/),
         ).toBeVisible();
+        await page.evaluate(() => window.scrollTo(0, 0));
         await page.screenshot({
           path: `../../docs/design/p5-${language}-${theme}-${width}-result.png`,
           fullPage: true,
@@ -317,6 +318,7 @@ for (const width of [360, 430] as const) {
 
         await expect(page.getByText(copy.delta)).toBeVisible();
         await expect(page.getByRole("img", { name: copy.chart })).toBeVisible();
+        await page.evaluate(() => window.scrollTo(0, 0));
         await page.screenshot({
           path: `../../docs/design/p5-${language}-${theme}-${width}-compare.png`,
           fullPage: true,
