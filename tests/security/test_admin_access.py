@@ -144,7 +144,7 @@ def test_every_admin_route_rejects_normal_users() -> None:
                 if method == "get":
                     response = client.get(target, headers=auth(token))
                 else:
-                    response = client.post(target, json={}, headers=auth(token))
+                    response = client.request(method.upper(), target, json={}, headers=auth(token))
                 calls.append((method.upper(), path))
                 assert response.status_code == 403, (method, path, response.text)
 
