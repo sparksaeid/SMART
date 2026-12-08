@@ -58,6 +58,7 @@ class Settings(BaseSettings):
 
     credential_master_key: SecretStr = SecretStr("")
     credential_key_id: str = "dev-1"
+    credential_previous_keys: str = ""
 
     single_user_mode: bool = False
     live_trading_enabled: bool = True
@@ -87,6 +88,15 @@ class Settings(BaseSettings):
         return tuple(
             value.strip().upper() for value in self.supported_symbols.split(",") if value.strip()
         )
+
+    @property
+    def credential_keyring(self) -> dict[str, str]:
+        keys = {self.credential_key_id: self.credential_master_key.get_secret_value()}
+        for entry in self.credential_previous_keys.split(";"):
+            key_id, separator, secret = entry.partition(":")
+            if separator and key_id.strip() and secret:
+                keys[key_id.strip()] = secret
+        return keys
 
     @property
     def cors_origin_list(self) -> tuple[str, ...]:

@@ -104,9 +104,11 @@ class CredentialCipher:
 
     @classmethod
     def from_settings(cls, settings: Settings) -> CredentialCipher:
-        key_id = settings.credential_key_id
-        secret = settings.credential_master_key.get_secret_value()
-        return cls({key_id: derive_key(secret, key_id)}, key_id)
+        keyring = {
+            key_id: derive_key(secret, key_id)
+            for key_id, secret in settings.credential_keyring.items()
+        }
+        return cls(keyring, settings.credential_key_id)
 
     @property
     def active_key_id(self) -> str:

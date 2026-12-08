@@ -2,6 +2,8 @@
 
 Production Compose, Caddy and scripts live here from P11/P12. Nothing here is deployed yet.
 
+See `docs/runbooks/deploy.md` for the release-day procedure.
+
 Hard rules:
 
 - The VPS also runs the live `signal-trader` stack. Smart uses a separate directory, Compose

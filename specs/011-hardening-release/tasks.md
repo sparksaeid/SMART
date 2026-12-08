@@ -78,6 +78,7 @@
 - **Depends**: T-011-07
 
 ### T-011-09 - Write the missing docs and runbooks
+- **Status**: done 2026-12-09
 - **Goal**: README, architecture, ADRs, API, strategy guide, design doc, FAQ and runbooks.
 - **Files**: `docs/`, `README.md`, `docs/runbooks/*`.
 - **Acceptance**: every runbook command was executed; links resolve; no secrets.

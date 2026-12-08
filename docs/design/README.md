@@ -1,75 +1,69 @@
-# Design system review
+# Design System
 
-Status: design tokens and base primitives implemented in T-001-07. Feature screens remain gated
-until the review is complete.
+The Mini App follows SRS section 16.8 and the SRS 27 anti-slop checklist: deep neutral surfaces,
+one electric-blue accent, disciplined semantic colors, tabular financial numerals and a calm,
+iOS-like feel. Dark is the default; light is a first-class theme. Both fa/RTL and en/LTR are
+first-class.
 
-## How to review
+Tokens live in `apps/web/src/design/tokens.css`, Tailwind mappings in
+`apps/web/tailwind.config.ts`, and every primitive is rendered on the developer `/design` route.
 
-1. Run `npm --prefix apps/web run dev`.
-2. Open `/design`.
-3. Check every component in **dark/light × fa/en** at **360 px and 430 px**.
-4. Verify:
-   - 44 px touch targets and visible focus
-   - RTL/LTR mirroring and LTR financial numbers
-   - tabular numerals and correct currency/unit
-   - no clipping, no horizontal scroll, no raw keys
-   - reduced-motion behavior
-5. Capture screenshots into `docs/design/screenshots/` (manual or Playwright) when the
-   screenshot tooling task runs. This repository currently records the checklist and component
-   coverage; screenshots are not fabricated.
+## Foundations
 
-## Captured screenshots (2026-12-05)
+- **Surfaces:** `bg`, `surface-1..3`, hairline `line`; elevation comes from layered surfaces and
+  soft borders, not heavy shadows.
+- **Text:** `text-1` primary, `text-2` secondary, `text-3` muted. In dark, `text-3` is `#8a96ae`;
+  in light, `#5f6b80`. All text tokens clear 4.5:1 on every surface.
+- **Accent:** `accent` is the readable text/icon blue; `accent-strong` is the solid fill used with
+  white text. Semantic `positive`, `negative`, `warning` and `info` follow the same split: readable
+  text token plus a stronger solid fill where needed.
+- **Spacing:** 4-pt scale (`--space-1..8` = 4–32 px). Cards use 16–20 px padding and 12–16 px gaps.
+- **Radius:** chip 999 px, button/input 14 px, card 20 px, sheet 28 px.
+- **Typography:** Inter Variable and Vazirmatn Variable, self-hosted with `font-display: swap`.
+  Sizes: 32/22/17/15/12 px; financial values use `tabular-nums` and LTR digit order.
+- **Motion:** 120 ms tap, 200 ms small state, 300 ms screen; `--ease-out`
+  `cubic-bezier(0.2, 0.8, 0.2, 1)`. `prefers-reduced-motion` collapses motion to 0.01 ms.
 
-Desktop full-page captures from the running `/design` route via the in-app browser:
+## Primitives
 
-- [Dark / English](screenshots/design-dark-en.png)
-- [Light / English](screenshots/design-light-en.png)
-- [Light / Persian](screenshots/design-light-fa.png)
-- [Dark / Persian](screenshots/design-dark-fa.png)
+Button, IconButton, Card, ListRow, Badge, Banner, Chip, Segmented, Tabs, Switch, Slider,
+NumberStepper, Select, TextField, ProgressRing, Sparkline, StateView and Skeleton. Charts
+(equity, price, compare) are feature components above the primitives.
 
-Shell (T-001-09), viewport captures:
+Rules:
 
-- [Shell dark / English](screenshots/shell-dark-en.png)
-- [Shell dark / Persian](screenshots/shell-dark-fa.png)
+- Every interactive control has a visible 2 px accent focus ring and at least a 44 px touch target.
+- Icon-only controls carry an `aria-label`; decorative icons are `aria-hidden`.
+- Loading uses `aria-busy` and a status label; field errors use `role="alert"` and
+  `aria-describedby`; dialogs trap focus, close on Escape and restore focus.
+- Empty states use one line icon, a title, one sentence and one primary action.
+- Numbers are localized with `Intl`; financial identifiers and symbols stay LTR inside RTL.
 
-First launch and consent (T-001-05b), viewport captures from a signed local Telegram session:
+## RTL and language
 
-- [First launch dark / English](screenshots/first-launch-dark-en.png)
-- [First launch dark / Persian](screenshots/first-launch-dark-fa.png)
-- [Consent dark / English](screenshots/consent-dark-en.png)
-- [Consent dark / Persian](screenshots/consent-dark-fa.png)
-- [Home dark / Persian](screenshots/home-dark-fa.png)
+- The shell mirrors navigation and header order in RTL. Numeric blocks that opt into `dir="ltr"`
+  are right-aligned inside an RTL document so values line up under their labels.
+- Persian copy uses Persian punctuation, half-spaces and native terms. Latin text is limited to
+  identifiers such as EURUSD, MT5, CSV and JSON.
+- All copy lives in `apps/web/src/locales/en.json` and `fa.json`; no user-facing literals.
 
-Notifications (T-001-11), viewport captures with seeded local data:
+## Screenshots
 
-- [Notifications dark / English](screenshots/notifications-dark-en.png)
-- [Notifications dark / Persian](screenshots/notifications-dark-fa.png)
-- [Notification settings dark / English](screenshots/notification-preferences-dark-en.png)
-- [Notification settings dark / Persian](screenshots/notification-preferences-dark-fa.png)
+- Final `/design` and home matrix: `final-design-{dark,light}-{en,fa}.png` and
+  `final-home-{dark,light}-{en,fa}.png` in [`screenshots/`](screenshots/).
+- Feature flows: `p5-*` backtest, `p6-*` stats, `p7-*` paper, `p9-*` upgrade and `p10-*` admin in
+  this folder, all in dark/light x en/fa. Full-page captures show the fixed tab bar at its viewport
+  position; that is a screenshot artifact, not a layout gap.
 
-Settings and account data (T-001-12):
+## Verification
 
-- [Settings dark / English](screenshots/settings-dark-en.png)
-- [Settings dark / Persian](screenshots/settings-dark-fa.png)
-- [About dark / English](screenshots/about-dark-en.png)
-- [About dark / Persian](screenshots/about-dark-fa.png)
-- [Account deleted dark / English](screenshots/account-deleted-dark-en.png)
-
-The required **360 px and 430 px mobile matrix** is still owned by T-DS-14/T-I18N-06; these
-desktop captures are not a substitute and no mobile screenshot is claimed.
+- [Accessibility audit](../verification/accessibility.md) - axe WCAG 2.1 AA, touch, keyboard, RTL,
+  reduced motion and the manual screen-reader checklist.
+- [Design and copy review](../verification/design-review.md) - anti-slop checklist, findings and
+  screenshot index.
+- [Frontend performance](../verification/frontend-performance.md) - bundle and FCR budgets.
 
 ## Source of truth
 
-- SRS 16.8 tokens are authoritative; `apps/web/src/design/tokens.css` mirrors them.
-- `ui-ux-pro-max` was used only for UX checks (labels, touch targets, focus, contrast); its generic
-  palette/font suggestions do not override the SRS.
-- The `/design` route is developer-facing and intentionally minimal; the Mini App shell and feature
-  screens are T-001-09 and later.
-
-## Base primitives
-
-Button, IconButton, Card, ListRow, Badge, Chip, Switch, Slider, NumberStepper, Select, Tabs,
-Segmented, ProgressRing, Banner, LanguageSwitch, ThemeToggle.
-
-Charts, SchemaForm, sheets, skeletons, empty/error states and motion components are scheduled in
-their own tasks (T-DS-08..T-DS-14, T-001-08, T-003-11).
+The SRS wins over this document. `ui-ux-pro-max` may inform reviews but its generic palettes and
+fonts do not override the SRS tokens.
