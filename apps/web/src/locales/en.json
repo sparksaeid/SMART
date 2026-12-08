@@ -125,6 +125,10 @@
     "version_force_stopped": {
       "title": "Strategy version force-stopped",
       "body": "An administrator force-stopped this strategy version. The instance stays paused until you upgrade."
+    },
+    "platform_emergency_stop": {
+      "title": "Emergency stop",
+      "body": "An administrator paused all live instances."
     }
   },
   "settings": {

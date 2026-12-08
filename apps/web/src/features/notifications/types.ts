@@ -9,6 +9,7 @@ export type NotificationType =
   | "instance_paused"
   | "instance_stopped"
   | "version_force_stopped"
+  | "platform_emergency_stop"
   | "connection_lost"
   | "connection_restored"
   | "news_protection"

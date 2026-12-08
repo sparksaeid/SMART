@@ -20,11 +20,14 @@ from sqlalchemy import text
 
 from smart_api.db import create_engine, create_session_factory
 from smart_api.middleware.admin_audit import AdminAuditMiddleware
+from smart_api.middleware.maintenance import MaintenanceMiddleware
 from smart_api.middleware.rate_limit import RateLimitMiddleware
 from smart_api.middleware.security import SecurityHeadersMiddleware
 from smart_api.routers.accounts import router as accounts_router
 from smart_api.routers.admin_data import router as admin_data_router
 from smart_api.routers.admin_health import router as admin_health_router
+from smart_api.routers.admin_instances import router as admin_instances_router
+from smart_api.routers.admin_maintenance import router as admin_maintenance_router
 from smart_api.routers.admin_strategies import router as admin_strategies_router
 from smart_api.routers.admin_users import router as admin_users_router
 from smart_api.routers.auth import router as auth_router
@@ -64,6 +67,11 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     app.state.session_factory = create_session_factory(engine)
     redis = Redis.from_url(settings.redis_url, decode_responses=True)
     app.state.redis = redis
+    try:
+        await redis.ping()
+        app.state.maintenance_available = True
+    except Exception:
+        app.state.maintenance_available = False
     if getattr(app.state, "progress_hub", None) is None:
         app.state.progress_hub = RedisProgressHub(redis)
     if getattr(app.state, "backtest_queue", None) is None:
@@ -173,6 +181,7 @@ def create_app(
     app.add_middleware(RateLimitMiddleware, settings=resolved)
     app.add_middleware(SecurityHeadersMiddleware)
     app.add_middleware(AdminAuditMiddleware)
+    app.add_middleware(MaintenanceMiddleware)
 
     @app.middleware("http")
     async def request_id_middleware(
@@ -193,6 +202,8 @@ def create_app(
     app.include_router(backtests_router, prefix="/api/v1")
     app.include_router(admin_data_router, prefix="/api/v1")
     app.include_router(admin_health_router, prefix="/api/v1")
+    app.include_router(admin_instances_router, prefix="/api/v1")
+    app.include_router(admin_maintenance_router, prefix="/api/v1")
     app.include_router(admin_strategies_router, prefix="/api/v1")
     app.include_router(admin_users_router, prefix="/api/v1")
     app.include_router(consent_router, prefix="/api/v1")

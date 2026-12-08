@@ -19,6 +19,7 @@ class ErrorCode(StrEnum):
     BROKER_AUTH = "broker_auth"
     BROKER_TIMEOUT = "broker_timeout"
     BROKER_UNAVAILABLE = "broker_unavailable"
+    MAINTENANCE = "maintenance"
     INTERNAL_ERROR = "internal_error"
 
 
