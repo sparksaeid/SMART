@@ -41,7 +41,12 @@ from smart_api.services.emergency import EmergencyStopError, emergency_stop
 from smart_api.services.live_eligibility import CHECKLIST, CHECKLIST_VERSION, evaluate
 from smart_api.services.paper import list_events, transition
 from smart_api.services.strategy_params import merge_and_validate
-from smart_api.services.upgrade import UpgradeError, upgrade_instance
+from smart_api.services.upgrade import (
+    RollbackError,
+    UpgradeError,
+    rollback_instance,
+    upgrade_instance,
+)
 from smart_api.services.versioning import record_pin
 
 router = APIRouter(prefix="/instances", tags=["instances"])
@@ -470,6 +475,29 @@ async def upgrade_instance_version(
     except UpgradeError as exc:
         raise AppError(ErrorCode.CONFLICT, str(exc), status_code=409) from exc
     version = await session.get(StrategyVersion, payload.version_id)
+    if version is None:
+        raise AppError(ErrorCode.NOT_FOUND, "Version not found", status_code=404)
+    return UpgradeResponse(
+        instance_id=instance.id,
+        version=version.version,
+        params=instance.params,
+        paper_status=instance.paper_status,
+    )
+
+
+@router.post("/{instance_id}/rollback", response_model=UpgradeResponse)
+async def rollback_instance_version(
+    instance_id: UUID,
+    user: Annotated[User, Depends(get_current_user)],
+    session: Annotated[AsyncSession, Depends(get_session)],
+) -> UpgradeResponse:
+    try:
+        instance = await rollback_instance(session, user, instance_id)
+    except LookupError as exc:
+        raise AppError(ErrorCode.NOT_FOUND, "Instance not found", status_code=404) from exc
+    except RollbackError as exc:
+        raise AppError(ErrorCode.CONFLICT, str(exc), status_code=409) from exc
+    version = await session.get(StrategyVersion, instance.strategy_version_id)
     if version is None:
         raise AppError(ErrorCode.NOT_FOUND, "Version not found", status_code=404)
     return UpgradeResponse(
