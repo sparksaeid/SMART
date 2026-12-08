@@ -29,6 +29,8 @@ Product truth lives in the [SRS](source/SRS-1.1.md); engineering rules live in t
   [P6](verification/p6.md), [P7](verification/p7.md), [P8](verification/p8.md),
   [P9](verification/p9.md), [P10](verification/p10.md).
 - [Docs and runbook verification](verification/docs.md).
+- [Release 1.0.0 qualification](verification/release-1.0.0.md) - automated gates and the
+  Q24/Q25 live-scope decision.
 
 ## Operations
 

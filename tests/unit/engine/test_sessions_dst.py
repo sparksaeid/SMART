@@ -10,6 +10,7 @@ from smart_engine.sessions import (
     SessionGate,
     SessionReason,
     SessionWindow,
+    next_boundary,
     session_preset,
     split_window,
 )
@@ -114,3 +115,39 @@ def test_invalid_timezone_and_split_window() -> None:
     pieces = split_window(SessionWindow(time(22), time(2), True), 0)
     assert [(part.start, part.end) for part in pieces] == [(time(22), time(0)), (time(0), time(2))]
     assert all(part.close_positions for part in pieces)
+
+
+def test_window_validation_and_same_day_split() -> None:
+    with pytest.raises(ValueError, match="must be times"):
+        SessionWindow("09:00", time(17))  # type: ignore[arg-type]
+
+    same_day = SessionWindow(time(9), time(17))
+    assert split_window(same_day, 3) == (same_day,)
+
+
+def test_early_close_reasons_carry_force_close_from_previous_window() -> None:
+    gate = SessionGate(
+        SessionConfig(
+            "UTC",
+            {4: (SessionWindow(time(0), time(0), close_positions=True),)},
+            avoid_friday_late=True,
+            friday_close=time(20),
+        )
+    )
+    late = gate.evaluate(at(2026, 12, 11, 20, 0), previous=at(2026, 12, 11, 19, 59))
+    assert late.reason is SessionReason.FRIDAY_LATE
+    assert late.force_close is True
+    assert gate.evaluate(at(2026, 12, 11, 20, 0)).force_close is False
+
+
+def test_all_presets_and_next_boundary() -> None:
+    assert session_preset("tokyo").timezone == "Asia/Tokyo"
+    assert session_preset("overlap").timezone == "Europe/London"
+
+    boundary = next_boundary(session_preset("24x5"), at(2026, 12, 11, 19, 59))
+    assert boundary == at(2026, 12, 12, 0, 0)
+
+    always_open = SessionConfig(
+        "UTC", {day: (SessionWindow(time(0), time(0)),) for day in range(7)}
+    )
+    assert next_boundary(always_open, at(2026, 12, 11, 19, 59)) is None

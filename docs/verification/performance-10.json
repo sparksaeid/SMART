@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-12-08T20:41:50.182144+00:00",
+  "base_url": "http://127.0.0.1:8099",
+  "http": {
+    "requests": 400,
+    "concurrency": 10,
+    "status_counts": {
+      "200": 398,
+      "0": 2
+    },
+    "errors": 2,
+    "error_rate": 0.005,
+    "p50_ms": 185.28,
+    "p95_ms": 1176.39,
+    "p99_ms": 2764.59,
+    "mean_ms": 353.78
+  },
+  "websocket": {
+    "connections": 5,
+    "first_snapshot_p95_ms": 81.16,
+    "ping_p95_ms": 1.5
+  }
+}
