@@ -30,7 +30,7 @@ class MaintenanceMiddleware(BaseHTTPMiddleware):
         ):
             return await call_next(request)
         redis = getattr(request.app.state, "redis", None)
-        if redis is None:
+        if redis is None or not getattr(request.app.state, "maintenance_available", False):
             return await call_next(request)
         state = await read_maintenance(redis)
         if not state.enabled:

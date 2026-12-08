@@ -67,6 +67,11 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     app.state.session_factory = create_session_factory(engine)
     redis = Redis.from_url(settings.redis_url, decode_responses=True)
     app.state.redis = redis
+    try:
+        await redis.ping()
+        app.state.maintenance_available = True
+    except Exception:
+        app.state.maintenance_available = False
     if getattr(app.state, "progress_hub", None) is None:
         app.state.progress_hub = RedisProgressHub(redis)
     if getattr(app.state, "backtest_queue", None) is None:

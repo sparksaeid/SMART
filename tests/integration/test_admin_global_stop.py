@@ -12,7 +12,6 @@ from alembic import command
 from alembic.config import Config
 from fastapi.testclient import TestClient
 from pydantic_settings import SettingsConfigDict
-from redis.asyncio import Redis
 from smart_api.auth.jwt import create_access_token
 from smart_api.main import create_app
 from smart_api.models.audit import AuditLog
@@ -20,7 +19,6 @@ from smart_api.models.notification import Notification
 from smart_api.models.strategy import Strategy, StrategyVersion
 from smart_api.models.strategy_instance import StrategyInstance
 from smart_api.models.user import User
-from smart_api.services.maintenance import KEY
 from smart_core.config import Settings
 from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
@@ -64,12 +62,22 @@ def upgrade(url: str) -> None:
     command.upgrade(config, "head")
 
 
-async def clear_maintenance() -> None:
-    redis = Redis.from_url("redis://localhost:6379/0", decode_responses=True)
-    try:
-        await redis.delete(KEY)
-    finally:
-        await redis.aclose()
+class FakeRedis:
+    def __init__(self) -> None:
+        self.values: dict[str, str] = {}
+
+    async def get(self, key: str) -> str | None:
+        return self.values.get(key)
+
+    async def set(self, key: str, value: str, ex: int | None = None) -> None:
+        del ex
+        self.values[key] = value
+
+    async def delete(self, key: str) -> None:
+        self.values.pop(key, None)
+
+    async def aclose(self) -> None:
+        return None
 
 
 async def cleanup(url: str) -> None:
@@ -202,11 +210,13 @@ def test_instance_operations_and_global_stop() -> None:
     url = database_url()
     upgrade(url)
     asyncio.run(cleanup(url))
-    asyncio.run(clear_maintenance())
     live_one_id, admin_token, one_token, _two_token = asyncio.run(seed(url))
 
     try:
-        with TestClient(create_app(settings(url))) as client:
+        app = create_app(settings(url))
+        with TestClient(app) as client:
+            app.state.redis = FakeRedis()
+            app.state.maintenance_available = True
             assert client.get("/api/v1/admin/instances", headers=auth(one_token)).status_code == 403
             listing = client.get(
                 "/api/v1/admin/instances",
@@ -286,11 +296,13 @@ def test_maintenance_mode_blocks_non_admin_traffic() -> None:
     url = database_url()
     upgrade(url)
     asyncio.run(cleanup(url))
-    asyncio.run(clear_maintenance())
     _live, admin_token, one_token, _two = asyncio.run(seed(url))
 
     try:
-        with TestClient(create_app(settings(url))) as client:
+        app = create_app(settings(url))
+        with TestClient(app) as client:
+            app.state.redis = FakeRedis()
+            app.state.maintenance_available = True
             enabled = client.put(
                 "/api/v1/admin/maintenance",
                 json={
@@ -324,5 +336,4 @@ def test_maintenance_mode_blocks_non_admin_traffic() -> None:
         assert asyncio.run(audit_rows(url, "admin.maintenance_enabled"))
         assert asyncio.run(audit_rows(url, "admin.maintenance_disabled"))
     finally:
-        asyncio.run(clear_maintenance())
         asyncio.run(cleanup(url))
