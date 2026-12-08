@@ -6,13 +6,16 @@ import asyncio
 import os
 import threading
 from contextlib import suppress
-from typing import Any, ClassVar
+from typing import Any, ClassVar, cast
 from uuid import UUID
 
+from arq import cron
 from arq.connections import RedisSettings
+from arq.typing import WorkerCoroutine
 from redis.asyncio import Redis
 from smart_core.config import Settings, get_settings
 
+from smart_worker.health import worker_health_task
 from smart_worker.jobs.backtest import BacktestJob
 from smart_worker.jobs.executor import build_executor
 from smart_worker.jobs.repository import (
@@ -89,6 +92,9 @@ async def shutdown(context: dict[str, Any]) -> None:
 
 class WorkerSettings:
     functions: ClassVar[list[Any]] = [backtest_task]
+    cron_jobs: ClassVar[list[Any]] = [
+        cron(cast(WorkerCoroutine, worker_health_task), second={0, 30}, run_at_startup=True)
+    ]
     redis_settings = RedisSettings.from_dsn(REDIS_URL)
     on_startup = startup
     on_shutdown = shutdown
