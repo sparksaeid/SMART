@@ -118,8 +118,8 @@ async def seed(url: str) -> str:
                     ),
                     NewsSyncState(
                         id=1,
-                        last_attempt_at=NOW,
-                        last_success_at=NOW,
+                        last_attempt_at=datetime.now(UTC),
+                        last_success_at=datetime.now(UTC),
                         last_error=None,
                         status="healthy",
                     ),
