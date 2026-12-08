@@ -179,10 +179,7 @@ export function AppRoutes() {
           <Route path="sessions" element={<SessionsPage />} />
           <Route path="risk" element={<RiskProfilePage />} />
           <Route path="notifications" element={<NotificationsPage />} />
-          <Route
-            path="notifications/preferences"
-            element={<NotificationPreferencesPage />}
-          />
+          <Route path="notifications/preferences" element={<NotificationPreferencesPage />} />
           <Route path="settings" element={<SettingsPage />} />
           <Route path="settings/about" element={<AboutPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
