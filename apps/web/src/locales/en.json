@@ -472,7 +472,9 @@
       "adminStrategies": "Strategy admin",
       "adminStrategiesHint": "Publish, deprecate and force-stop versions",
       "adminData": "Market data",
-      "adminDataHint": "Coverage, quality, re-sync and import"
+      "adminDataHint": "Coverage, quality, re-sync and import",
+      "adminNews": "News admin",
+      "adminNewsHint": "Provider health, sync and CSV import"
     }
   },
   "strategies": {
@@ -1159,6 +1161,39 @@
       "csv": "CSV content",
       "importAction": "Import CSV",
       "importDone": "{{rows}} candles imported."
+    },
+    "news": {
+      "title": "News provider",
+      "subtitle": "Economic calendar health, manual sync and CSV import.",
+      "back": "Back",
+      "loading": "Loading news health…",
+      "errorTitle": "Could not load news health",
+      "errorBody": "Check your connection and try again.",
+      "retry": "Try again",
+      "forbiddenTitle": "Admin access required",
+      "forbiddenBody": "This area is limited to administrators.",
+      "healthTitle": "Provider health",
+      "provider": "Provider",
+      "events": "Events stored",
+      "lastAttempt": "Last attempt",
+      "lastSuccess": "Last success",
+      "lastError": "Last error",
+      "status": {
+        "healthy": "Healthy",
+        "stale": "Stale",
+        "degraded": "Degraded"
+      },
+      "sync": "Sync now",
+      "syncDone": "Sync finished: {{inserted}} inserted, {{updated}} updated, {{unchanged}} unchanged.",
+      "syncDegraded": "Sync finished in a degraded state. Check the provider error.",
+      "noticeTitle": "Done",
+      "actionError": "News action failed",
+      "actionErrorBody": "Check the feed or CSV and try again.",
+      "importTitle": "CSV import",
+      "importBody": "Columns: time, currency, impact, title, and optional forecast/previous/actual. Re-importing the same events updates revisions without duplicates.",
+      "csv": "CSV content",
+      "importAction": "Import CSV",
+      "importDone": "{{rows}} rows read; {{inserted}} new events."
     }
   }
 }

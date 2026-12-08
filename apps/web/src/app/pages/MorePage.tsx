@@ -37,6 +37,11 @@ const ADMIN_ROWS: { key: string; Icon: LucideIcon; path?: string }[] = [
     Icon: HardDrive,
     path: "/admin/data",
   },
+  {
+    key: "adminNews",
+    Icon: Newspaper,
+    path: "/admin/news",
+  },
 ];
 
 export function MorePage() {

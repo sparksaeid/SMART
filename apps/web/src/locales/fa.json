@@ -472,7 +472,9 @@
       "adminStrategies": "مدیریت استراتژی‌ها",
       "adminStrategiesHint": "انتشار، منسوخ‌سازی و توقف نسخه‌ها",
       "adminData": "داده بازار",
-      "adminDataHint": "پوشش، کیفیت، همگام‌سازی و ورود داده"
+      "adminDataHint": "پوشش، کیفیت، همگام‌سازی و ورود داده",
+      "adminNews": "مدیریت اخبار",
+      "adminNewsHint": "سلامت منبع، همگام‌سازی و ورود CSV"
     }
   },
   "strategies": {
@@ -1159,6 +1161,39 @@
       "csv": "محتوای CSV",
       "importAction": "ورود CSV",
       "importDone": "{{rows}} کندل وارد شد."
+    },
+    "news": {
+      "title": "منبع اخبار",
+      "subtitle": "سلامت تقویم اقتصادی، همگام‌سازی دستی و ورود CSV.",
+      "back": "بازگشت",
+      "loading": "در حال بارگذاری سلامت اخبار…",
+      "errorTitle": "سلامت اخبار بارگذاری نشد",
+      "errorBody": "اتصال را بررسی کنید و دوباره تلاش کنید.",
+      "retry": "تلاش دوباره",
+      "forbiddenTitle": "دسترسی مدیر لازم است",
+      "forbiddenBody": "این بخش فقط برای مدیران است.",
+      "healthTitle": "سلامت منبع",
+      "provider": "منبع",
+      "events": "رویدادهای ذخیره‌شده",
+      "lastAttempt": "آخرین تلاش",
+      "lastSuccess": "آخرین موفقیت",
+      "lastError": "آخرین خطا",
+      "status": {
+        "healthy": "سالم",
+        "stale": "کهنه",
+        "degraded": "مختل"
+      },
+      "sync": "همگام‌سازی",
+      "syncDone": "همگام‌سازی تمام شد: {{inserted}} افزوده، {{updated}} به‌روزرسانی، {{unchanged}} بدون تغییر.",
+      "syncDegraded": "همگام‌سازی با وضعیت مختل تمام شد. خطای منبع را بررسی کنید.",
+      "noticeTitle": "انجام شد",
+      "actionError": "عملیات اخبار انجام نشد",
+      "actionErrorBody": "منبع یا CSV را بررسی و دوباره تلاش کنید.",
+      "importTitle": "ورود CSV",
+      "importBody": "ستون‌ها: time، currency، impact، title و به‌صورت اختیاری forecast/previous/actual. ورود دوباره رویدادها فقط revision را به‌روز می‌کند.",
+      "csv": "محتوای CSV",
+      "importAction": "ورود CSV",
+      "importDone": "{{rows}} ردیف خوانده شد؛ {{inserted}} رویداد جدید."
     }
   }
 }
