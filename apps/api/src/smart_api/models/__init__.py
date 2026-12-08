@@ -12,6 +12,7 @@ from smart_api.models.instance_version import InstanceVersionHistory
 from smart_api.models.news import NewsEventRecord, NewsSyncState
 from smart_api.models.notification import Notification
 from smart_api.models.paper import EquityPoint, PaperEvent
+from smart_api.models.platform_flags import PlatformFlags
 from smart_api.models.risk import RiskDecisionRecord
 from smart_api.models.strategy import Strategy, StrategyVersion
 from smart_api.models.strategy_instance import StrategyInstance
@@ -36,6 +37,7 @@ __all__ = [
     "NewsSyncState",
     "Notification",
     "PaperEvent",
+    "PlatformFlags",
     "RiskDecisionRecord",
     "Strategy",
     "StrategyInstance",

@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import asyncio
+from contextlib import suppress
 
 from aiogram import Bot, Dispatcher
 from aiogram.types import BotCommand, MenuButtonWebApp, WebAppInfo
 from smart_core.config import get_settings
 from smart_core.logging import configure_logging
 
+from .delivery import delivery_loop
 from .handlers import router
 from .i18n import messages_for
 
@@ -40,7 +42,13 @@ async def run() -> None:
             BotCommand(command="help", description="Help"),
         ]
     )
-    await dispatcher.start_polling(bot)
+    delivery = asyncio.create_task(delivery_loop(bot, settings))
+    try:
+        await dispatcher.start_polling(bot)
+    finally:
+        delivery.cancel()
+        with suppress(asyncio.CancelledError):
+            await delivery
 
 
 def main() -> None:

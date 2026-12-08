@@ -13,6 +13,7 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from smart_api.models.backtest import BacktestRun
+from smart_api.models.platform_flags import PlatformFlags
 from smart_api.models.user import User
 from smart_api.models.user_limit import UserLimit
 from smart_api.schemas.admin_users import Overflow
@@ -126,6 +127,7 @@ async def check_limits(
         policy = overrides[user.id]
     else:
         stored = await session.scalar(select(UserLimit).where(UserLimit.user_id == user.id))
+        flags = await session.get(PlatformFlags, 1)
         policy = (
             LimitPolicy(
                 max_concurrent=stored.max_concurrent,
@@ -134,6 +136,13 @@ async def check_limits(
                 overflow=cast(Overflow, stored.overflow),
             )
             if stored is not None
+            else LimitPolicy(
+                max_concurrent=flags.backtest_max_concurrent,
+                max_years=flags.backtest_max_years,
+                daily_quota=flags.backtest_daily_quota,
+                overflow="reject",
+            )
+            if flags is not None
             else policy_from_settings(settings)
         )
     return evaluate_limits(
