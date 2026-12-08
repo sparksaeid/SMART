@@ -42,6 +42,7 @@
 - **Depends**: T-005-09, T-006-10
 
 ### T-011-05 - Measure the frontend bundle and FCR
+- **Status**: done 2026-12-08
 - **Goal**: Bundle analyzer, route splitting, lazy charts and a throttled 4G FCR measurement.
 - **Files**: `apps/web/vite.config.ts`, `docs/verification/frontend-performance.md`.
 - **Acceptance**: initial JS < 250 KB gzip; FCR < 1.5 s on the profile; report stored.

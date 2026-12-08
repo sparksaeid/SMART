@@ -1392,5 +1392,8 @@
       "previewCount": "{{count}} گیرنده",
       "sent": "هدف {{targeted}}؛ صف {{queued}}، تعویق {{deferred}}."
     }
+  },
+  "common": {
+    "loading": "در حال بارگذاری اسمارت…"
   }
 }

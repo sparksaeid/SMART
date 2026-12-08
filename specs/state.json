@@ -24,7 +24,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Start T-011-05 (frontend bundle and FCR): analyze the build, split/lazy-load heavy routes, measure initial gzip JS and a throttled 4G load. T-011-04 is done with documented API p95 limits. No deployment before v1.0.0.",
+  "next_action": "Start T-011-06 (backups and restore drill): nightly pg_dump + candle snapshot, off-server target, restore into a disposable DB and verify health plus a sample backtest. T-011-05 is done. No deployment before v1.0.0.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -227,6 +227,8 @@
       "T-011-03 done: reliability drill script proves disposable-DB migration upgrade/downgrade/upgrade, dead-Redis fail-fast/fail-open maintenance and five recovery suites (broker circuit, backtest cancel/retry, paper checkpoint/lease, data-sync lock, migrations); fixed the migration test to restore head; full suite 508 backend"
       ,
       "T-011-04 done: repeatable HTTP/WS load probe seeded via asyncpg; 0 errors at 5 and 20 concurrency, WS first snapshot p95 76-103ms and ping 1-3ms, API p95 361ms/3.6s documented as a single-worker/local limit with pool/worker tuning path; raw report in docs/verification/performance.json"
+      ,
+      "T-011-05 done: route-level lazy loading cuts initial JS to 169.08KB gzip (<250KB); deferring telegram-web-app.js cuts throttled 4G FCR from ~2.5s to 648ms median (<1.5s); 136 frontend tests and 24 E2E still green; raw FCR report in docs/verification/frontend-fcr.json"
     ]
   }
 }
