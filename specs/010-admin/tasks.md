@@ -5,6 +5,7 @@
 **Rule**: every admin mutation is audited; no admin response may contain a secret.
 
 ### T-010-01 - Add admin role enforcement and audit middleware
+- **Status**: done 2026-12-08
 - **Goal**: Server-side admin dependency, 403 tests and audit for every admin mutation.
 - **Files**: `apps/api/src/smart_api/auth/admin.py`, `apps/api/src/smart_api/middleware/admin_audit.py`.
 - **Acceptance**: normal users get 403 on every admin route; mutations write actor/target/diff.

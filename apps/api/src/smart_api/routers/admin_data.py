@@ -10,7 +10,7 @@ from smart_core.errors import AppError, ErrorCode
 from smart_marketdata.csv_import import CsvImporter, CsvImportError
 from smart_marketdata.store import ParquetCandleStore
 
-from smart_api.auth.dependencies import get_admin_user
+from smart_api.auth.admin import get_admin_user
 from smart_api.models.user import User
 from smart_api.schemas.admin_data import (
     CsvImportRequest,

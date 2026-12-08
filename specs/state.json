@@ -23,7 +23,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Start T-010-01 (admin role enforcement and audit middleware): server-side admin dependency, 403 tests and audit for every admin mutation. P9 is complete. No deployment before v1.0.0.",
+  "next_action": "Start T-010-02 (health/metrics aggregation): active users/instances, running runs, queue depth, error rate and terminal/feed health with as-of timestamps. T-010-01 is done. No deployment before v1.0.0.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -206,6 +206,9 @@
       "T-009-06 done: row-locked rollback to the exact previous history pin/params, published-version check, append-only rollback history and audit, double-rollback refused; 1 test; full suite 483 backend",
       "T-009-07 done: separate version_deprecations metadata, admin deprecate/force-stop endpoints, version warning on instance detail, force-stop pausing with a critical version_force_stopped notification, resume/upgrade guards and audit; 1 test; full suite 484 backend",
       "T-009-08 done: versioning screen with update card, fa/en changelog, added/removed/changed diff, breaking banner, compare-versions submission (last period or explicit dates), dual-run polling into Compare, confirmed upgrade/rollback and history; fa/en x dark/light E2E at 360px; 4 frontend + 2 API + 4 E2E tests; 486 backend / 127 frontend / 898 i18n keys"
+    ],
+    "p10": [
+      "T-010-01 done: admin dependency moved to auth/admin.py, OpenAPI-enumerated 403 coverage for every admin operation, and admin_audit middleware recording actor/target/method/status/request id for every admin mutation and every denied admin request; 2 security tests; full suite 488 backend"
     ]
   }
 }

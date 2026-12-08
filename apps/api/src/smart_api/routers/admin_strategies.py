@@ -9,7 +9,7 @@ from fastapi import APIRouter, Depends
 from smart_core.errors import AppError, ErrorCode
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from smart_api.auth.dependencies import get_admin_user
+from smart_api.auth.admin import get_admin_user
 from smart_api.deps import get_session
 from smart_api.models.user import User
 from smart_api.schemas.admin_strategies import (
