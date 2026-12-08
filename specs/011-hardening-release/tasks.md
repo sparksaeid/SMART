@@ -14,6 +14,7 @@
 - **Depends**: T-010-01
 
 ### T-011-02 - Prove export and delete flows
+- **Status**: done 2026-12-08
 - **Goal**: End-to-end data export and deletion including credentials/provider revocation.
 - **Files**: `docs/verification/privacy.md`, `tests/integration/test_privacy_flows.py`.
 - **Acceptance**: export is complete and tenant-scoped; deletion purges credentials and stops

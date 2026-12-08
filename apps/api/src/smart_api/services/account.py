@@ -9,17 +9,23 @@ import zipfile
 from datetime import UTC, datetime
 from typing import Any
 
-from sqlalchemy import delete, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from smart_api.models.account import BrokerAccount
+from smart_api.models.backtest import BacktestRun
 from smart_api.models.consent import Consent
 from smart_api.models.notification import Notification
+from smart_api.models.strategy import Strategy, StrategyVersion
+from smart_api.models.strategy_instance import StrategyInstance
 from smart_api.models.user import User
+from smart_api.models.user_limit import UserLimit
 from smart_api.models.user_settings import UserSettings
 from smart_api.notifications.policy import effective_types
 from smart_api.notifications.service import preferences_from_settings
 from smart_api.repositories.base import TenantContext
 from smart_api.repositories.settings import UserSettingsRepository
+from smart_api.services.broker_accounts import AccountTerminator
 
 
 def _iso(value: datetime | None) -> str | None:
@@ -37,6 +43,33 @@ async def export_data(session: AsyncSession, user: User) -> dict[str, Any]:
         .order_by(Notification.created_at)
     )
     settings = await UserSettingsRepository(session, tenant).get_or_create()
+    accounts = (
+        await session.scalars(
+            select(BrokerAccount)
+            .where(BrokerAccount.user_id == user.id)
+            .order_by(BrokerAccount.created_at)
+        )
+    ).all()
+    instance_rows = (
+        await session.execute(
+            select(StrategyInstance, StrategyVersion, Strategy)
+            .join(
+                StrategyVersion,
+                StrategyVersion.id == StrategyInstance.strategy_version_id,
+            )
+            .join(Strategy, Strategy.id == StrategyVersion.strategy_id)
+            .where(StrategyInstance.user_id == user.id)
+            .order_by(StrategyInstance.created_at)
+        )
+    ).all()
+    backtests = (
+        await session.scalars(
+            select(BacktestRun)
+            .where(BacktestRun.user_id == user.id)
+            .order_by(BacktestRun.created_at)
+        )
+    ).all()
+    limits = await session.scalar(select(UserLimit).where(UserLimit.user_id == user.id))
 
     return {
         "exported_at": datetime.now(UTC).isoformat(),
@@ -84,6 +117,52 @@ async def export_data(session: AsyncSession, user: User) -> dict[str, Any]:
             if settings.quiet_hours_end
             else None,
         },
+        "accounts": [
+            {
+                "id": str(account.id),
+                "broker": account.broker,
+                "platform": account.platform,
+                "server": account.server,
+                "login_masked": account.login_masked,
+                "access_level": account.access_level,
+                "mode": account.mode,
+                "status": account.status,
+                "created_at": _iso(account.created_at),
+            }
+            for account in accounts
+        ],
+        "instances": [
+            {
+                "id": str(instance.id),
+                "name": instance.name,
+                "strategy_key": strategy.key,
+                "version": version.version,
+                "symbols": list(instance.symbols),
+                "timeframe": instance.timeframe,
+                "status": instance.status,
+                "mode": instance.mode,
+                "paper_status": instance.paper_status,
+                "params": instance.params,
+                "created_at": _iso(instance.created_at),
+            }
+            for instance, version, strategy in instance_rows
+        ],
+        "backtests": [
+            {
+                "id": str(run.id),
+                "status": run.status,
+                "created_at": _iso(run.created_at),
+                "finished_at": _iso(run.finished_at),
+                "summary": run.summary,
+            }
+            for run in backtests
+        ],
+        "limits": {
+            "max_concurrent": limits.max_concurrent if limits else None,
+            "max_years": limits.max_years if limits else None,
+            "daily_quota": limits.daily_quota if limits else None,
+            "overflow": limits.overflow if limits else None,
+        },
     }
 
 
@@ -125,15 +204,86 @@ def export_csv(payload: dict[str, Any]) -> bytes:
             ),
         )
         archive.writestr("settings.csv", _csv_bytes([settings], list(settings)))
+        archive.writestr(
+            "accounts.csv",
+            _csv_bytes(
+                payload["accounts"],
+                [
+                    "id",
+                    "broker",
+                    "platform",
+                    "server",
+                    "login_masked",
+                    "access_level",
+                    "mode",
+                    "status",
+                    "created_at",
+                ],
+            ),
+        )
+        archive.writestr(
+            "instances.csv",
+            _csv_bytes(
+                payload["instances"],
+                [
+                    "id",
+                    "name",
+                    "strategy_key",
+                    "version",
+                    "symbols",
+                    "timeframe",
+                    "status",
+                    "mode",
+                    "paper_status",
+                    "params",
+                    "created_at",
+                ],
+            ),
+        )
+        archive.writestr(
+            "backtests.csv",
+            _csv_bytes(
+                payload["backtests"],
+                ["id", "status", "created_at", "finished_at", "summary"],
+            ),
+        )
+        archive.writestr("limits.csv", _csv_bytes([payload["limits"]], list(payload["limits"])))
     return buffer.getvalue()
 
 
-async def delete_account(session: AsyncSession, user: User) -> None:
-    # Future account/credential tables must be purged here as well.
+async def delete_account(
+    session: AsyncSession,
+    user: User,
+    *,
+    terminator: AccountTerminator | None = None,
+) -> dict[str, int]:
+    accounts = (
+        await session.scalars(select(BrokerAccount).where(BrokerAccount.user_id == user.id))
+    ).all()
+    for account in accounts:
+        if terminator is not None:
+            terminator.stop(str(account.id))
+    instances = await session.scalar(
+        select(func.count())
+        .select_from(StrategyInstance)
+        .where(StrategyInstance.user_id == user.id)
+    )
+    backtests = await session.scalar(
+        select(func.count()).select_from(BacktestRun).where(BacktestRun.user_id == user.id)
+    )
+    await session.execute(delete(BrokerAccount).where(BrokerAccount.user_id == user.id))
+    await session.execute(delete(BacktestRun).where(BacktestRun.user_id == user.id))
+    await session.execute(delete(StrategyInstance).where(StrategyInstance.user_id == user.id))
     await session.execute(delete(Notification).where(Notification.user_id == user.id))
     await session.execute(delete(Consent).where(Consent.user_id == user.id))
     await session.execute(delete(UserSettings).where(UserSettings.user_id == user.id))
+    await session.execute(delete(UserLimit).where(UserLimit.user_id == user.id))
     user.status = "deleted"
     user.deleted_at = datetime.now(UTC)
     user.username = None
     await session.commit()
+    return {
+        "accounts": len(accounts),
+        "instances": int(instances or 0),
+        "backtests": int(backtests or 0),
+    }

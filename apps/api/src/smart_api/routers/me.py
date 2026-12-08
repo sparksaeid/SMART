@@ -73,13 +73,18 @@ async def delete_me(
     session: Annotated[AsyncSession, Depends(get_session)],
 ) -> Response:
     del payload
-    await delete_account(session, user)
+    counts = await delete_account(
+        session,
+        user,
+        terminator=request.app.state.account_terminator,
+    )
     await write_audit(
         session,
         actor_id=user.id,
         action="account.deleted",
         entity="user",
         entity_id=str(user.id),
+        diff=counts,
         request=request,
     )
     await session.commit()

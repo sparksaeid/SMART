@@ -269,6 +269,10 @@ def test_settings_export_and_delete_flow() -> None:
                     "consents.csv",
                     "notifications.csv",
                     "settings.csv",
+                    "accounts.csv",
+                    "instances.csv",
+                    "backtests.csv",
+                    "limits.csv",
                 }
                 user_csv = archive.read("user.csv").decode("utf-8-sig")
                 assert "4001" in user_csv
