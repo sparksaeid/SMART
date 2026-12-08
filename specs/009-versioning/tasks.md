@@ -23,6 +23,7 @@
 - **Depends**: T-009-01
 
 ### T-009-03 - Compute the update card and parameter diff
+- **Status**: done 2026-12-08
 - **Goal**: Latest compatible version, changelog, new/removed/changed params with fa/en labels.
 - **Files**: `apps/api/src/smart_api/services/version_diff.py`.
 - **Acceptance**: diff matches a fixture with renamed/added/removed fields; no update hides a
