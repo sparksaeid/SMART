@@ -36,5 +36,8 @@ def test_users_migration_upgrade_and_downgrade() -> None:
     command.upgrade(config, "head")
     assert asyncio.run(_users_table_exists(url)) is True
 
-    command.downgrade(config, "base")
-    assert asyncio.run(_users_table_exists(url)) is False
+    try:
+        command.downgrade(config, "base")
+        assert asyncio.run(_users_table_exists(url)) is False
+    finally:
+        command.upgrade(config, "head")

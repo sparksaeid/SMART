@@ -24,6 +24,7 @@
 - **Depends**: T-006-09, T-001-12
 
 ### T-011-03 - Run reliability drills
+- **Status**: done 2026-12-08
 - **Goal**: Worker crash, Redis drop, terminal loss, graceful shutdown and migration rollback.
 - **Files**: `docs/verification/reliability.md`, drill scripts under `scripts/drills/`.
 - **Acceptance**: each drill recovers with correct state and no duplicates; results recorded.
