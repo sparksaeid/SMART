@@ -23,7 +23,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Start T-010-07 (news health and manual import): provider health, last sync, retry and CSV import, with stale feeds visible and audits. T-010-06 is done; Q25 tracks the production candle provider. No deployment before v1.0.0.",
+  "next_action": "Start T-010-08 (log and audit search): filter structured logs by user/instance/request id, paginate the append-only audit log and prove no secret appears. T-010-07 is done. No deployment before v1.0.0.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -213,7 +213,8 @@
       "T-010-03 done: admin user search and redacted support view with instances/backtests, suspend/unsuspend blocked for admins/deleted users, persisted user_limits overrides enforced by check_limits, and audited with from/to values; migration a1f4c7e29b83; 1 integration test; full suite 492 backend",
       "T-010-04 done: admin strategy catalog with adoption/deprecation, draft-only publish gated by unit+golden tests and on-disk hash, draft-only bilingual changelog edit, existing deprecate/force-stop, desktop-friendly page with confirmations and admin entry; 2 integration + 2 unit + 3 frontend tests; full suite 496 backend / 130 frontend / 948 i18n keys",
       "T-010-05 done: admin instance list/filter, forced paper/live pause/stop, typed STOP ALL global emergency stop with critical notifications and audits, Redis-backed maintenance mode blocking non-admin API traffic with fa/en messages; 2 integration tests; full suite 498 backend / 130 frontend / 950 i18n keys",
-      "T-010-06 done: admin coverage map and range quality report over Parquet/manifests, synchronous re-sync with 366-day cap/idempotent coverage check and audit, CSV import audit, desktop data page; Q25 tracks the missing production historical provider; 2 integration + 2 frontend tests; full suite 500 backend / 132 frontend / 988 i18n keys"
+      "T-010-06 done: admin coverage map and range quality report over Parquet/manifests, synchronous re-sync with 366-day cap/idempotent coverage check and audit, CSV import audit, desktop data page; Q25 tracks the missing production historical provider; 2 integration + 2 frontend tests; full suite 500 backend / 132 frontend / 988 i18n keys",
+      "T-010-07 done: admin news health with stale threshold, manual provider sync with degraded reporting and audit, idempotent CSV import with stable event ids and audit, desktop news page; 2 integration + 2 frontend tests; full suite 502 backend / 134 frontend / 1019 i18n keys"
     ]
   }
 }

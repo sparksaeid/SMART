@@ -17,6 +17,7 @@ from smart_core.config import Settings, get_settings
 from smart_core.errors import AppError, ErrorDetail, ErrorResponse
 from smart_core.logging import configure_logging
 from smart_marketdata.provider import MarketDataProvider
+from smart_news import ForexFactoryFeed, NewsProvider
 from sqlalchemy import text
 
 from smart_api.db import create_engine, create_session_factory
@@ -29,6 +30,7 @@ from smart_api.routers.admin_data import router as admin_data_router
 from smart_api.routers.admin_health import router as admin_health_router
 from smart_api.routers.admin_instances import router as admin_instances_router
 from smart_api.routers.admin_maintenance import router as admin_maintenance_router
+from smart_api.routers.admin_news import router as admin_news_router
 from smart_api.routers.admin_strategies import router as admin_strategies_router
 from smart_api.routers.admin_users import router as admin_users_router
 from smart_api.routers.auth import router as auth_router
@@ -150,6 +152,7 @@ def create_app(
     history_provider: HistoryProvider | None = None,
     strategy_verifier: Callable[[str, str, str], None] | None = None,
     data_provider: MarketDataProvider | None = None,
+    news_provider: NewsProvider | None = None,
 ) -> FastAPI:
     resolved = settings or get_settings()
     configure_logging(resolved.log_level, json_logs=resolved.app_env != "dev")
@@ -171,6 +174,7 @@ def create_app(
         )
     )
     app.state.data_provider = data_provider or UnavailableMarketDataProvider()
+    app.state.news_provider = news_provider or ForexFactoryFeed.from_url()
     app.add_exception_handler(AppError, _app_error_handler)
     app.add_exception_handler(RequestValidationError, _validation_error_handler)
 
@@ -208,6 +212,7 @@ def create_app(
     app.include_router(admin_health_router, prefix="/api/v1")
     app.include_router(admin_instances_router, prefix="/api/v1")
     app.include_router(admin_maintenance_router, prefix="/api/v1")
+    app.include_router(admin_news_router, prefix="/api/v1")
     app.include_router(admin_strategies_router, prefix="/api/v1")
     app.include_router(admin_users_router, prefix="/api/v1")
     app.include_router(consent_router, prefix="/api/v1")

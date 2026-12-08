@@ -59,6 +59,7 @@
 - **Depends**: T-004-10, T-010-01
 
 ### T-010-07 - Build news health and manual import
+- **Status**: done 2026-12-08
 - **Goal**: Provider health, last sync, retry and CSV import.
 - **Files**: `apps/api/src/smart_api/routers/admin_news.py`, `apps/web/src/features/admin/News/*`.
 - **Acceptance**: stale feed is visible; import/retry is audited; no duplicate events.
