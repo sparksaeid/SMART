@@ -6,6 +6,7 @@ import { NotificationPreferencesPage } from "../features/notifications/Notificat
 import { NotificationsPage } from "../features/notifications/NotificationsPage";
 import { AboutPage } from "../features/settings/AboutPage";
 import { AdminStrategiesPage } from "./pages/AdminStrategiesPage";
+import { AdminDataPage } from "./pages/AdminDataPage";
 import { RiskProfilePage } from "./pages/RiskProfilePage";
 import { SettingsPage } from "../features/settings/SettingsPage";
 import { AddAccountPage } from "./pages/AddAccountPage";
@@ -67,6 +68,7 @@ export function AppRoutes() {
         <Route path="settings" element={<SettingsPage />} />
         <Route path="settings/about" element={<AboutPage />} />
         <Route path="admin/strategies" element={<AdminStrategiesPage />} />
+        <Route path="admin/data" element={<AdminDataPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

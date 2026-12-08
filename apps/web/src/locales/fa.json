@@ -470,7 +470,9 @@
       "risk": "پروفایل ریسک",
       "riskHint": "محدودیت‌ها، حجم و محافظت.",
       "adminStrategies": "مدیریت استراتژی‌ها",
-      "adminStrategiesHint": "انتشار، منسوخ‌سازی و توقف نسخه‌ها"
+      "adminStrategiesHint": "انتشار، منسوخ‌سازی و توقف نسخه‌ها",
+      "adminData": "داده بازار",
+      "adminDataHint": "پوشش، کیفیت، همگام‌سازی و ورود داده"
     }
   },
   "strategies": {
@@ -1119,6 +1121,44 @@
       "actionError": "عملیات انجام نشد",
       "working": "در حال انجام…",
       "cancel": "انصراف"
+    },
+    "data": {
+      "title": "داده بازار",
+      "subtitle": "پوشش، کیفیت کندل‌ها، همگام‌سازی مجدد و ورود CSV برای فید کاغذی.",
+      "back": "بازگشت",
+      "loading": "در حال بارگذاری داده بازار…",
+      "errorTitle": "داده بازار بارگذاری نشد",
+      "errorBody": "اتصال را بررسی کنید و دوباره تلاش کنید.",
+      "retry": "تلاش دوباره",
+      "forbiddenTitle": "دسترسی مدیر لازم است",
+      "forbiddenBody": "این بخش فقط برای مدیران است.",
+      "generatedAt": "تا {{at}}",
+      "noticeTitle": "انجام شد",
+      "actionError": "عملیات داده انجام نشد",
+      "actionErrorBody": "بازه و منبع داده را بررسی و دوباره تلاش کنید.",
+      "coverageTitle": "نقشه پوشش",
+      "coverageEmpty": "هنوز پوشش همگام‌شده‌ای نیست.",
+      "symbol": "نماد",
+      "timeframe": "تایم‌فریم",
+      "range": "بازه",
+      "rows": "ردیف‌ها",
+      "flags": "پرچم‌های کیفیت",
+      "clean": "سالم",
+      "issues": "مشکل",
+      "toolsTitle": "کیفیت و همگام‌سازی مجدد",
+      "start": "شروع",
+      "end": "پایان",
+      "checkQuality": "بررسی کیفیت",
+      "resync": "همگام‌سازی مجدد",
+      "qualityRows": "{{rows}} کندل بررسی شد",
+      "qualityOk": "{{rows}} کندل، بدون مشکل کیفیتی.",
+      "qualityIssues": "{{count}} مشکل کیفیتی پیدا شد.",
+      "resyncDone": "{{written}} کندل جدید نوشته شد؛ مجموع {{rows}}.",
+      "importTitle": "ورود CSV",
+      "importBody": "ورود OHLCV فقط برای مدیر. وارد کردن دوباره همان ماه‌ها جایگزین می‌شود و تکراری نمی‌سازد.",
+      "csv": "محتوای CSV",
+      "importAction": "ورود CSV",
+      "importDone": "{{rows}} کندل وارد شد."
     }
   }
 }

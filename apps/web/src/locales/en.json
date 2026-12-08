@@ -470,7 +470,9 @@
       "risk": "Risk profile",
       "riskHint": "Limits, sizing and protection.",
       "adminStrategies": "Strategy admin",
-      "adminStrategiesHint": "Publish, deprecate and force-stop versions"
+      "adminStrategiesHint": "Publish, deprecate and force-stop versions",
+      "adminData": "Market data",
+      "adminDataHint": "Coverage, quality, re-sync and import"
     }
   },
   "strategies": {
@@ -1119,6 +1121,44 @@
       "actionError": "Action failed",
       "working": "Working…",
       "cancel": "Cancel"
+    },
+    "data": {
+      "title": "Market data",
+      "subtitle": "Coverage, candle quality, re-sync and CSV import for the paper feed.",
+      "back": "Back",
+      "loading": "Loading market data…",
+      "errorTitle": "Could not load market data",
+      "errorBody": "Check your connection and try again.",
+      "retry": "Try again",
+      "forbiddenTitle": "Admin access required",
+      "forbiddenBody": "This area is limited to administrators.",
+      "generatedAt": "As of {{at}}",
+      "noticeTitle": "Done",
+      "actionError": "Data action failed",
+      "actionErrorBody": "Check the range and the data source, then try again.",
+      "coverageTitle": "Coverage map",
+      "coverageEmpty": "No synced coverage yet.",
+      "symbol": "Symbol",
+      "timeframe": "Timeframe",
+      "range": "Range",
+      "rows": "Rows",
+      "flags": "Quality flags",
+      "clean": "Clean",
+      "issues": "Issues",
+      "toolsTitle": "Quality and re-sync",
+      "start": "Start",
+      "end": "End",
+      "checkQuality": "Check quality",
+      "resync": "Re-sync now",
+      "qualityRows": "{{rows}} candles checked",
+      "qualityOk": "{{rows}} candles, no quality issues.",
+      "qualityIssues": "{{count}} quality issues found.",
+      "resyncDone": "{{written}} new candles written; {{rows}} total.",
+      "importTitle": "CSV import",
+      "importBody": "Admin-only OHLCV import. Re-importing the same months replaces them without duplicates.",
+      "csv": "CSV content",
+      "importAction": "Import CSV",
+      "importDone": "{{rows}} candles imported."
     }
   }
 }

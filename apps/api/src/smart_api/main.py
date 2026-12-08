@@ -16,6 +16,7 @@ from redis.asyncio import Redis
 from smart_core.config import Settings, get_settings
 from smart_core.errors import AppError, ErrorDetail, ErrorResponse
 from smart_core.logging import configure_logging
+from smart_marketdata.provider import MarketDataProvider
 from sqlalchemy import text
 
 from smart_api.db import create_engine, create_session_factory
@@ -52,6 +53,7 @@ from smart_api.services.broker_accounts import (
     UnavailableAccountValidator,
 )
 from smart_api.services.history import HistoryProvider, UnavailableHistoryProvider
+from smart_api.services.marketdata import UnavailableMarketDataProvider
 from smart_api.services.strategy_verify import verify_strategy
 from smart_api.ws.account import router as ws_account_router
 from smart_api.ws.backtest import router as ws_backtest_router
@@ -147,6 +149,7 @@ def create_app(
     account_stream: AccountStreamProvider | None = None,
     history_provider: HistoryProvider | None = None,
     strategy_verifier: Callable[[str, str, str], None] | None = None,
+    data_provider: MarketDataProvider | None = None,
 ) -> FastAPI:
     resolved = settings or get_settings()
     configure_logging(resolved.log_level, json_logs=resolved.app_env != "dev")
@@ -167,6 +170,7 @@ def create_app(
             root=resolved.strategies_dir,
         )
     )
+    app.state.data_provider = data_provider or UnavailableMarketDataProvider()
     app.add_exception_handler(AppError, _app_error_handler)
     app.add_exception_handler(RequestValidationError, _validation_error_handler)
 
