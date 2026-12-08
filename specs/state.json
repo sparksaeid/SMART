@@ -20,7 +20,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Start T-009-07 (deprecation and force-stop): deprecated warnings, admin force-stop with localized pause reason and notification. T-009-06 is done. No deployment before v1.0.0.",
+  "next_action": "Start T-009-08 (update/compare/upgrade UI): update card, changelog/diff, backtest-both, Compare, upgrade/rollback confirmations at 360px fa/en. T-009-07 is done. No deployment before v1.0.0.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -200,7 +200,8 @@
       "T-009-03 done: latest-compatible discovery, added/removed/changed/renamed param diff with x-renamed-from and an update card carrying fa/en changelog, breaking flag and availability; 3 tests; full suite 478 backend",
       "T-009-04 done: backtest-both pair plan clones one snapshot, changes only version/params/hash, keeps all market inputs shared and produces distinct canonical cache keys plus valid metric deltas; 2 tests; full suite 480 backend",
       "T-009-05 done: row-locked compatible upgrade, schema-validated param migration with rename support, explicit resume policy, append-only upgrade history and audit, all committed atomically; failure keeps old pin; 2 tests; full suite 482 backend",
-      "T-009-06 done: row-locked rollback to the exact previous history pin/params, published-version check, append-only rollback history and audit, double-rollback refused; 1 test; full suite 483 backend"
+      "T-009-06 done: row-locked rollback to the exact previous history pin/params, published-version check, append-only rollback history and audit, double-rollback refused; 1 test; full suite 483 backend",
+      "T-009-07 done: separate version_deprecations metadata, admin deprecate/force-stop endpoints, version warning on instance detail, force-stop pausing/notifying/auditing affected instances; 1 test; full suite 484 backend"
     ]
   }
 }
