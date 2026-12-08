@@ -1,10 +1,11 @@
 ﻿{
   "schema_version": 1,
   "updated_on": "2026-12-08",
-  "phase": 10,
-  "phase_name": "Admin panel",
+  "phase": 11,
+  "phase_name": "Hardening and release 1.0.0",
   "phase_status": "in_progress",
-  "phase10_started_on": "2026-12-08",
+  "phase11_started_on": "2026-12-08",
+  "phase10_completed_on": "2026-12-08",
   "phase9_completed_on": "2026-12-08",
   "phase9_started_on": "2026-12-08",
   "phase8_completed_on": "2026-12-08",
@@ -16,14 +17,14 @@
   "phase3_completed_on": "2026-12-06",
   "phase4_completed_on": "2026-12-06",
   "phase5_completed_on": "2026-12-07",
-  "current_feature": "010-admin",
+  "current_feature": "011-hardening-release",
   "current_feature_status": "in_progress",
   "release": "1.0.0",
   "release_status": "unreleased",
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Start T-010-10 (admin UI and E2E): desktop shell/dashboard, strategies, users, instances, data, news, logs, flags and broadcast screens with loading/empty/error states and the admin E2E flow. T-010-09 is done. No deployment before v1.0.0.",
+  "next_action": "Start T-011-01 (security review): auth, tenant, credentials, logs, rate limits, headers, dependencies and admin, with every finding fixed or accepted and evidence recorded. P10 is complete. No deployment before v1.0.0.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -216,7 +217,8 @@
       "T-010-06 done: admin coverage map and range quality report over Parquet/manifests, synchronous re-sync with 366-day cap/idempotent coverage check and audit, CSV import audit, desktop data page; Q25 tracks the missing production historical provider; 2 integration + 2 frontend tests; full suite 500 backend / 132 frontend / 988 i18n keys",
       "T-010-07 done: admin news health with stale threshold, manual provider sync with degraded reporting and audit, idempotent CSV import with stable event ids and audit, desktop news page; 2 integration + 2 frontend tests; full suite 502 backend / 134 frontend / 1019 i18n keys",
       "T-010-08 done: scrubbed JSONL log sink with request/user contextvars, admin log search by request/user/level/text over a bounded tail, audit search by actor/action/entity/request, logs/audit UI with pagination; 1 security + 2 frontend tests; full suite 503 backend / 136 frontend / 1051 i18n keys",
-      "T-010-09 done: audited platform flags with live/risk ceilings and quota overrides consumed by backtest limits, guard clamp contract, broadcast preview/send with localized payloads and delivery counts, and a bot delivery loop marking delivered_at; 2 integration tests; full suite 505 backend / 136 frontend / 1051 i18n keys"
+      "T-010-09 done: audited platform flags with live/risk ceilings and quota overrides consumed by backtest limits, guard clamp contract, broadcast preview/send with localized payloads and delivery counts, and a bot delivery loop marking delivered_at; 2 integration tests; full suite 505 backend / 136 frontend / 1051 i18n keys",
+      "T-010-10 done: desktop admin shell with dashboard/users/instances/flags pages, typed STOP ALL global stop, maintenance toggle, suspend/limits and broadcast preview/send; 4 desktop E2E scenarios (en/fa x dark/light) and 24 total E2E; 136 frontend / 1192 i18n keys"
     ]
   }
 }

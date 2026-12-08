@@ -86,6 +86,7 @@
 - **Depends**: T-008-02, T-010-01
 
 ### T-010-10 - Build the admin UI and E2E
+- **Status**: done 2026-12-08
 - **Goal**: Desktop shell, dashboard, tables, confirmations and the admin E2E flow.
 - **Files**: `apps/web/src/features/admin/*`, `apps/web/e2e/admin.spec.ts`.
 - **Acceptance**: all ADM screens render loading/empty/error; 403/confirmations work; E2E passes.
