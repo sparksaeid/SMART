@@ -42,6 +42,7 @@
 - **Depends**: T-009-03, T-005-15
 
 ### T-009-05 - Implement the atomic upgrade
+- **Status**: done 2026-12-08
 - **Goal**: Lock, migrate params, validate, write history, re-pin, resume per policy.
 - **Files**: `apps/api/src/smart_api/services/upgrade.py`.
 - **Acceptance**: concurrent upgrades have one winner; a failed migration leaves the old pin.
