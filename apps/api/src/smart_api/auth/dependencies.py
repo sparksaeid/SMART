@@ -62,11 +62,3 @@ def get_tenant_context(
     user: Annotated[User, Depends(get_current_user)],
 ) -> TenantContext:
     return TenantContext(user_id=user.id)
-
-
-async def get_admin_user(
-    user: Annotated[User, Depends(get_current_user)],
-) -> User:
-    if user.role != "admin":
-        raise AppError(ErrorCode.FORBIDDEN, "Admin access required", status_code=403)
-    return user

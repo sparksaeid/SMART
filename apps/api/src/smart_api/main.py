@@ -19,6 +19,7 @@ from smart_core.logging import configure_logging
 from sqlalchemy import text
 
 from smart_api.db import create_engine, create_session_factory
+from smart_api.middleware.admin_audit import AdminAuditMiddleware
 from smart_api.middleware.rate_limit import RateLimitMiddleware
 from smart_api.middleware.security import SecurityHeadersMiddleware
 from smart_api.routers.accounts import router as accounts_router
@@ -159,6 +160,7 @@ def create_app(
     )
     app.add_middleware(RateLimitMiddleware, settings=resolved)
     app.add_middleware(SecurityHeadersMiddleware)
+    app.add_middleware(AdminAuditMiddleware)
 
     @app.middleware("http")
     async def request_id_middleware(
