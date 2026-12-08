@@ -1,8 +1,8 @@
 /** Route wrapper for admin market data. */
 
 import { useAuth } from "../../features/auth/AuthContext";
-import { AdminDataScreen } from "../../features/admin/Data/AdminDataScreen";
-import { adminDataClient } from "../../features/admin/Data/client";
+import { AdminDataScreen } from "../../features/admin/MarketData/AdminDataScreen";
+import { adminDataClient } from "../../features/admin/MarketData/client";
 
 export function AdminDataPage() {
   const { token } = useAuth();
