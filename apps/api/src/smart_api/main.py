@@ -7,6 +7,7 @@ from contextlib import asynccontextmanager
 from typing import cast
 from uuid import uuid4
 
+import structlog
 from fastapi import FastAPI, Request
 from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
@@ -29,6 +30,7 @@ from smart_api.routers.accounts import router as accounts_router
 from smart_api.routers.admin_data import router as admin_data_router
 from smart_api.routers.admin_health import router as admin_health_router
 from smart_api.routers.admin_instances import router as admin_instances_router
+from smart_api.routers.admin_logs import router as admin_logs_router
 from smart_api.routers.admin_maintenance import router as admin_maintenance_router
 from smart_api.routers.admin_news import router as admin_news_router
 from smart_api.routers.admin_strategies import router as admin_strategies_router
@@ -155,7 +157,11 @@ def create_app(
     news_provider: NewsProvider | None = None,
 ) -> FastAPI:
     resolved = settings or get_settings()
-    configure_logging(resolved.log_level, json_logs=resolved.app_env != "dev")
+    configure_logging(
+        resolved.log_level,
+        json_logs=resolved.app_env != "dev",
+        log_dir=resolved.log_dir,
+    )
 
     app = FastAPI(title="Smart API", version="1.0.0", lifespan=lifespan)
     app.state.settings = resolved
@@ -201,7 +207,12 @@ def create_app(
             character.isalnum() or character in "-_" for character in incoming
         )
         request.state.request_id = incoming if incoming and safe else uuid4().hex
-        response = await call_next(request)
+        structlog.contextvars.clear_contextvars()
+        structlog.contextvars.bind_contextvars(request_id=request.state.request_id)
+        try:
+            response = await call_next(request)
+        finally:
+            structlog.contextvars.clear_contextvars()
         response.headers["X-Request-ID"] = request.state.request_id
         return response
 
@@ -211,6 +222,7 @@ def create_app(
     app.include_router(admin_data_router, prefix="/api/v1")
     app.include_router(admin_health_router, prefix="/api/v1")
     app.include_router(admin_instances_router, prefix="/api/v1")
+    app.include_router(admin_logs_router, prefix="/api/v1")
     app.include_router(admin_maintenance_router, prefix="/api/v1")
     app.include_router(admin_news_router, prefix="/api/v1")
     app.include_router(admin_strategies_router, prefix="/api/v1")

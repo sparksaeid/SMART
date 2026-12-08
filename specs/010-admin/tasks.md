@@ -68,6 +68,7 @@
 - **Depends**: T-008-07, T-010-01
 
 ### T-010-08 - Add log/audit search
+- **Status**: done 2026-12-08
 - **Goal**: Filter structured logs by user/instance/request id and view append-only audit.
 - **Files**: `apps/api/src/smart_api/routers/admin_logs.py`, `apps/web/src/features/admin/Logs/*`.
 - **Acceptance**: no secret appears; pagination works; audit cannot be edited.

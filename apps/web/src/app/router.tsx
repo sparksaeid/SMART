@@ -8,6 +8,7 @@ import { AboutPage } from "../features/settings/AboutPage";
 import { AdminStrategiesPage } from "./pages/AdminStrategiesPage";
 import { AdminDataPage } from "./pages/AdminDataPage";
 import { AdminNewsPage } from "./pages/AdminNewsPage";
+import { AdminLogsPage } from "./pages/AdminLogsPage";
 import { RiskProfilePage } from "./pages/RiskProfilePage";
 import { SettingsPage } from "../features/settings/SettingsPage";
 import { AddAccountPage } from "./pages/AddAccountPage";
@@ -71,6 +72,7 @@ export function AppRoutes() {
         <Route path="admin/strategies" element={<AdminStrategiesPage />} />
         <Route path="admin/data" element={<AdminDataPage />} />
         <Route path="admin/news" element={<AdminNewsPage />} />
+        <Route path="admin/logs" element={<AdminLogsPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

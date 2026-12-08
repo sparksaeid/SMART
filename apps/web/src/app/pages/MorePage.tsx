@@ -5,6 +5,7 @@ import {
   Database,
   HardDrive,
   Newspaper,
+  ScrollText,
   Settings,
   ShieldCheck,
   UserRound,
@@ -41,6 +42,11 @@ const ADMIN_ROWS: { key: string; Icon: LucideIcon; path?: string }[] = [
     key: "adminNews",
     Icon: Newspaper,
     path: "/admin/news",
+  },
+  {
+    key: "adminLogs",
+    Icon: ScrollText,
+    path: "/admin/logs",
   },
 ];
 

@@ -2,9 +2,13 @@
 
 from __future__ import annotations
 
+import json
 import logging
 import sys
-from typing import cast
+import threading
+from collections.abc import Mapping, MutableMapping
+from pathlib import Path
+from typing import Any, cast
 
 import structlog
 from structlog.typing import FilteringBoundLogger, Processor
@@ -19,11 +23,40 @@ _LEVELS = {
     "DEBUG": logging.DEBUG,
 }
 
+_sink_path: Path | None = None
+_sink_lock = threading.Lock()
 
-def configure_logging(level: str = "INFO", *, json_logs: bool = True) -> None:
+
+def _file_sink(
+    logger: Any,
+    method_name: str,
+    event_dict: MutableMapping[str, Any],
+) -> Mapping[str, Any]:
+    del logger, method_name
+    path = _sink_path
+    if path is not None:
+        line = json.dumps(event_dict, default=str, ensure_ascii=False)
+        with _sink_lock, path.open("a", encoding="utf-8") as handle:
+            handle.write(line + "\n")
+    return event_dict
+
+
+def configure_logging(
+    level: str = "INFO",
+    *,
+    json_logs: bool = True,
+    log_dir: Path | None = None,
+) -> None:
+    global _sink_path
     numeric_level = _LEVELS.get(level.upper())
     if numeric_level is None:
         raise ValueError(f"unknown log level: {level!r}")
+
+    if log_dir is not None:
+        log_dir.mkdir(parents=True, exist_ok=True)
+        _sink_path = log_dir / "smart.jsonl"
+    else:
+        _sink_path = None
 
     processors: list[Processor] = [
         structlog.contextvars.merge_contextvars,
@@ -31,6 +64,7 @@ def configure_logging(level: str = "INFO", *, json_logs: bool = True) -> None:
         structlog.processors.TimeStamper(fmt="iso", utc=True),
         structlog.processors.format_exc_info,
         scrub_processor,
+        _file_sink,
     ]
     processors.append(
         structlog.processors.JSONRenderer()
