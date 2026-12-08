@@ -24,7 +24,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Start T-011-03 (reliability drills): worker crash, Redis drop, terminal loss, graceful shutdown and migration rollback with recorded recovery evidence. T-011-02 is done. No deployment before v1.0.0.",
+  "next_action": "Start T-011-04 (load and WebSocket tests): measure API p95, WS latency, queue depth and error rate on a VPS-like profile, document budgets or limits. T-011-03 is done. No deployment before v1.0.0.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -223,6 +223,8 @@
     "p11": [
       "T-011-01 done: documented auth/tenant/credential/log/rate-limit/header/dependency/admin review; pip-audit and npm audit clean, gitleaks green, two low findings fixed (CSV size caps, private JSONL permissions), four accepted info risks; full suite 507 backend with 2 skipped and 1192 i18n keys; no open critical/high; Q24/Q25 remain release blockers",
       "T-011-02 done: export now includes masked accounts, instances, backtests and limits in JSON/CSV with no credentials; deletion stops every terminal, purges accounts/credentials/terminals/instances/backtests/notifications/consents/settings/limits, keeps audit, soft-deletes the user; 1 privacy + settings tests; full suite 508 backend"
+      ,
+      "T-011-03 done: reliability drill script proves disposable-DB migration upgrade/downgrade/upgrade, dead-Redis fail-fast/fail-open maintenance and five recovery suites (broker circuit, backtest cancel/retry, paper checkpoint/lease, data-sync lock, migrations); fixed the migration test to restore head; full suite 508 backend"
     ]
   }
 }
