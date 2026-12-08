@@ -5,7 +5,6 @@ import { useTranslation } from "react-i18next";
 
 import { Card } from "../../design/primitives/Card";
 import { cx } from "../../lib/cx";
-import { formatNumber } from "../../lib/format";
 import type { AccountStatsData } from "./types";
 
 interface AccountStatsProps {
@@ -45,16 +44,28 @@ export function AccountStats({ stats, month }: AccountStatsProps) {
     ),
   );
   const money = (value: string | null) =>
-    value === null ? "—" : formatNumber(Number(value), language);
+    value === null
+      ? "—"
+      : new Intl.NumberFormat(locale, {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        }).format(Number(value));
+  const ratio = (value: string | null) =>
+    value === null
+      ? "—"
+      : new Intl.NumberFormat(locale, {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        }).format(Number(value));
   const percent = new Intl.NumberFormat(locale, {
     style: "percent",
-    maximumFractionDigits: 1,
+    maximumFractionDigits: 2,
   }).format(Number(stats.win_rate));
 
   return (
     <div className="space-y-4">
       <Card className="p-5">
-        <h2 className="text-title-2 font-semibold text-ink-1">{t("stats.title")}</h2>
+        <h2 className="text-title-2 font-semibold text-ink-1">{t("stats.summary")}</h2>
         <p className="mt-1 text-body text-ink-2">{t("stats.subtitle")}</p>
         <div className="mt-4 grid grid-cols-3 gap-2">
           <Kpi label={t("stats.today")} value={money(stats.pnl_today)} tone={stats.pnl_today} />
@@ -66,8 +77,8 @@ export function AccountStats({ stats, month }: AccountStatsProps) {
       <Card className="p-5">
         <div className="grid grid-cols-2 gap-4">
           <Metric label={t("stats.winRate")} value={percent} />
-          <Metric label={t("stats.profitFactor")} value={stats.profit_factor ?? "—"} />
-          <Metric label={t("stats.avgR")} value={stats.avg_r ?? "—"} />
+          <Metric label={t("stats.profitFactor")} value={ratio(stats.profit_factor)} />
+          <Metric label={t("stats.avgR")} value={ratio(stats.avg_r)} />
           <Metric label={t("stats.maxDrawdown")} value={money(stats.max_drawdown)} />
           <Metric label={t("stats.bestTrade")} value={money(stats.best_trade)} />
           <Metric label={t("stats.worstTrade")} value={money(stats.worst_trade)} />
@@ -114,7 +125,7 @@ export function AccountStats({ stats, month }: AccountStatsProps) {
                   entry
                     ? t("stats.dayCell", {
                         date: day,
-                        profit: formatNumber(value, language),
+                        profit: money(entry.profit),
                         trades: entry.trades,
                       })
                     : t("stats.noTrades", { date: day })

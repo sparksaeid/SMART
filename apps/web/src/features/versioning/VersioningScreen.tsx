@@ -1,6 +1,6 @@
 /** Version update, history, upgrade and rollback screen. */
 
-import { ArrowLeft, History } from "lucide-react";
+import { History } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
@@ -151,14 +151,6 @@ export function VersioningScreen({
   if (both !== null) {
     return (
       <div className="space-y-4">
-        <Button
-          variant="ghost"
-          size="sm"
-          leadingIcon={<ArrowLeft size={16} className="rtl:-scale-x-100" aria-hidden />}
-          onClick={() => navigate(-1)}
-        >
-          {t("versioning.back")}
-        </Button>
         <CompareRuns
           currentRunId={both.current}
           candidateRunId={both.candidate}
@@ -176,15 +168,6 @@ export function VersioningScreen({
 
   return (
     <div className="space-y-4">
-      <Button
-        variant="ghost"
-        size="sm"
-        leadingIcon={<ArrowLeft size={16} className="rtl:-scale-x-100" aria-hidden />}
-        onClick={() => navigate(-1)}
-      >
-        {t("versioning.back")}
-      </Button>
-
       <UpdateCard
         update={update}
         language={language}

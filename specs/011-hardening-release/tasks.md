@@ -69,6 +69,7 @@
 - **Depends**: T-005-14, T-006-16, T-007-08, T-008-10
 
 ### T-011-08 - Finish the design and copy review
+- **Status**: done 2026-12-08
 - **Goal**: `/design` and key screens reviewed in dark/light x fa/en; copy native-quality.
 - **Files**: `docs/design/screenshots/*`, `docs/verification/design-review.md`.
 - **Acceptance**: anti-slop checklist passes; screenshots stored; no hard-coded/missing keys.

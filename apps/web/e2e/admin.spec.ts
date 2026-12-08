@@ -296,6 +296,7 @@ for (const language of ["en", "fa"] as const) {
       await page.getByRole("button", { name: copy.send }).click();
       await expect(page.getByText(copy.sent)).toBeVisible();
 
+      await page.evaluate(() => window.scrollTo(0, 0));
       await page.screenshot({
         path: `../../docs/design/p10-${language}-${theme}-admin.png`,
         fullPage: true,

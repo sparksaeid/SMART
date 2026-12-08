@@ -248,6 +248,7 @@ for (const language of ["en", "fa"] as const) {
       await page.getByRole("button", { name: copy.accept }).click();
       await expect(page.getByText(copy.accepted)).toBeVisible();
 
+      await page.evaluate(() => window.scrollTo(0, 0));
       await page.screenshot({
         path: `../../docs/design/p7-${language}-${theme}-360-paper.png`,
         fullPage: true,

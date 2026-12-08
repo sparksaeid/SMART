@@ -6,6 +6,7 @@ import { MemoryRouter } from "react-router-dom";
 import i18n from "../lib/i18n";
 import { ReadyAuth } from "../test/auth";
 import { AppRoutes } from "./router";
+import { titleKey } from "./titles";
 
 function renderAt(path: string) {
   return render(
@@ -74,5 +75,11 @@ describe("mini app shell", () => {
     expect(
       screen.queryByRole("navigation", { name: "Primary navigation" }),
     ).not.toBeInTheDocument();
+  });
+
+  it("titles nested instance routes by their screen", () => {
+    expect(titleKey("/instances/abc")).toBe("paper.screenTitle");
+    expect(titleKey("/instances/abc/version")).toBe("versioning.screenTitle");
+    expect(titleKey("/accounts/abc/stats")).toBe("stats.screenTitle");
   });
 });

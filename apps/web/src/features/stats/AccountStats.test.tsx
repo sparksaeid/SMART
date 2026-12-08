@@ -36,13 +36,13 @@ describe("AccountStats", () => {
   it("renders every hand-computed KPI", () => {
     render(<AccountStats stats={STATS} month="2026-12" />);
 
-    expect(screen.getByText("Account statistics")).toBeInTheDocument();
+    expect(screen.getByText("Performance summary")).toBeInTheDocument();
     expect(screen.getByText("40%")).toBeInTheDocument();
-    expect(screen.getByText("2.6667")).toBeInTheDocument();
-    expect(screen.getByText("0.4000")).toBeInTheDocument();
-    expect(screen.getByText("40")).toBeInTheDocument();
-    expect(screen.getAllByText("100").length).toBeGreaterThan(0);
-    expect(screen.getByText("-40")).toBeInTheDocument();
+    expect(screen.getByText("2.67")).toBeInTheDocument();
+    expect(screen.getByText("0.40")).toBeInTheDocument();
+    expect(screen.getByText("40.00")).toBeInTheDocument();
+    expect(screen.getAllByText("100.00").length).toBeGreaterThan(0);
+    expect(screen.getByText("-40.00")).toBeInTheDocument();
     expect(screen.getByText("5 trades · 2 wins · 2 losses · 1 break-even")).toBeInTheDocument();
   });
 
@@ -50,8 +50,8 @@ describe("AccountStats", () => {
     render(<AccountStats stats={STATS} month="2026-12" />);
 
     expect(screen.getAllByTestId("heatmap-day")).toHaveLength(31);
-    expect(screen.getByLabelText(/2026-12-01: 100/)).toBeInTheDocument();
-    expect(screen.getByLabelText(/2026-12-02: -40/)).toBeInTheDocument();
+    expect(screen.getByLabelText(/2026-12-01: 100\.00/)).toBeInTheDocument();
+    expect(screen.getByLabelText(/2026-12-02: -40\.00/)).toBeInTheDocument();
     const total = STATS.calendar.reduce((sum, day) => sum + Number(day.profit), 0);
     expect(total).toBe(Number(STATS.pnl_month));
   });
@@ -60,6 +60,6 @@ describe("AccountStats", () => {
     await i18n.changeLanguage("fa");
     render(<AccountStats stats={STATS} month="2026-12" />);
 
-    expect(screen.getByText("آمار حساب")).toBeInTheDocument();
+    expect(screen.getByText("خلاصهٔ عملکرد")).toBeInTheDocument();
   });
 });

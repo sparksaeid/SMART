@@ -42,6 +42,13 @@
     outline-offset: 2px;
   }
 
+  [dir="rtl"] p[dir="ltr"],
+  [dir="rtl"] dd[dir="ltr"],
+  [dir="rtl"] h2[dir="ltr"],
+  [dir="rtl"] td[dir="ltr"] {
+    text-align: right;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

@@ -409,7 +409,9 @@
   },
   "stats": {
     "title": "Account statistics",
+    "screenTitle": "Statistics",
     "subtitle": "Performance across closed deals.",
+    "summary": "Performance summary",
     "today": "Today",
     "week": "This week",
     "month": "This month",
@@ -765,6 +767,8 @@
     }
   },
   "paper": {
+    "title": "Paper trading",
+    "screenTitle": "Paper run",
     "badge": "PAPER",
     "simulatedTitle": "Simulated account",
     "simulatedBody": "Virtual funds only. No order ever reaches a broker.",
@@ -824,7 +828,6 @@
     "errorTitle": "Could not load the paper run",
     "errorBody": "Check your connection and try again.",
     "retry": "Try again",
-    "back": "Back",
     "gate": {
       "title": "Live eligibility",
       "body": "Requirements before live access.",
@@ -997,6 +1000,7 @@
   },
   "versioning": {
     "open": "Version & updates",
+    "screenTitle": "Version",
     "title": "Update available",
     "currentTo": "{{current}} → {{latest}}",
     "upToDate": "{{current}} is up to date",
@@ -1039,7 +1043,6 @@
     "retry": "Try again",
     "working": "Working…",
     "cancel": "Cancel",
-    "back": "Back",
     "periodTitle": "Choose a backtest period",
     "periodBody": "No previous backtest was found for this instance. Pick the period to compare both versions.",
     "periodStart": "Start date",
