@@ -33,6 +33,7 @@
 - **Depends**: T-009-02
 
 ### T-009-04 - Add backtest-both for versions
+- **Status**: done 2026-12-08
 - **Goal**: Two P5 runs with identical inputs except version/params; cache-friendly.
 - **Files**: `apps/api/src/smart_api/services/version_compare.py`.
 - **Acceptance**: both runs share period/symbols/costs/data_version; compare returns valid deltas.
