@@ -1,10 +1,11 @@
 /** Confirmation and editor dialogs for admin strategy actions. */
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Banner } from "../../../design/primitives/Banner";
 import { Button } from "../../../design/primitives/Button";
+import { useFocusTrap } from "../../../design/useFocusTrap";
 import type { StrategyAction } from "./types";
 
 interface StrategyActionDialogProps {
@@ -24,6 +25,7 @@ export function StrategyActionDialog({
   onSubmit,
 }: StrategyActionDialogProps) {
   const { t } = useTranslation();
+  const dialogRef = useRef<HTMLDivElement>(null);
   const [english, setEnglish] = useState(
     action.kind === "changelog" ? action.version.changelog_en : "",
   );
@@ -32,6 +34,8 @@ export function StrategyActionDialog({
   );
   const [invalid, setInvalid] = useState(false);
   const needsText = action.kind === "deprecate" || action.kind === "changelog";
+
+  useFocusTrap(true, dialogRef, busy ? undefined : onCancel);
 
   const submit = () => {
     if (needsText && (!english.trim() || !persian.trim())) {
@@ -59,9 +63,11 @@ export function StrategyActionDialog({
       }}
     >
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="admin-strategy-dialog-title"
+        tabIndex={-1}
         className="w-full max-w-[520px] rounded-card border border-line bg-surface-1 p-5 shadow-xl"
         onClick={(event) => event.stopPropagation()}
       >

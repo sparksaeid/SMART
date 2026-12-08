@@ -138,7 +138,7 @@ export function NewsScreen({ client, token, initialNow }: NewsScreenProps) {
               onClick={() => setCurrency(value)}
               className={`min-h-9 cursor-pointer rounded-full px-3 text-caption font-semibold transition-colors ${
                 currency === value
-                  ? "bg-accent text-white"
+                  ? "bg-accent-strong text-white"
                   : "bg-surface-2 text-ink-2 hover:bg-surface-3"
               }`}
             >

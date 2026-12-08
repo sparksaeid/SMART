@@ -24,7 +24,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Start T-011-07 (accessibility and RTL audits): WCAG AA, touch targets, keyboard/focus, screen reader, reduced motion and fa/en, with critical fixes and evidence. T-011-06 is done. No deployment before v1.0.0.",
+  "next_action": "Start T-011-08 (design and copy review): review /design and key screens in dark/light x fa/en, refresh screenshots and the design-review report. T-011-07 is done. No deployment before v1.0.0.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -231,6 +231,8 @@
       "T-011-05 done: route-level lazy loading cuts initial JS to 169.08KB gzip (<250KB); deferring telegram-web-app.js cuts throttled 4G FCR from ~2.5s to 648ms median (<1.5s); 136 frontend tests and 24 E2E still green; raw FCR report in docs/verification/frontend-fcr.json"
       ,
       "T-011-06 done: nightly pg_dump + data tar script with retention/off-server rclone, restore drill into disposable Postgres with matching core-table/alembic counts, candle snapshot and runbook; sample backtest on restored data is a T-011-10 input because the local data dir has no candles"
+      ,
+      "T-011-07 done: axe-core 4.14.1 reports zero critical/serious violations on design, home, more and admin in dark/light; fixed 25 contrast failures with readable text tokens and strong solid fills, added 44px targets, shared dialog focus trap with focus restore, keyboard and RTL E2E; 11 accessibility E2E, 137 frontend unit, 35 E2E total"
     ]
   }
 }

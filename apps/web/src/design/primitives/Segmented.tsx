@@ -29,7 +29,7 @@ export function Segmented({ label, options, value, onChange, className }: Segmen
             aria-pressed={selected}
             onClick={() => onChange(option.value)}
             className={cx(
-              "min-h-11 cursor-pointer rounded-full px-3 text-caption font-semibold transition-colors duration-200",
+              "inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-full px-3 text-caption font-semibold transition-colors duration-200",
               selected ? "bg-surface-1 text-ink-1 shadow-sm" : "text-ink-3 hover:text-ink-2",
             )}
           >

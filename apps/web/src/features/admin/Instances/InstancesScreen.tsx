@@ -1,7 +1,7 @@
 /** Admin instance filtering, forced state and emergency controls. */
 
 import { OctagonX, Pause, Square } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { StateView } from "../../../design/StateView";
@@ -10,6 +10,7 @@ import { Banner } from "../../../design/primitives/Banner";
 import { Button } from "../../../design/primitives/Button";
 import { Card } from "../../../design/primitives/Card";
 import { TextField } from "../../../design/primitives/TextField";
+import { useFocusTrap } from "../../../design/useFocusTrap";
 import { ApiError } from "../../../lib/api";
 import type { AdminInstanceList, AdminInstancesClient, Maintenance } from "./types";
 
@@ -32,6 +33,9 @@ export function InstancesScreen({ client, token }: InstancesScreenProps) {
   const [confirming, setConfirming] = useState(false);
   const [confirmation, setConfirmation] = useState("");
   const [reason, setReason] = useState("admin action");
+  const confirmRef = useRef<HTMLDivElement>(null);
+
+  useFocusTrap(confirming, confirmRef, busy ? undefined : () => setConfirming(false));
 
   useEffect(() => {
     let active = true;
@@ -260,9 +264,11 @@ export function InstancesScreen({ client, token }: InstancesScreenProps) {
           onClick={() => setConfirming(false)}
         >
           <div
+            ref={confirmRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="global-stop-title"
+            tabIndex={-1}
             className="w-full max-w-[460px] rounded-card border border-line bg-surface-1 p-5"
             onClick={(event) => event.stopPropagation()}
           >

@@ -19,6 +19,7 @@ export default {
         },
         accent: {
           DEFAULT: "var(--color-accent)",
+          strong: "var(--color-accent-strong)",
           soft: "var(--color-accent-soft)",
         },
         positive: {
@@ -27,6 +28,7 @@ export default {
         },
         negative: {
           DEFAULT: "var(--color-negative)",
+          strong: "var(--color-negative-strong)",
           soft: "var(--color-negative-soft)",
         },
         warning: {

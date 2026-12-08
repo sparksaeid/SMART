@@ -1,7 +1,7 @@
 /** Version update, history, upgrade and rollback screen. */
 
 import { ArrowLeft, History } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
@@ -11,6 +11,7 @@ import { Banner } from "../../design/primitives/Banner";
 import { Button } from "../../design/primitives/Button";
 import { Card } from "../../design/primitives/Card";
 import { ListRow } from "../../design/primitives/ListRow";
+import { useFocusTrap } from "../../design/useFocusTrap";
 import { ApiError } from "../../lib/api";
 import { formatDateTime } from "../../lib/format";
 import { runningBacktestClient } from "../backtest/client";
@@ -49,6 +50,9 @@ export function VersioningScreen({
   const [reload, setReload] = useState(0);
   const [both, setBoth] = useState<{ current: string; candidate: string } | null>(null);
   const [periodOpen, setPeriodOpen] = useState(false);
+  const confirmRef = useRef<HTMLDivElement>(null);
+
+  useFocusTrap(pending !== null, confirmRef, busy ? undefined : () => setPending(null));
 
   useEffect(() => {
     let active = true;
@@ -244,9 +248,11 @@ export function VersioningScreen({
           }}
         >
           <div
+            ref={confirmRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="version-confirm-title"
+            tabIndex={-1}
             className="w-full max-w-[430px] rounded-card border border-line bg-surface-1 p-5 shadow-xl"
             onClick={(event) => event.stopPropagation()}
           >

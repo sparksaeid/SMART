@@ -22,8 +22,8 @@ export function LanguageSwitch() {
             aria-pressed={selected}
             onClick={() => setLanguage(value)}
             className={cx(
-              "min-h-11 cursor-pointer rounded-full px-3 text-caption font-semibold transition-colors duration-200",
-              selected ? "bg-accent text-white" : "text-ink-3 hover:text-ink-1",
+              "min-h-11 min-w-11 cursor-pointer rounded-full px-3 text-caption font-semibold transition-colors duration-200",
+              selected ? "bg-accent-strong text-white" : "text-ink-3 hover:text-ink-1",
             )}
           >
             {t(value === "en" ? "language.english" : "language.persian")}

@@ -1,11 +1,12 @@
 /** Ask for a period when no previous backtest exists. */
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Banner } from "../../design/primitives/Banner";
 import { Button } from "../../design/primitives/Button";
 import { TextField } from "../../design/primitives/TextField";
+import { useFocusTrap } from "../../design/useFocusTrap";
 
 interface ComparePeriodDialogProps {
   busy: boolean;
@@ -26,8 +27,11 @@ function defaultRange(): { start: string; end: string } {
 
 export function ComparePeriodDialog({ busy, onCancel, onSubmit }: ComparePeriodDialogProps) {
   const { t } = useTranslation();
+  const dialogRef = useRef<HTMLDivElement>(null);
   const [range, setRange] = useState(defaultRange);
   const [invalid, setInvalid] = useState(false);
+
+  useFocusTrap(true, dialogRef, busy ? undefined : onCancel);
 
   const submit = () => {
     if (!range.start || !range.end || range.start >= range.end) {
@@ -49,9 +53,11 @@ export function ComparePeriodDialog({ busy, onCancel, onSubmit }: ComparePeriodD
       }}
     >
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="compare-period-title"
+        tabIndex={-1}
         className="w-full max-w-[430px] rounded-card border border-line bg-surface-1 p-5 shadow-xl"
         onClick={(event) => event.stopPropagation()}
       >

@@ -1,12 +1,13 @@
 /** Start/pause/stop controls with an explicit confirmation sheet. */
 
 import { Pause, Play, Square } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Banner } from "../../design/primitives/Banner";
 import { Button } from "../../design/primitives/Button";
 import { Card } from "../../design/primitives/Card";
+import { useFocusTrap } from "../../design/useFocusTrap";
 import type { InstanceState, PaperAction, PaperClient, PaperStatus } from "./types";
 
 interface ControlsProps {
@@ -27,19 +28,9 @@ export function Controls({ client, token, instance, onChanged }: ControlsProps) 
   const [pending, setPending] = useState<PaperAction | null>(null);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
+  const confirmRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    if (pending === null) {
-      return;
-    }
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && !busy) {
-        setPending(null);
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [busy, pending]);
+  useFocusTrap(pending !== null, confirmRef, busy ? undefined : () => setPending(null));
 
   const run = async (action: PaperAction) => {
     setBusy(true);
@@ -87,9 +78,11 @@ export function Controls({ client, token, instance, onChanged }: ControlsProps) 
           }}
         >
           <div
+            ref={confirmRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="paper-confirm-title"
+            tabIndex={-1}
             className="w-full max-w-[430px] rounded-card border border-line bg-surface-1 p-5 shadow-xl"
             onClick={(event) => event.stopPropagation()}
           >

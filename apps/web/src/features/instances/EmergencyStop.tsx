@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import { Banner } from "../../design/primitives/Banner";
 import { Button } from "../../design/primitives/Button";
 import { Card } from "../../design/primitives/Card";
+import { useFocusTrap } from "../../design/useFocusTrap";
 import type { EmergencyMode, InstanceState, PaperClient } from "./types";
 
 const HOLD_MS = 1200;
@@ -26,6 +27,18 @@ export function EmergencyStop({ client, token, instanceId, onChanged }: Emergenc
   const [failed, setFailed] = useState(false);
   const timer = useRef<number | undefined>(undefined);
   const started = useRef(0);
+  const dialogRef = useRef<HTMLDivElement>(null);
+
+  useFocusTrap(
+    armed,
+    dialogRef,
+    busy
+      ? undefined
+      : () => {
+          setArmed(false);
+          setHeld(0);
+        },
+  );
 
   const clear = () => {
     if (timer.current !== undefined) {
@@ -133,9 +146,11 @@ export function EmergencyStop({ client, token, instanceId, onChanged }: Emergenc
           role="presentation"
         >
           <div
+            ref={dialogRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="emergency-title"
+            tabIndex={-1}
             className="w-full max-w-[430px] rounded-card border border-negative/40 bg-surface-1 p-5 shadow-xl"
           >
             <h2 id="emergency-title" className="text-headline font-semibold text-ink-1">
