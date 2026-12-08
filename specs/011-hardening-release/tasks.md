@@ -33,6 +33,7 @@
 - **Depends**: T-007-04, T-006-15, T-005-08
 
 ### T-011-04 - Run load and WebSocket tests
+- **Status**: done 2026-12-08
 - **Goal**: Measure API p95, WS latency, queue depth and error rate on a VPS-like profile.
 - **Files**: `scripts/load/*`, `docs/verification/performance.md`.
 - **Acceptance**: budgets met or limits documented; no error-rate spike under the target load.
