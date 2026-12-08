@@ -1,10 +1,11 @@
 /** Confirmation sheet for disconnecting an account and wiping credentials. */
 
-import { useEffect } from "react";
+import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Banner } from "../../design/primitives/Banner";
 import { Button } from "../../design/primitives/Button";
+import { useFocusTrap } from "../../design/useFocusTrap";
 import type { AccountRecord } from "./types";
 
 interface DeleteSheetProps {
@@ -18,19 +19,9 @@ interface DeleteSheetProps {
 
 export function DeleteSheet({ open, account, busy, error, onCancel, onConfirm }: DeleteSheetProps) {
   const { t } = useTranslation();
+  const dialogRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    if (!open) {
-      return;
-    }
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && !busy) {
-        onCancel();
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [busy, onCancel, open]);
+  useFocusTrap(open, dialogRef, busy ? undefined : onCancel);
 
   if (!open) {
     return null;
@@ -47,9 +38,11 @@ export function DeleteSheet({ open, account, busy, error, onCancel, onConfirm }:
       }}
     >
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="delete-account-title"
+        tabIndex={-1}
         className="w-full max-w-[430px] rounded-card border border-line bg-surface-1 p-5 shadow-xl"
         onClick={(event) => event.stopPropagation()}
       >

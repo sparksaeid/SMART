@@ -62,7 +62,7 @@ function LanguageStep({ language }: { language: Language }) {
               <span
                 className={cx(
                   "flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-headline font-bold",
-                  selected ? "bg-accent text-white" : "bg-surface-3 text-ink-2",
+                  selected ? "bg-accent-strong text-white" : "bg-surface-3 text-ink-2",
                 )}
               >
                 {t(option.shortKey)}

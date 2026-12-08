@@ -47,7 +47,7 @@ export function Switch({
         <span
           className={cx(
             "flex h-6 w-11 items-center rounded-full p-0.5 transition-colors duration-200",
-            checked ? "justify-end bg-accent" : "justify-start bg-surface-3",
+            checked ? "justify-end bg-accent-strong" : "justify-start bg-surface-3",
           )}
         >
           <span className="h-5 w-5 rounded-full bg-white shadow-sm" />

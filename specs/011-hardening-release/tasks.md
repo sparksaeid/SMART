@@ -60,6 +60,7 @@
 - **Depends**: T-005-07, T-004-08
 
 ### T-011-07 - Complete accessibility and RTL audits
+- **Status**: done 2026-12-08
 - **Goal**: WCAG AA, touch targets, keyboard/focus, screen reader, reduced motion, fa/en.
 - **Files**: `docs/verification/accessibility.md`, fixes across `apps/web`.
 - **Acceptance**: critical issues fixed; the report lists every check and evidence.
