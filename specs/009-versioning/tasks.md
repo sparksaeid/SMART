@@ -14,6 +14,7 @@
 - **Depends**: T-003-07
 
 ### T-009-02 - Add instance version history and pin checks
+- **Status**: done 2026-12-08
 - **Goal**: History table, pin validation and runner cache busting.
 - **Files**: `apps/api/src/smart_api/models/instance.py`, `migrations/versions/*_version_history.py`.
 - **Acceptance**: an instance always resolves exactly one pinned version; history is append-only.

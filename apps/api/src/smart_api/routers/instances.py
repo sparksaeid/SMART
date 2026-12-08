@@ -39,6 +39,7 @@ from smart_api.services.emergency import EmergencyStopError, emergency_stop
 from smart_api.services.live_eligibility import CHECKLIST, CHECKLIST_VERSION, evaluate
 from smart_api.services.paper import list_events, transition
 from smart_api.services.strategy_params import merge_and_validate
+from smart_api.services.versioning import record_pin
 
 router = APIRouter(prefix="/instances", tags=["instances"])
 SYMBOL_RE = re.compile(r"^[A-Z0-9._-]{3,20}$")
@@ -126,6 +127,13 @@ async def create_instance(
     )
     session.add(instance)
     await session.flush()
+    await record_pin(
+        session,
+        user_id=user.id,
+        instance=instance,
+        to_version=version,
+        action="created",
+    )
     await write_audit(
         session,
         actor_id=user.id,
