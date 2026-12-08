@@ -5,6 +5,7 @@
 **Rule**: upgrade/rollback are atomic; every mutation is audited.
 
 ### T-009-01 - Enforce immutable published versions
+- **Status**: done 2026-12-08
 - **Goal**: SemVer rules, compatibility checks and DB immutability for published rows.
 - **Files**: `packages/strategy_sdk/src/smart_strategy_sdk/versioning.py`, `apps/api/src/smart_api/models/strategy.py`.
 - **Acceptance**: published rows reject updates; major/minor rules are enforced; hash is required.
