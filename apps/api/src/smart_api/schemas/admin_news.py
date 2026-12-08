@@ -34,7 +34,7 @@ class NewsSyncResponse(BaseModel):
 class NewsImportRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
-    csv: str = Field(min_length=1)
+    csv: str = Field(min_length=1, max_length=1_000_000)
 
 
 class NewsImportResponse(BaseModel):

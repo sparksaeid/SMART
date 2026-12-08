@@ -5,6 +5,7 @@
 **Rule**: evidence or it did not happen. No deployment before the tag and owner approval.
 
 ### T-011-01 - Run the security review and fix findings
+- **Status**: done 2026-12-08
 - **Goal**: Auth, tenant, credential, log, rate-limit, header, dependency and admin review.
 - **Files**: `docs/verification/security-review.md`, code fixes as found.
 - **Acceptance**: zero open critical/high; every item has evidence or an accepted risk.
