@@ -33,12 +33,15 @@ from smart_api.schemas.instance import (
     LiveEligibilityResponse,
     RiskDecisionListResponse,
     RiskDecisionResponse,
+    UpgradeRequest,
+    UpgradeResponse,
 )
 from smart_api.services import risk as risk_service
 from smart_api.services.emergency import EmergencyStopError, emergency_stop
 from smart_api.services.live_eligibility import CHECKLIST, CHECKLIST_VERSION, evaluate
 from smart_api.services.paper import list_events, transition
 from smart_api.services.strategy_params import merge_and_validate
+from smart_api.services.upgrade import UpgradeError, upgrade_instance
 from smart_api.services.versioning import record_pin
 
 router = APIRouter(prefix="/instances", tags=["instances"])
@@ -445,3 +448,33 @@ async def emergency_instance(
     except EmergencyStopError as exc:
         raise AppError(ErrorCode.VALIDATION_ERROR, str(exc), status_code=422) from exc
     return _state(instance)
+
+
+@router.post("/{instance_id}/upgrade", response_model=UpgradeResponse)
+async def upgrade_instance_version(
+    instance_id: UUID,
+    payload: UpgradeRequest,
+    user: Annotated[User, Depends(get_current_user)],
+    session: Annotated[AsyncSession, Depends(get_session)],
+) -> UpgradeResponse:
+    try:
+        instance = await upgrade_instance(
+            session,
+            user,
+            instance_id,
+            payload.version_id,
+            resume_paper=payload.resume_paper,
+        )
+    except LookupError as exc:
+        raise AppError(ErrorCode.NOT_FOUND, "Instance not found", status_code=404) from exc
+    except UpgradeError as exc:
+        raise AppError(ErrorCode.CONFLICT, str(exc), status_code=409) from exc
+    version = await session.get(StrategyVersion, payload.version_id)
+    if version is None:
+        raise AppError(ErrorCode.NOT_FOUND, "Version not found", status_code=404)
+    return UpgradeResponse(
+        instance_id=instance.id,
+        version=version.version,
+        params=instance.params,
+        paper_status=instance.paper_status,
+    )

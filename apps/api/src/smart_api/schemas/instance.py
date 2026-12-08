@@ -96,6 +96,20 @@ class EmergencyStopRequest(BaseModel):
     confirmed: bool
 
 
+class UpgradeRequest(BaseModel):
+    version_id: UUID
+    resume_paper: bool = False
+
+
+class UpgradeResponse(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    instance_id: UUID
+    version: str
+    params: dict[str, Any]
+    paper_status: str
+
+
 class RiskDecisionResponse(BaseModel):
     model_config = ConfigDict(frozen=True)
 
