@@ -51,6 +51,7 @@
 - **Depends**: T-009-04, T-007-02
 
 ### T-009-06 - Implement rollback
+- **Status**: done 2026-12-08
 - **Goal**: Restore the previous version/params through the same atomic path.
 - **Files**: `apps/api/src/smart_api/services/upgrade.py`.
 - **Acceptance**: rollback restores exactly the stored previous state; it is audited.

@@ -11,6 +11,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from smart_api.audit import write_audit
+from smart_api.models.instance_version import InstanceVersionHistory
 from smart_api.models.strategy import StrategyVersion
 from smart_api.models.strategy_instance import StrategyInstance
 from smart_api.models.user import User
@@ -20,6 +21,10 @@ from smart_api.services.versioning import record_pin
 
 class UpgradeError(RuntimeError):
     """The instance cannot be upgraded to the requested version."""
+
+
+class RollbackError(RuntimeError):
+    """The instance cannot be rolled back to its previous pin."""
 
 
 def migrate_params(
@@ -110,6 +115,66 @@ async def upgrade_instance(
         entity="strategy_instance",
         entity_id=str(instance.id),
         diff={"from": current.version, "to": candidate.version},
+    )
+    await session.commit()
+    await session.refresh(instance)
+    return instance
+
+
+async def rollback_instance(
+    session: AsyncSession,
+    user: User,
+    instance_id: UUID,
+) -> StrategyInstance:
+    instance = await session.scalar(
+        select(StrategyInstance)
+        .where(
+            StrategyInstance.id == instance_id,
+            StrategyInstance.user_id == user.id,
+        )
+        .with_for_update()
+    )
+    if instance is None:
+        raise LookupError("instance not found")
+    last_upgrade = await session.scalar(
+        select(InstanceVersionHistory)
+        .where(
+            InstanceVersionHistory.instance_id == instance.id,
+            InstanceVersionHistory.action == "upgrade",
+            InstanceVersionHistory.from_version_id.is_not(None),
+        )
+        .order_by(InstanceVersionHistory.created_at.desc())
+        .limit(1)
+    )
+    if last_upgrade is None or last_upgrade.from_version_id is None:
+        raise RollbackError("no previous version is recorded")
+    if instance.strategy_version_id == last_upgrade.from_version_id:
+        raise RollbackError("instance is already on the previous version")
+    previous = await session.get(StrategyVersion, last_upgrade.from_version_id)
+    current = await session.get(StrategyVersion, instance.strategy_version_id)
+    if previous is None or previous.status != "published" or current is None:
+        raise RollbackError("previous version is no longer published")
+    current_params = dict(instance.params)
+    instance.strategy_version_id = previous.id
+    instance.params = dict(last_upgrade.from_params)
+    await record_pin(
+        session,
+        user_id=user.id,
+        instance=instance,
+        to_version=previous,
+        action="rollback",
+        from_version=current,
+        actor_id=user.id,
+        from_params=current_params,
+        to_params=dict(last_upgrade.from_params),
+    )
+    await write_audit(
+        session,
+        actor_id=user.id,
+        action="instance.rollback",
+        entity="strategy_instance",
+        entity_id=str(instance.id),
+        diff={"from": current.version, "to": previous.version},
     )
     await session.commit()
     await session.refresh(instance)
