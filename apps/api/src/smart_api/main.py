@@ -49,6 +49,7 @@ from smart_api.services.broker_accounts import (
     UnavailableAccountValidator,
 )
 from smart_api.services.history import HistoryProvider, UnavailableHistoryProvider
+from smart_api.services.strategy_verify import verify_strategy
 from smart_api.ws.account import router as ws_account_router
 from smart_api.ws.backtest import router as ws_backtest_router
 from smart_api.ws.hub import ProgressHub, RedisProgressHub
@@ -137,6 +138,7 @@ def create_app(
     account_terminator: AccountTerminator | None = None,
     account_stream: AccountStreamProvider | None = None,
     history_provider: HistoryProvider | None = None,
+    strategy_verifier: Callable[[str, str, str], None] | None = None,
 ) -> FastAPI:
     resolved = settings or get_settings()
     configure_logging(resolved.log_level, json_logs=resolved.app_env != "dev")
@@ -149,6 +151,14 @@ def create_app(
     app.state.account_terminator = account_terminator or NoopAccountTerminator()
     app.state.account_stream = account_stream or UnavailableAccountStream()
     app.state.history_provider = history_provider or UnavailableHistoryProvider()
+    app.state.strategy_verifier = strategy_verifier or (
+        lambda key, version, expected: verify_strategy(
+            key,
+            version,
+            expected,
+            root=resolved.strategies_dir,
+        )
+    )
     app.add_exception_handler(AppError, _app_error_handler)
     app.add_exception_handler(RequestValidationError, _validation_error_handler)
 

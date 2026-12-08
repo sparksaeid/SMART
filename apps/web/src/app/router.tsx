@@ -5,6 +5,7 @@ import { ConsentGate } from "../features/auth/ConsentGate";
 import { NotificationPreferencesPage } from "../features/notifications/NotificationPreferencesPage";
 import { NotificationsPage } from "../features/notifications/NotificationsPage";
 import { AboutPage } from "../features/settings/AboutPage";
+import { AdminStrategiesPage } from "./pages/AdminStrategiesPage";
 import { RiskProfilePage } from "./pages/RiskProfilePage";
 import { SettingsPage } from "../features/settings/SettingsPage";
 import { AddAccountPage } from "./pages/AddAccountPage";
@@ -65,6 +66,7 @@ export function AppRoutes() {
         <Route path="notifications/preferences" element={<NotificationPreferencesPage />} />
         <Route path="settings" element={<SettingsPage />} />
         <Route path="settings/about" element={<AboutPage />} />
+        <Route path="admin/strategies" element={<AdminStrategiesPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

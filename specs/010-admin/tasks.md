@@ -32,6 +32,7 @@
 - **Depends**: T-010-01
 
 ### T-010-04 - Add strategy publish/deprecate/force-stop UI
+- **Status**: done 2026-12-08
 - **Goal**: Publish with checks, deprecate, force-stop, adoption by version and changelog editing.
 - **Files**: `apps/api/src/smart_api/routers/admin_strategies.py`, `apps/web/src/features/admin/Strategies/*`.
 - **Acceptance**: failing tests/golden block publish; adoption matches instances; actions audited.
