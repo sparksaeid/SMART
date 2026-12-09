@@ -24,7 +24,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "Start T-011-11 (staging soak): deploy the candidate to an isolated staging environment, smoke auth/backtest/paper/monitor/news/admin, run the manual screen-reader and Telegram webview checks, and re-measure API p95 on the VPS profile. T-011-10 and Q24/Q25 are done. No deployment before v1.0.0.",
+  "next_action": "T-011-11 is deployed and healthy; Aron demo credentials are stored, but the Linux API/worker has no Wine/MetaTrader5 terminal and /home/smart has no clean template. Provide a clean Wine/MT5 template or installer (or authorize a read-only copy of the signal-trader template) so paper/monitor/re-sync can be soaked; then complete the 24h soak and manual checks. No tag before that.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -242,6 +242,8 @@
       ,
       "Q24/Q25 closed: per-instance config JSONB + GET/PUT API + UI selectors, platform caps re-read by each paper tick, paper runtime consumes flatten_requested and records stops, MT5 copy_rates_range + Mt5MarketDataProvider wired to admin re-sync and the paper feed; evidence in docs/verification/q24-q25.md",
       "T-011-10 done: final qualification 516 backend passed / 2 skipped, coverage 85% total (engine 96.4, sessions 100, risk 93.2, news 94.8), 138 frontend unit, 44 E2E, 1,210 i18n keys, 88 API operations, FCR 696ms, backtest 7.93s, 5-concurrency API p95 250.15ms, pip/npm audits clean, restore/reliability/key-rotation drills pass; remaining gates are the T-011-11 staging soak and the manual webview/screen-reader checks"
+      ,
+      "T-011-11 partial: isolated smart-staging deployed on the VPS (ports 8081/8082, own Postgres volume, signal-trader untouched); health/auth/admin/flags/strategy publish/CSV import+coverage/backtest done/news CSV all pass; paper returns 503 because MT5_DATA_* is unset; monitor, real MT5 re-sync, 24h soak and manual webview/screen-reader remain"
     ]
   }
 }
