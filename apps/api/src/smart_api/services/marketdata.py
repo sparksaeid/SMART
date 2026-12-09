@@ -6,7 +6,7 @@ from collections.abc import AsyncIterator, Sequence
 from datetime import timedelta
 
 from smart_brokers.errors import BrokerError
-from smart_brokers.mt5.client import Mt5Credentials, load_mt5_client
+from smart_brokers.mt5.client import Mt5Client, Mt5Credentials, load_mt5_client
 from smart_brokers.mt5.gateway import Mt5MonitorGateway
 from smart_brokers.mt5.marketdata import Mt5MarketDataProvider
 from smart_core.config import Settings
@@ -41,6 +41,7 @@ class UnavailableMarketDataProvider:
 def build_mt5_data_provider(settings: Settings) -> Mt5MarketDataProvider | None:
     if not settings.mt5_data_configured:
         return None
+    client: Mt5Client
     if settings.mt5_bridge_configured:
         try:
             from smart_worker.terminals.bridge import BridgeMt5Client, SocketBridgeChannel
