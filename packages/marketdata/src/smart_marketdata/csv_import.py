@@ -12,6 +12,7 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
+from smart_marketdata.coverage import Coverage, CoverageRange, Manifest
 from smart_marketdata.store import ParquetCandleStore
 from smart_marketdata.types import Candle, Timeframe
 
@@ -132,7 +133,57 @@ class CsvImporter:
                 "source": "csv",
             },
         )
+        self._update_manifest(normalized, timeframe, summary, imported)
         return summary
+
+    def _update_manifest(
+        self,
+        symbol: str,
+        timeframe: Timeframe,
+        summary: ImportSummary,
+        imported: datetime,
+    ) -> None:
+        path = self._root / "manifests" / self._broker / f"{symbol}-{timeframe.value}.json"
+        entries: dict[str, Coverage] = {}
+        if path.exists():
+            try:
+                payload = json.loads(path.read_text(encoding="utf-8"))
+                for key, raw in payload.get("entries", {}).items():
+                    entries[key] = Coverage(
+                        symbol=raw["symbol"],
+                        timeframe=Timeframe(raw["timeframe"]),
+                        ranges=tuple(
+                            CoverageRange(
+                                datetime.fromisoformat(item["start"]),
+                                datetime.fromisoformat(item["end"]),
+                            )
+                            for item in raw["ranges"]
+                        ),
+                        rows=int(raw.get("rows", 0)),
+                        last_sync=(
+                            datetime.fromisoformat(raw["last_sync"])
+                            if raw.get("last_sync")
+                            else None
+                        ),
+                        quality_flags=tuple(raw.get("quality_flags", [])),
+                    )
+            except (KeyError, TypeError, ValueError, json.JSONDecodeError):
+                entries = {}
+        key = f"{symbol}:{timeframe.value}"
+        previous = entries.get(key)
+        entries[key] = Coverage(
+            symbol=symbol,
+            timeframe=timeframe,
+            ranges=(previous.ranges if previous else ())
+            + (CoverageRange(summary.start, summary.end),),
+            rows=(previous.rows if previous else 0) + summary.rows,
+            last_sync=imported,
+            quality_flags=previous.quality_flags if previous else (),
+        )
+        manifest = Manifest(broker=self._broker, entries=entries)
+        payload = manifest.as_dict()
+        payload["data_version"] = manifest.data_version
+        _write_json(path, payload)
 
 
 def _write_json(path: Path, payload: dict[str, Any]) -> None:
