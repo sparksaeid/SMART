@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import AsyncIterator, Awaitable, Callable
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, suppress
 from typing import cast
 from uuid import uuid4
 
@@ -41,6 +41,7 @@ from smart_api.routers.backtests import router as backtests_router
 from smart_api.routers.consent import router as consent_router
 from smart_api.routers.data import router as data_router
 from smart_api.routers.history import router as history_router
+from smart_api.routers.instance_config import router as instance_config_router
 from smart_api.routers.instance_versions import router as instance_versions_router
 from smart_api.routers.instances import router as instances_router
 from smart_api.routers.me import router as me_router
@@ -58,12 +59,17 @@ from smart_api.services.broker_accounts import (
     UnavailableAccountValidator,
 )
 from smart_api.services.history import HistoryProvider, UnavailableHistoryProvider
-from smart_api.services.marketdata import UnavailableMarketDataProvider
+from smart_api.services.marketdata import (
+    UnavailableMarketDataProvider,
+    build_mt5_data_provider,
+)
 from smart_api.services.strategy_verify import verify_strategy
 from smart_api.ws.account import router as ws_account_router
 from smart_api.ws.backtest import router as ws_backtest_router
 from smart_api.ws.hub import ProgressHub, RedisProgressHub
 from smart_api.ws.instance import router as ws_instance_router
+
+logger = structlog.get_logger()
 
 
 @asynccontextmanager
@@ -83,9 +89,20 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         app.state.progress_hub = RedisProgressHub(redis)
     if getattr(app.state, "backtest_queue", None) is None:
         app.state.backtest_queue = LazyArqQueue(settings.redis_url)
+    provider = getattr(app.state, "data_provider", None)
+    connect = getattr(provider, "connect", None)
+    if connect is not None:
+        try:
+            await connect()
+        except Exception as exc:
+            logger.warning("market_data_connect_failed", error=str(exc))
     try:
         yield
     finally:
+        disconnect = getattr(provider, "disconnect", None)
+        if disconnect is not None:
+            with suppress(Exception):
+                await disconnect()
         queue = getattr(app.state, "backtest_queue", None)
         if queue is not None:
             close = getattr(queue, "aclose", None)
@@ -180,7 +197,9 @@ def create_app(
             root=resolved.strategies_dir,
         )
     )
-    app.state.data_provider = data_provider or UnavailableMarketDataProvider()
+    app.state.data_provider = (
+        data_provider or build_mt5_data_provider(resolved) or UnavailableMarketDataProvider()
+    )
     app.state.news_provider = news_provider or ForexFactoryFeed.from_url()
     app.add_exception_handler(AppError, _app_error_handler)
     app.add_exception_handler(RequestValidationError, _validation_error_handler)
@@ -233,6 +252,7 @@ def create_app(
     app.include_router(data_router, prefix="/api/v1")
     app.include_router(history_router, prefix="/api/v1")
     app.include_router(instances_router, prefix="/api/v1")
+    app.include_router(instance_config_router, prefix="/api/v1")
     app.include_router(instance_versions_router, prefix="/api/v1")
     app.include_router(me_router, prefix="/api/v1")
     app.include_router(news_router, prefix="/api/v1")

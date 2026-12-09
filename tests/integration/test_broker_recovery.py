@@ -70,6 +70,9 @@ class FakeClient:
     def history_deals_get(self, start: datetime, end: datetime) -> None:
         return None
 
+    def copy_rates_range(self, symbol: str, timeframe: int, start: datetime, end: datetime) -> None:
+        return None
+
     def symbol_info(self, symbol: str) -> None:
         return None
 

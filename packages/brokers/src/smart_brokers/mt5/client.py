@@ -53,6 +53,10 @@ class Mt5Client(Protocol):
 
     def history_deals_get(self, start: datetime, end: datetime) -> Sequence[Any] | None: ...
 
+    def copy_rates_range(
+        self, symbol: str, timeframe: int, start: datetime, end: datetime
+    ) -> Sequence[Any] | None: ...
+
     def symbol_info(self, symbol: str) -> Any | None: ...
 
     def symbol_info_tick(self, symbol: str) -> Any | None: ...
@@ -101,6 +105,14 @@ class Mt5ModuleClient:
 
     def history_deals_get(self, start: datetime, end: datetime) -> Sequence[Any] | None:
         return cast("Sequence[Any] | None", self._mt5.history_deals_get(start, end))
+
+    def copy_rates_range(
+        self, symbol: str, timeframe: int, start: datetime, end: datetime
+    ) -> Sequence[Any] | None:
+        return cast(
+            "Sequence[Any] | None",
+            self._mt5.copy_rates_range(symbol, timeframe, start, end),
+        )
 
     def symbol_info(self, symbol: str) -> Any | None:
         return self._mt5.symbol_info(symbol)

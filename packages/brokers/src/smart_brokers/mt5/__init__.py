@@ -12,11 +12,13 @@ from smart_brokers.mt5.health import CircuitBreaker, CircuitState, HealthSnapsho
 from smart_brokers.mt5.mapping import (
     SMART_MAGIC,
     map_account,
+    map_candle,
     map_deal,
     map_position,
     map_quote,
     map_symbol_spec,
 )
+from smart_brokers.mt5.marketdata import Mt5MarketDataProvider
 
 __all__ = [
     "SMART_MAGIC",
@@ -25,11 +27,13 @@ __all__ = [
     "HealthSnapshot",
     "Mt5Client",
     "Mt5Credentials",
+    "Mt5MarketDataProvider",
     "Mt5ModuleClient",
     "Mt5MonitorGateway",
     "init_error",
     "load_mt5_client",
     "map_account",
+    "map_candle",
     "map_deal",
     "map_position",
     "map_quote",

@@ -30,6 +30,7 @@ from smart_brokers.mt5 import (
 )
 from smart_brokers.types import BrokerSide, DealEntry, DealSource
 from smart_marketdata.symbols import BrokerConfig, SymbolRegistry
+from smart_marketdata.types import Timeframe
 
 START = datetime(2026, 12, 7, 8, 34, tzinfo=UTC)
 
@@ -127,6 +128,7 @@ class FakeClient:
         deals: list[Any] | None = None,
         spec: Any | None = None,
         tick: Any | None = None,
+        rates: list[Any] | None = None,
     ) -> None:
         self.initialize_ok = initialize_ok
         self.account = None if account_missing else account or account_info()
@@ -134,9 +136,11 @@ class FakeClient:
         self.deals = deals if deals is not None else [deal_info()]
         self.spec = spec if spec is not None else symbol_info()
         self.tick = tick if tick is not None else tick_info()
+        self.rates = rates or []
         self.init_kwargs: dict[str, Any] = {}
         self.selected: list[tuple[str, bool]] = []
         self.history_args: tuple[datetime, datetime] | None = None
+        self.rates_args: tuple[str, int, datetime, datetime] | None = None
         self.shutdown_called = False
 
     def initialize(
@@ -172,6 +176,12 @@ class FakeClient:
         self.history_args = (start, end)
         return self.deals
 
+    def copy_rates_range(
+        self, symbol: str, timeframe: int, start: datetime, end: datetime
+    ) -> list[Any] | None:
+        self.rates_args = (symbol, timeframe, start, end)
+        return self.rates
+
     def symbol_info(self, symbol: str) -> Any | None:
         return self.spec if symbol == "EURUSD." else None
 
@@ -202,6 +212,42 @@ def gateway(client: FakeClient) -> Mt5MonitorGateway:
         symbols=registry(),
         clock=lambda: START,
     )
+
+
+def test_candles_map_from_mt5_rates() -> None:
+    client = FakeClient(
+        rates=[
+            SimpleNamespace(
+                time=START.timestamp(),
+                open=1.1000,
+                high=1.1010,
+                low=1.0990,
+                close=1.1005,
+                tick_volume=12,
+                spread=2,
+            )
+        ]
+    )
+    adapter = gateway(client)
+
+    async def scenario() -> None:
+        await adapter.connect()
+        rows = await adapter.get_candles(
+            "EURUSD",
+            Timeframe.M1,
+            START,
+            START + timedelta(minutes=1),
+        )
+        assert client.rates_args is not None
+        assert client.rates_args[0] == "EURUSD."
+        assert client.rates_args[1] == 1
+        assert len(rows) == 1
+        assert rows[0].symbol == "EURUSD"
+        assert rows[0].open_time == START
+        assert rows[0].close == Decimal("1.1005")
+        assert rows[0].tick_volume == 12
+
+    asyncio.run(scenario())
 
 
 def test_recorded_account_position_and_deal_mapping() -> None:

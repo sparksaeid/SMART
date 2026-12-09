@@ -81,6 +81,8 @@ failures return `422` with `details.fields`; rate limits return `429` with `Retr
 | `POST` | `/api/v1/instances` | Create Instance | instances · bearer |
 | `GET` | `/api/v1/instances/{instance_id}` | Get Instance | instances · bearer |
 | `POST` | `/api/v1/instances/{instance_id}/compare-versions` | Compare Instance Versions | instance-versions · bearer |
+| `GET` | `/api/v1/instances/{instance_id}/config` | Read Instance Config | instance-config · bearer |
+| `PUT` | `/api/v1/instances/{instance_id}/config` | Write Instance Config | instance-config · bearer |
 | `POST` | `/api/v1/instances/{instance_id}/emergency-stop` | Emergency Instance | instances · bearer |
 | `GET` | `/api/v1/instances/{instance_id}/events` | Instance Events | instances · bearer |
 | `POST` | `/api/v1/instances/{instance_id}/live-checklist` | Accept Live Checklist | instances · bearer |

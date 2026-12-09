@@ -179,6 +179,22 @@
     "saving": "Saving...",
     "saveError": "Could not save your changes"
   },
+  "instanceConfig": {
+    "instance": "Strategy instance",
+    "empty": "Create a strategy instance first.",
+    "saved": "Saved",
+    "save": "Save settings",
+    "loadError": "Could not load or save the instance settings.",
+    "clamped": "Clamped to platform limits: {{fields}}",
+    "newsTitle": "News filter",
+    "newsBody": "Block new entries around high-impact events for this instance.",
+    "newsEnabled": "Enable the news filter",
+    "newsHighOnly": "Only high-impact events",
+    "newsProtect": "Protect open positions",
+    "newsBefore": "Minutes before",
+    "newsAfter": "Minutes after",
+    "minutes": "min"
+  },
   "foundation": {
     "eyebrow": "Foundation",
     "title": "Smart is getting ready",

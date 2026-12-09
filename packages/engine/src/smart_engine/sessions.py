@@ -59,6 +59,49 @@ class SessionConfig:
     def for_day(self, weekday: int) -> tuple[SessionWindow, ...]:
         return tuple(self.windows.get(weekday, ()))
 
+    def to_dict(self) -> dict[str, object]:
+        return {
+            "timezone": self.timezone,
+            "windows": {
+                str(day): [
+                    {
+                        "start": window.start.isoformat(timespec="minutes"),
+                        "end": window.end.isoformat(timespec="minutes"),
+                        "close_positions": window.close_positions,
+                    }
+                    for window in windows
+                ]
+                for day, windows in sorted(self.windows.items())
+            },
+            "avoid_friday_late": self.avoid_friday_late,
+            "friday_close": self.friday_close.isoformat(timespec="minutes"),
+            "avoid_sunday_open": self.avoid_sunday_open,
+            "sunday_open": self.sunday_open.isoformat(timespec="minutes"),
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict[str, object]) -> SessionConfig:
+        windows: dict[int, tuple[SessionWindow, ...]] = {}
+        raw_windows = data.get("windows") or {}
+        if isinstance(raw_windows, dict):
+            for day, entries in raw_windows.items():
+                windows[int(day)] = tuple(
+                    SessionWindow(
+                        time.fromisoformat(str(item["start"])),
+                        time.fromisoformat(str(item["end"])),
+                        bool(item.get("close_positions", False)),
+                    )
+                    for item in entries
+                )
+        return cls(
+            timezone=str(data.get("timezone", "UTC")),
+            windows=windows,
+            avoid_friday_late=bool(data.get("avoid_friday_late", False)),
+            friday_close=time.fromisoformat(str(data.get("friday_close", "20:00"))),
+            avoid_sunday_open=bool(data.get("avoid_sunday_open", False)),
+            sunday_open=time.fromisoformat(str(data.get("sunday_open", "22:00"))),
+        )
+
 
 @dataclass(frozen=True, slots=True)
 class SessionState:

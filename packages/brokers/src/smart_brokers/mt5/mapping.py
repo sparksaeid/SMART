@@ -6,7 +6,7 @@ from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 from typing import Any
 
-from smart_marketdata.types import Quote, SymbolSpec
+from smart_marketdata.types import Candle, Quote, SymbolSpec, Timeframe
 
 from smart_brokers.errors import InvalidRequest
 from smart_brokers.types import (
@@ -29,6 +29,26 @@ def decimal_from_mt5(value: float | int) -> Decimal:
 def utc_from_seconds(seconds: float, *, server_utc_offset: timedelta = timedelta(0)) -> datetime:
     """Convert a broker server timestamp to UTC (server clock ahead by offset)."""
     return datetime.fromtimestamp(seconds, UTC) - server_utc_offset
+
+
+def map_candle(
+    item: Any,
+    *,
+    symbol: str,
+    timeframe: Timeframe,
+    server_utc_offset: timedelta = timedelta(0),
+) -> Candle:
+    return Candle(
+        symbol=symbol,
+        timeframe=timeframe,
+        open_time=utc_from_seconds(float(item.time), server_utc_offset=server_utc_offset),
+        open=decimal_from_mt5(item.open),
+        high=decimal_from_mt5(item.high),
+        low=decimal_from_mt5(item.low),
+        close=decimal_from_mt5(item.close),
+        tick_volume=int(getattr(item, "tick_volume", 0)),
+        spread=decimal_from_mt5(item.spread) if getattr(item, "spread", None) else None,
+    )
 
 
 def map_account(info: Any, *, as_of: datetime) -> BrokerAccountInfo:

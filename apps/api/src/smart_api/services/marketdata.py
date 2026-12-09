@@ -3,8 +3,14 @@
 from __future__ import annotations
 
 from collections.abc import AsyncIterator, Sequence
+from datetime import timedelta
 
+from smart_brokers.mt5.client import Mt5Credentials, load_mt5_client
+from smart_brokers.mt5.gateway import Mt5MonitorGateway
+from smart_brokers.mt5.marketdata import Mt5MarketDataProvider
+from smart_core.config import Settings
 from smart_marketdata.provider import MarketDataError
+from smart_marketdata.symbols import SymbolRegistry
 from smart_marketdata.types import Candle, Quote, SymbolSpec, Timeframe
 
 
@@ -29,3 +35,21 @@ class UnavailableMarketDataProvider:
         del symbols
         raise MarketDataError("market data provider is not configured")
         yield  # type: ignore[unreachable]  # pragma: no cover
+
+
+def build_mt5_data_provider(settings: Settings) -> Mt5MarketDataProvider | None:
+    if not settings.mt5_data_configured:
+        return None
+    gateway = Mt5MonitorGateway(
+        load_mt5_client(),
+        Mt5Credentials(
+            login=settings.mt5_data_login,
+            password=settings.mt5_data_password.get_secret_value(),
+            server=settings.mt5_data_server,
+            terminal_path=settings.mt5_data_terminal_path,
+        ),
+        symbols=SymbolRegistry.from_yaml(settings.brokers_config_path),
+        broker_id=settings.mt5_data_broker,
+        server_utc_offset=timedelta(hours=settings.mt5_server_utc_offset_hours),
+    )
+    return Mt5MarketDataProvider(gateway, poll_seconds=settings.mt5_data_poll_seconds)

@@ -3220,6 +3220,88 @@
         "title": "HistoryPage",
         "type": "object"
       },
+      "InstanceConfigResponse": {
+        "properties": {
+          "caps": {
+            "additionalProperties": true,
+            "title": "Caps",
+            "type": "object"
+          },
+          "clamped": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Clamped",
+            "type": "array"
+          },
+          "news_config": {
+            "additionalProperties": true,
+            "title": "News Config",
+            "type": "object"
+          },
+          "risk_profile": {
+            "additionalProperties": true,
+            "title": "Risk Profile",
+            "type": "object"
+          },
+          "session_config": {
+            "additionalProperties": true,
+            "title": "Session Config",
+            "type": "object"
+          }
+        },
+        "required": [
+          "risk_profile",
+          "session_config",
+          "news_config",
+          "caps"
+        ],
+        "title": "InstanceConfigResponse",
+        "type": "object"
+      },
+      "InstanceConfigUpdate": {
+        "properties": {
+          "news_config": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "News Config"
+          },
+          "risk_profile": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Risk Profile"
+          },
+          "session_config": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Session Config"
+          }
+        },
+        "title": "InstanceConfigUpdate",
+        "type": "object"
+      },
       "InstanceCreate": {
         "properties": {
           "name": {
@@ -8595,6 +8677,110 @@
         "summary": "Compare Instance Versions",
         "tags": [
           "instance-versions"
+        ]
+      }
+    },
+    "/api/v1/instances/{instance_id}/config": {
+      "get": {
+        "operationId": "read_instance_config_api_v1_instances__instance_id__config_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "instance_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Instance Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstanceConfigResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Read Instance Config",
+        "tags": [
+          "instance-config"
+        ]
+      },
+      "put": {
+        "operationId": "write_instance_config_api_v1_instances__instance_id__config_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "instance_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Instance Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InstanceConfigUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstanceConfigResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Write Instance Config",
+        "tags": [
+          "instance-config"
         ]
       }
     },

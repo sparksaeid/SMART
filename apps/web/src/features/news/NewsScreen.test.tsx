@@ -54,7 +54,7 @@ function makeClient(overrides: Partial<NewsClient> = {}): NewsClient {
 }
 
 function renderScreen(client: NewsClient) {
-  return render(<NewsScreen client={client} token="token" initialNow={NOW} />);
+  return render(<NewsScreen client={client} token="token" initialNow={NOW} showFilter={false} />);
 }
 
 describe("NewsScreen", () => {

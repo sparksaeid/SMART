@@ -61,6 +61,70 @@ class PaperRecorder:
             realized_profit=self.reconcile(instance_id),
         )
 
+    def flatten(
+        self,
+        *,
+        instance_id: UUID,
+        user_id: UUID,
+        price: Decimal,
+        at: datetime,
+        spec: SymbolSpec,
+    ) -> int:
+        """Close every open paper trade at one price; used by emergency stop."""
+        closed = 0
+        with self._engine.begin() as connection:
+            rows = (
+                connection.execute(
+                    text(
+                        "SELECT id, ticket, side, volume, open_price, commission, swap, symbol "
+                        "FROM trades WHERE instance_id = :instance_id AND source = :source "
+                        "AND close_time IS NULL"
+                    ),
+                    {"instance_id": instance_id, "source": SOURCE},
+                )
+                .mappings()
+                .all()
+            )
+            for row in rows:
+                if str(row["symbol"]) != spec.symbol:
+                    raise RecorderError("flatten symbol does not match the runner spec")
+                volume = Decimal(str(row["volume"]))
+                entry = Decimal(str(row["open_price"]))
+                direction = Decimal(1) if str(row["side"]) == Side.BUY.value else Decimal(-1)
+                gross = (price - entry) * volume * spec.contract_size * direction
+                profit = (
+                    gross - Decimal(str(row["commission"])) - Decimal(str(row["swap"]))
+                ).quantize(PROFIT_QUANTUM)
+                connection.execute(
+                    text(
+                        "UPDATE trades SET close_time = :close_time, close_price = :close_price, "
+                        "profit = :profit, tags = jsonb_build_object('flattened', 'true'), "
+                        "updated_at = now() WHERE id = :id"
+                    ),
+                    {
+                        "id": row["id"],
+                        "close_time": at,
+                        "close_price": price,
+                        "profit": profit,
+                    },
+                )
+                self._notify(
+                    connection,
+                    user_id,
+                    "position_closed",
+                    {
+                        "instance_id": str(instance_id),
+                        "symbol": spec.symbol,
+                        "side": str(row["side"]),
+                        "volume": str(volume),
+                        "price": str(price),
+                        "profit": str(profit),
+                    },
+                    at,
+                )
+                closed += 1
+        return closed
+
     def _fill(
         self,
         connection: Connection,

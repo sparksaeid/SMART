@@ -8,7 +8,7 @@ from datetime import UTC, datetime, timedelta
 from typing import Any, TypeVar
 
 from smart_marketdata.symbols import SymbolError, SymbolRegistry
-from smart_marketdata.types import Quote, SymbolSpec
+from smart_marketdata.types import Candle, Quote, SymbolSpec, Timeframe
 
 from smart_brokers.errors import (
     BrokerError,
@@ -22,6 +22,7 @@ from smart_brokers.mt5.health import CircuitBreaker, HealthSnapshot
 from smart_brokers.mt5.mapping import (
     SMART_MAGIC,
     map_account,
+    map_candle,
     map_deal,
     map_position,
     map_quote,
@@ -35,6 +36,17 @@ from smart_brokers.types import (
 )
 
 T = TypeVar("T")
+
+_MT5_TIMEFRAMES = {
+    Timeframe.M1: 1,
+    Timeframe.M5: 5,
+    Timeframe.M15: 15,
+    Timeframe.M30: 30,
+    Timeframe.H1: 16385,
+    Timeframe.H4: 16388,
+    Timeframe.D1: 16408,
+    Timeframe.W1: 32769,
+}
 
 
 class Mt5MonitorGateway:
@@ -173,6 +185,40 @@ class Mt5MonitorGateway:
                 item,
                 symbol=self._canonical(str(item.symbol)),
                 smart_magic=self._smart_magic,
+                server_utc_offset=self._server_utc_offset,
+            )
+            for item in items
+        ]
+
+    async def get_candles(
+        self,
+        symbol: str,
+        timeframe: Timeframe,
+        start: datetime,
+        end: datetime,
+    ) -> list[Candle]:
+        self._ensure_connected()
+        if start.tzinfo is None or end.tzinfo is None:
+            raise InvalidRequest("candle bounds must be timezone-aware")
+        if end < start:
+            raise InvalidRequest("candle end is before start")
+        canonical = symbol.strip().upper()
+        broker_symbol = self._broker_symbol(canonical)
+        await self._call(self._client.symbol_select, broker_symbol, True)
+        items = await self._call(
+            self._client.copy_rates_range,
+            broker_symbol,
+            _MT5_TIMEFRAMES[timeframe],
+            start,
+            end,
+        )
+        if items is None:
+            raise self._unavailable()
+        return [
+            map_candle(
+                item,
+                symbol=canonical,
+                timeframe=timeframe,
                 server_utc_offset=self._server_utc_offset,
             )
             for item in items

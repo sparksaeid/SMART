@@ -157,6 +157,20 @@ class BridgeMt5Client(Mt5Client):
             self._call("history_deals_get", start=start.isoformat(), end=end.isoformat()),
         )
 
+    def copy_rates_range(
+        self, symbol: str, timeframe: int, start: datetime, end: datetime
+    ) -> list[Any] | None:
+        return cast(
+            "list[Any] | None",
+            self._call(
+                "copy_rates_range",
+                symbol=symbol,
+                timeframe=timeframe,
+                start=start.isoformat(),
+                end=end.isoformat(),
+            ),
+        )
+
     def symbol_info(self, symbol: str) -> Any | None:
         return self._call("symbol_info", symbol=symbol)
 

@@ -74,8 +74,10 @@ network/DB/filesystem I/O and never read the wall clock.
 3. **Backtest:** API validates instance/version/params -> cache key (params, data version, engine)
    -> arq job -> pure engine replay -> compressed artifacts + JSON summary -> progress WebSocket ->
    bot notification.
-4. **Paper:** runner consumes the same closed-bar data, uses the engine with simulated execution,
-   persists virtual trades/equity and resumes from checkpoints after a restart.
+4. **Paper:** the worker runtime polls the platform MT5 data terminal, restores the checkpoint,
+   feeds closed candles through the same engine and simulated execution, applies the per-instance
+   Risk Guard/session/news gate, and records virtual trades/equity. `flatten_requested` closes the
+   simulated book.
 5. **Live:** strategy intent -> Risk Guard (limits, daily/weekly loss, drawdown, consecutive losses,
    news gate, sessions) -> execution -> BrokerGateway -> confirmation -> reconciliation. Orders are
    idempotent and persisted before submission.
