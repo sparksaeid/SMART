@@ -81,6 +81,8 @@ class Settings(BaseSettings):
     mt5_data_broker: str = "aron"
     mt5_data_poll_seconds: float = Field(2.0, gt=0, le=60)
     mt5_server_utc_offset_hours: float = Field(0.0, ge=-12, le=14)
+    mt5_bridge_host: str = ""
+    mt5_bridge_port: int = 0
 
     sentry_dsn: str = ""
     metrics_enabled: bool = True
@@ -113,6 +115,10 @@ class Settings(BaseSettings):
             and self.mt5_data_password.get_secret_value()
             and self.mt5_data_server.strip()
         )
+
+    @property
+    def mt5_bridge_configured(self) -> bool:
+        return bool(self.mt5_bridge_host.strip() and self.mt5_bridge_port > 0)
 
     @property
     def cors_origin_list(self) -> tuple[str, ...]:
