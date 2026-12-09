@@ -2,24 +2,25 @@
 
 **Date**: 2026-12-09
 **Candidate**: the commit containing this report (CI run linked from the PR)
-**Verdict**: automated gates **PASS**; release claim **BLOCKED** by Q24/Q25 until the owner decides
-whether 1.0.0 ships with live disabled or Q24/Q25 close first.
+**Verdict**: automated gates **PASS**; Q24/Q25 are closed. Remaining gates are the isolated staging
+soak, a real MT5 data-terminal smoke and the owner-approved tag.
 
 ## Mandatory suites
 
 | Gate | Result | Evidence |
 |------|--------|----------|
 | Backend lint/format/types | pass | `uv run ruff check .`, `ruff format --check .`, `mypy .` |
-| Backend tests | **513 passed, 2 skipped** | `uv run pytest` |
+| Backend tests | **516 passed, 2 skipped** | `uv run pytest` |
 | Coverage | **85% total** | `docs/verification/coverage.json` |
-| Engine / sessions / risk / news | **96.3% / 100% / 93.0% / 94.6%** | coverage JSON + focused sessions run |
+| Engine / sessions / risk / news | **96.4% / 100% / 93.2% / 94.8%** | coverage JSON + focused sessions run |
 | Frontend lint/format/types | pass | `npm --prefix apps/web run lint/format:check/typecheck` |
 | Frontend unit | **138 passed** | `npm --prefix apps/web run test` |
-| E2E | **43 passed** | `npm --prefix apps/web run e2e` |
-| Build | pass | `npm --prefix apps/web run build`, initial JS 169.23 KB gzip |
-| i18n | **1,196 keys** | `python scripts/check_i18n_keys.py` |
+| E2E | **44 passed** | `npm --prefix apps/web run e2e` |
+| Build | pass | initial JS 169.58 KB gzip |
+| i18n | **1,210 keys** | `python scripts/check_i18n_keys.py` |
 | Traceability | 106 rows | `python scripts/check_traceability.py --check` |
-| Docs links | pass | `python scripts/check_docs_links.py` (125 files) |
+| Docs links | pass | `python scripts/check_docs_links.py` (127 files) |
+| API reference | 88 operations | `uv run python scripts/generate_api_docs.py` |
 | pip-audit | no known vulnerabilities | `uv run pip-audit` |
 | npm audit | 0 vulnerabilities | `npm --prefix apps/web audit --audit-level=high` |
 | Secret scan | pass | CI Secret scan job on the candidate |
@@ -31,13 +32,13 @@ whether 1.0.0 ships with live disabled or Q24/Q25 close first.
 
 | Metric | Budget | Measured |
 |--------|--------|----------|
-| Initial JS | < 250 KB gzip | 169.23 KB |
-| FCR (9 Mbps / 150 ms, 5 runs) | < 1.5 s | **688 ms median** |
-| Backtest 1y M15 | < 10 s | **6.61 s** |
-| API p95, 5 concurrent | < 300 ms | **232.68 ms**, 0 errors in 200 requests |
+| Initial JS | < 250 KB gzip | 169.58 KB |
+| FCR (9 Mbps / 150 ms, 5 runs) | < 1.5 s | **696 ms median** |
+| Backtest 1y M15 | < 10 s | **7.93 s** |
+| API p95, 5 concurrent | < 300 ms | **250.15 ms**, 0 errors in 200 requests |
 | API p95, 10 concurrent | target < 300 ms | 1,176 ms (local stress; not release profile) |
 | API p95, 20 concurrent | target < 300 ms | 3,140 ms (local stress; not release profile) |
-| WS first snapshot p95 | < 1 s | 60–74 ms |
+| WS first snapshot p95 | < 1 s | 60–77 ms |
 | WS ping p95 | < 1 s | 1.0–1.2 ms |
 
 Rate limits were raised only for the load probe; production keeps the configured limits. The local
@@ -55,23 +56,29 @@ requests. T-011-11 must re-measure on the isolated VPS before the tag.
 - Design/copy review: [design-review](design-review.md); 43 E2E and screenshots in `docs/design/`.
 - Docs/runbooks: [docs](docs.md); production deploy/rollback branches remain T-011-11.
 
-## Release blockers (Q24/Q25)
+## Q24/Q25 closure
 
-The automated release candidate is technically green, but the live-trading scope recorded in
-[Q24/Q25](../open-questions.md) is not implemented:
+Q24 and Q25 are now implemented and tested:
 
-1. Per-instance risk, session and news settings are not persisted; the risk/sessions pages are
-   standalone demos.
-2. Platform risk ceilings are not flowing into a running RiskGuard.
-3. The worker does not consume `flatten_requested`.
-4. No production historical-candle provider is wired for admin re-sync (CSV-only today).
+- Per-instance risk/session/news config is persisted, validated, clamped to platform caps and
+  exposed through `GET/PUT /instances/{id}/config`; the Risk, Sessions and News screens edit the
+  selected instance.
+- The paper runtime re-reads platform caps every tick and builds `RiskGuard`, `SessionGate` and
+  `NewsGate`; it consumes `flatten_requested` and records the stopped event.
+- MT5 `copy_rates_range` and `Mt5MarketDataProvider` feed admin re-sync and the worker paper runtime;
+  configuration is in `.env.example` under `MT5_DATA_*`.
 
-These are P13 live-acceptance requirements. Tagging `v1.0.0` **with live enabled** would claim a
-capability that is not wired. Two safe paths:
+Evidence: [Q24/Q25 closure](q24-q25.md), `tests/integration/test_instance_config.py`,
+`tests/integration/test_paper_runtime.py`, `tests/unit/brokers/test_mt5_mapping.py` and
+`apps/web/e2e/config.spec.ts`.
 
-- **A (recommended for a live-enabled 1.0.0)**: implement Q24/Q25 now, re-run this qualification,
-  then stage and tag.
-- **B (release-now option)**: ship 1.0.0 with live disabled by default, document live as P13, tag
-  after the staging soak, and close Q24/Q25 before enabling the live flag.
+## Remaining gates before the tag
 
-No tag or deployment has happened. The owner must choose before T-011-11/T-011-12.
+1. T-011-11 staging soak with a real MT5 data terminal (login, rates, re-sync, paper ticks) and the
+   manual screen-reader/Telegram-webview checklist.
+2. Re-measure API p95 on the isolated 2-vCPU staging profile; the 5-concurrency local result is
+   250 ms but 10/20-concurrency remains a local ceiling.
+3. T-011-12 changelog/version/tag after the staging report is green and the owner approves.
+
+Live order execution is still P13 by design; the release can be tagged after the staging soak, and
+production enablement remains a separate owner-approved action. No tag or deployment has happened.

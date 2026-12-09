@@ -33,7 +33,7 @@ full-page captures at its viewport position; this is a screenshot artifact, not 
 | Purposeful motion, at most 350 ms | pass | 120/200/300 ms tokens; reduced-motion collapses to 0.01 ms |
 | No placeholder or fake copy | pass | no Lorem/TODO; only MT5/v1 product identifiers remain literal |
 | Consistent icon stroke and size | pass | Lucide icons, 14–20 px, decorative icons `aria-hidden` |
-| Human, short, localized copy | pass | 1,196 keys in both locales, no empty values or placeholder mismatch |
+| Human, short, localized copy | pass | 1,210 keys in both locales, no empty values or placeholder mismatch |
 | RTL layout verified | pass | eight final RTL/LTR captures plus fa flow screenshots |
 | Premium reference feel | pass | deep neutral layers, electric-blue accent, no purple gradients or emoji icons |
 | No fake production data | pass | screenshots use intercepted fixtures; real screens show empty/loading states |
@@ -88,5 +88,5 @@ npm --prefix apps/web run e2e -- e2e/design-review.spec.ts
 npm --prefix apps/web run e2e
 ```
 
-Latest full run: 43 E2E scenarios and 138 frontend unit tests passed; lint, format, typecheck and
+Latest full run: 44 E2E scenarios and 138 frontend unit tests passed; lint, format, typecheck and
 build are clean.

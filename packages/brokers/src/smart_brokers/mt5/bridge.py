@@ -89,6 +89,7 @@ class BridgeServer:
             "account_info": self._account_info,
             "positions_get": self._positions_get,
             "history_deals_get": self._history_deals_get,
+            "copy_rates_range": self._copy_rates_range,
             "symbol_info": self._symbol_info,
             "symbol_info_tick": self._symbol_info_tick,
             "symbol_select": self._symbol_select,
@@ -126,6 +127,16 @@ class BridgeServer:
         start = datetime.fromisoformat(str(params["start"]))
         end = datetime.fromisoformat(str(params["end"]))
         return self._mt5.history_deals_get(start, end)
+
+    def _copy_rates_range(self, params: dict[str, Any]) -> Any:
+        start = datetime.fromisoformat(str(params["start"]))
+        end = datetime.fromisoformat(str(params["end"]))
+        return self._mt5.copy_rates_range(
+            str(params["symbol"]),
+            int(params["timeframe"]),
+            start,
+            end,
+        )
 
     def _symbol_info(self, params: dict[str, Any]) -> Any:
         return self._mt5.symbol_info(str(params["symbol"]))

@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
-from typing import cast
+from typing import Any, cast
 
 from smart_news.normalize import Impact, NewsEvent
 
@@ -43,6 +43,34 @@ class NewsSettings:
         if self.currencies:
             return frozenset(self.currencies)
         return currencies_for_symbols(self.symbols)
+
+    def to_dict(self) -> dict[str, object]:
+        return {
+            "enabled": self.enabled,
+            "impacts": sorted(self.impacts),
+            "minutes_before": self.minutes_before,
+            "minutes_after": self.minutes_after,
+            "protect_open_positions": self.protect_open_positions,
+            "currencies": list(self.currencies),
+            "symbols": list(self.symbols),
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> NewsSettings:
+        raw_impacts = data.get("impacts") or ["high"]
+        return cls(
+            enabled=bool(data.get("enabled", True)),
+            impacts=frozenset(
+                cast(Impact, str(value)) for value in cast(list[object], raw_impacts)
+            ),
+            minutes_before=int(data.get("minutes_before", 30)),
+            minutes_after=int(data.get("minutes_after", 30)),
+            protect_open_positions=bool(data.get("protect_open_positions", False)),
+            currencies=tuple(
+                str(value) for value in cast(list[object], data.get("currencies") or [])
+            ),
+            symbols=tuple(str(value) for value in cast(list[object], data.get("symbols") or [])),
+        )
 
 
 @dataclass(frozen=True, slots=True)

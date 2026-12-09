@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T20:38:20.606079+00:00",
+  "generated_at": "2026-12-09T05:33:26.731219+00:00",
   "base_url": "http://127.0.0.1:8099",
   "http": {
     "requests": 200,
@@ -9,14 +9,14 @@
     },
     "errors": 0,
     "error_rate": 0.0,
-    "p50_ms": 113.76,
-    "p95_ms": 232.68,
-    "p99_ms": 448.12,
-    "mean_ms": 132.62
+    "p50_ms": 124.4,
+    "p95_ms": 250.15,
+    "p99_ms": 466.99,
+    "mean_ms": 139.54
   },
   "websocket": {
     "connections": 5,
-    "first_snapshot_p95_ms": 60.01,
-    "ping_p95_ms": 0.98
+    "first_snapshot_p95_ms": 76.63,
+    "ping_p95_ms": 1.16
   }
 }

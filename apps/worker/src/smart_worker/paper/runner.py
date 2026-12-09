@@ -207,6 +207,34 @@ class PaperRunner:
             self._order_cursor = len(result.orders)
             self._event_cursor = len(result.events)
 
+    @property
+    def last_bar_open(self) -> datetime | None:
+        return self._last_bar_open
+
+    def step(self, candle: Candle) -> PaperRunResult:
+        if candle.symbol != self.symbol:
+            raise ValueError("candle symbol does not match the runner")
+        if candle.timeframe.value != self.timeframe.value:
+            raise ValueError("candle timeframe does not match the runner")
+        if self._last_bar_open is not None and candle.open_time <= self._last_bar_open:
+            raise PaperRunError("bar was already processed")
+        self._source.value = candle.close_time
+        snapshot = self._engine.step(candle)
+        self._bars.append(candle)
+        self._last_bar_open = candle.open_time
+        result = self._engine.result()
+        orders = result.orders[self._order_cursor :]
+        events = result.events[self._event_cursor :]
+        self._order_cursor = len(result.orders)
+        self._event_cursor = len(result.events)
+        return PaperRunResult(
+            bars=(candle,),
+            snapshots=(snapshot,),
+            events=tuple(events),
+            orders=tuple(orders),
+            final=snapshot,
+        )
+
     async def run(
         self,
         quotes: AsyncIterator[Quote],

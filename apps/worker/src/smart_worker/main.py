@@ -6,6 +6,7 @@ import asyncio
 import os
 import threading
 from contextlib import suppress
+from datetime import timedelta
 from typing import Any, ClassVar, cast
 from uuid import UUID
 
@@ -13,7 +14,11 @@ from arq import cron
 from arq.connections import RedisSettings
 from arq.typing import WorkerCoroutine
 from redis.asyncio import Redis
+from smart_brokers.mt5.client import Mt5Credentials, load_mt5_client
+from smart_brokers.mt5.gateway import Mt5MonitorGateway
+from smart_brokers.mt5.marketdata import Mt5MarketDataProvider
 from smart_core.config import Settings, get_settings
+from smart_marketdata.symbols import SymbolRegistry
 
 from smart_worker.health import worker_health_task
 from smart_worker.jobs.backtest import BacktestJob
@@ -22,6 +27,7 @@ from smart_worker.jobs.repository import (
     DatabaseBacktestRepository,
     RedisProgressPublisher,
 )
+from smart_worker.paper.runtime import PaperRuntime
 
 REDIS_URL = os.environ.get("REDIS_URL", "redis://localhost:6379/0")
 
@@ -69,6 +75,32 @@ async def _watch_cancel(
         await asyncio.sleep(0.5)
 
 
+async def paper_tick_task(context: dict[str, Any]) -> dict[str, int]:
+    runtime: PaperRuntime | None = context.get("paper_runtime")
+    if runtime is None:
+        return {"processed": 0}
+    processed = await runtime.run_due()
+    return {"processed": processed}
+
+
+def _paper_provider(settings: Settings) -> Mt5MarketDataProvider | None:
+    if not settings.mt5_data_configured:
+        return None
+    gateway = Mt5MonitorGateway(
+        load_mt5_client(),
+        Mt5Credentials(
+            login=settings.mt5_data_login,
+            password=settings.mt5_data_password.get_secret_value(),
+            server=settings.mt5_data_server,
+            terminal_path=settings.mt5_data_terminal_path,
+        ),
+        symbols=SymbolRegistry.from_yaml(settings.brokers_config_path),
+        broker_id=settings.mt5_data_broker,
+        server_utc_offset=timedelta(hours=settings.mt5_server_utc_offset_hours),
+    )
+    return Mt5MarketDataProvider(gateway, poll_seconds=settings.mt5_data_poll_seconds)
+
+
 async def startup(context: dict[str, Any]) -> None:
     settings = get_settings()
     publisher = RedisProgressPublisher(settings.redis_url)
@@ -79,9 +111,30 @@ async def startup(context: dict[str, Any]) -> None:
         publisher=publisher,
     )
     context["redis"] = Redis.from_url(settings.redis_url, decode_responses=True)
+    provider = _paper_provider(settings)
+    if provider is not None:
+        try:
+            await provider.connect()
+        except Exception:
+            provider = None
+    if provider is not None:
+        context["paper_provider"] = provider
+        context["paper_runtime"] = PaperRuntime(
+            database_url=settings.database_url,
+            strategies_root=settings.strategies_dir,
+            provider=provider,
+            owner=f"worker-{os.getpid()}",
+        )
 
 
 async def shutdown(context: dict[str, Any]) -> None:
+    runtime: PaperRuntime | None = context.get("paper_runtime")
+    if runtime is not None:
+        runtime.close()
+    provider: Mt5MarketDataProvider | None = context.get("paper_provider")
+    if provider is not None:
+        with suppress(Exception):
+            await provider.disconnect()
     repository: DatabaseBacktestRepository | None = context.get("repository")
     if repository is not None:
         repository.close()
@@ -93,7 +146,8 @@ async def shutdown(context: dict[str, Any]) -> None:
 class WorkerSettings:
     functions: ClassVar[list[Any]] = [backtest_task]
     cron_jobs: ClassVar[list[Any]] = [
-        cron(cast(WorkerCoroutine, worker_health_task), second={0, 30}, run_at_startup=True)
+        cron(cast(WorkerCoroutine, worker_health_task), second={0, 30}, run_at_startup=True),
+        cron(cast(WorkerCoroutine, paper_tick_task), second={0, 10, 20, 30, 40, 50}),
     ]
     redis_settings = RedisSettings.from_dsn(REDIS_URL)
     on_startup = startup

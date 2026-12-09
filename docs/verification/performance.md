@@ -10,7 +10,7 @@ single-host profile, not the target VPS.
 
 | Concurrency | Requests | Errors | p50 | p95 | p99 |
 |-------------|----------|--------|-----|-----|-----|
-| 5 | 200 | 0 (0%) | 114 ms | **233 ms** | 448 ms |
+| 5 | 200 | 0 (0%) | 124 ms | **250 ms** | 467 ms |
 | 20 | 800 | 0 (0%) | 593 ms | **3140 ms** | 5642 ms |
 
 A 10-concurrency run was also measured at p95 1,176 ms with 2 client timeouts; it is retained in
@@ -28,7 +28,7 @@ Raw reports: `performance-5.json`, `performance-20.json`, `performance-10.json`.
 
 - **NFR-002 target**: API p95 < 300 ms (non-job endpoints), WS updates < 1 s.
 - WebSocket is comfortably inside the 1 s budget (first snapshot < 80 ms, ping < 2 ms).
-- HTTP p95 **passes at 5 concurrent (233 ms)** and exceeds the budget at 10/20 concurrent on this
+- HTTP p95 **passes at 5 concurrent (250 ms)** and exceeds the budget at 10/20 concurrent on this
   single-host profile.
 - Documented limiting factors: a single uvicorn worker; the load generator, API and Docker database
   share 4 logical CPUs; SQLAlchemy's default pool of 5; the maintenance gate and rate limiter add a

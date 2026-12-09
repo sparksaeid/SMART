@@ -74,6 +74,14 @@ class Settings(BaseSettings):
     news_sync_minutes: int = Field(30, ge=5)
     news_provider_url: str = ""
 
+    mt5_data_login: int = 0
+    mt5_data_password: SecretStr = SecretStr("")
+    mt5_data_server: str = ""
+    mt5_data_terminal_path: str = ""
+    mt5_data_broker: str = "aron"
+    mt5_data_poll_seconds: float = Field(2.0, gt=0, le=60)
+    mt5_server_utc_offset_hours: float = Field(0.0, ge=-12, le=14)
+
     sentry_dsn: str = ""
     metrics_enabled: bool = True
     caddy_domain: str = "app.example.com"
@@ -97,6 +105,14 @@ class Settings(BaseSettings):
             if separator and key_id.strip() and secret:
                 keys[key_id.strip()] = secret
         return keys
+
+    @property
+    def mt5_data_configured(self) -> bool:
+        return bool(
+            self.mt5_data_login
+            and self.mt5_data_password.get_secret_value()
+            and self.mt5_data_server.strip()
+        )
 
     @property
     def cors_origin_list(self) -> tuple[str, ...]:

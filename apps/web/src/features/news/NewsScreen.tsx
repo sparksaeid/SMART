@@ -12,17 +12,19 @@ import { Segmented } from "../../design/primitives/Segmented";
 import { Switch } from "../../design/primitives/Switch";
 import { formatDateTime } from "../../lib/format";
 import type { Language } from "../strategies/types";
+import { NewsFilterCard } from "./NewsFilterCard";
 import type { Impact, NewsClient, NewsEvent, NewsHealth } from "./types";
 
 interface NewsScreenProps {
   client: NewsClient;
   token: string;
   initialNow?: Date;
+  showFilter?: boolean;
 }
 
 type Status = "loading" | "ready" | "error";
 
-export function NewsScreen({ client, token, initialNow }: NewsScreenProps) {
+export function NewsScreen({ client, token, initialNow, showFilter = true }: NewsScreenProps) {
   const { t, i18n } = useTranslation();
   const language: Language = i18n.resolvedLanguage === "fa" ? "fa" : "en";
   const [status, setStatus] = useState<Status>("loading");
@@ -109,6 +111,8 @@ export function NewsScreen({ client, token, initialNow }: NewsScreenProps) {
         <h1 className="text-title text-ink-1">{t("news.title")}</h1>
         <p className="text-body text-ink-2">{t("news.subtitle")}</p>
       </header>
+
+      {showFilter && <NewsFilterCard token={token} />}
 
       {health && health.status !== "healthy" && (
         <Banner

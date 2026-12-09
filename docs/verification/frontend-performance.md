@@ -8,7 +8,7 @@
 
 | Asset | Size | Gzip |
 |-------|------|------|
-| Initial `index-*.js` | 523.13 KB | **169.23 KB** |
+| Initial `index-*.js` | 524.45 KB | **169.58 KB** |
 | Initial CSS | 25.58 KB | 6.71 KB |
 
 - Initial JS is **169 KB gzip**, under the 250 KB budget. Route-level `React.lazy` split the
@@ -25,7 +25,7 @@ Profile: 390x844, 9 Mbps down / 1.5 Mbps up / 150 ms RTT, five cold runs against
 
 | Runs (ms) | Median | Budget |
 |-----------|--------|--------|
-| 636, 688, 688, 716, 724 | **688 ms** | < 1500 ms |
+| 660, 660, 696, 700, 716 | **696 ms** | < 1500 ms |
 
 Raw report: `docs/verification/frontend-fcr.json`.
 

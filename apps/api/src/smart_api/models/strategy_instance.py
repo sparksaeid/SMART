@@ -93,6 +93,24 @@ class StrategyInstance(UUIDPrimaryKeyMixin, TenantScopedMixin, TimestampMixin, B
         nullable=False,
     )
     paper_run_since: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    risk_profile: Mapped[dict[str, Any]] = mapped_column(
+        JSONB,
+        default=dict,
+        server_default=text("'{}'::jsonb"),
+        nullable=False,
+    )
+    session_config: Mapped[dict[str, Any]] = mapped_column(
+        JSONB,
+        default=dict,
+        server_default=text("'{}'::jsonb"),
+        nullable=False,
+    )
+    news_config: Mapped[dict[str, Any]] = mapped_column(
+        JSONB,
+        default=dict,
+        server_default=text("'{}'::jsonb"),
+        nullable=False,
+    )
     live_checklist_version: Mapped[str | None] = mapped_column(String(16))
     live_checklist_accepted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     risk_paused_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
