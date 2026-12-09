@@ -29,6 +29,11 @@ def jsonable(value: Any) -> Any:
     as_dict = getattr(value, "_asdict", None)
     if callable(as_dict):
         return {key: jsonable(item) for key, item in as_dict().items()}
+    names = getattr(getattr(value, "dtype", None), "names", None)
+    if names:
+        if getattr(value, "shape", None) == ():
+            return {name: jsonable(value[name]) for name in names}
+        return [{name: jsonable(row[name]) for name in names} for row in value]
     as_list = getattr(value, "tolist", None)
     if callable(as_list):
         return jsonable(as_list())

@@ -8,7 +8,8 @@ import socket
 import threading
 from collections import namedtuple
 from datetime import UTC, datetime, timedelta
-from typing import Any
+from types import SimpleNamespace
+from typing import Any, cast
 
 import pytest
 from smart_brokers.errors import (
@@ -297,7 +298,27 @@ def test_jsonable_serializes_numpy_like_arrays() -> None:
         def tolist(self) -> list[tuple[int, float]]:
             return [(1, 1.5), (2, 2.5)]
 
+    class Record:
+        def __init__(self, time: int, close: float) -> None:
+            self.time = time
+            self.close = close
+
+        def __getitem__(self, name: str) -> int | float:
+            return cast("int | float", getattr(self, name))
+
+    class Structured:
+        dtype = SimpleNamespace(names=("time", "close"))
+        shape = (2,)
+
+        def __iter__(self) -> Any:
+            yield Record(1, 1.5)
+            yield Record(2, 2.5)
+
     assert jsonable(Array()) == [[1, 1.5], [2, 2.5]]
+    assert jsonable(Structured()) == [
+        {"time": 1, "close": 1.5},
+        {"time": 2, "close": 2.5},
+    ]
 
 
 def test_shared_server_keeps_the_terminal_after_a_client_shutdown() -> None:
