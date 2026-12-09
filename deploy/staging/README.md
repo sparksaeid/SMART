@@ -11,6 +11,8 @@ volume and no shared containers.
 4. Smoke `http://127.0.0.1:8081/healthz`, `/readyz`, `http://127.0.0.1:8082/` and the admin flows
    over an SSH tunnel.
 5. The bot profile is optional: `docker compose ... --profile bot up -d`.
+6. Enable `smart-soak-snapshot.timer` to append health/paper samples to `/home/smart/staging/soak.log`
+   every 15 minutes during a soak.
 
 The MT5 data terminal is required for paper and admin re-sync. Set `MT5_DATA_LOGIN`,
 `MT5_DATA_PASSWORD`, `MT5_DATA_SERVER`, `MT5_DATA_TERMINAL_PATH`, `MT5_BRIDGE_HOST=10.200.0.2`,
