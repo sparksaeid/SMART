@@ -250,6 +250,28 @@ def test_candles_map_from_mt5_rates() -> None:
     asyncio.run(scenario())
 
 
+def test_request_bounds_are_converted_to_server_time() -> None:
+    client = FakeClient()
+    adapter = Mt5MonitorGateway(
+        client,
+        credentials(),
+        symbols=registry(),
+        clock=lambda: START,
+        server_utc_offset=timedelta(hours=2),
+    )
+
+    async def scenario() -> None:
+        await adapter.connect()
+        await adapter.get_candles("EURUSD", Timeframe.M1, START, START + timedelta(minutes=1))
+        await adapter.get_history(START, START + timedelta(hours=1))
+
+    asyncio.run(scenario())
+    assert client.rates_args is not None
+    assert client.rates_args[2] == START + timedelta(hours=2)
+    assert client.rates_args[3] == START + timedelta(hours=2, minutes=1)
+    assert client.history_args == (START + timedelta(hours=2), START + timedelta(hours=3))
+
+
 def test_recorded_account_position_and_deal_mapping() -> None:
     account = map_account(account_info(), as_of=START)
     assert account.login == 12345678

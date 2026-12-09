@@ -177,7 +177,9 @@ class Mt5MonitorGateway:
             raise InvalidRequest("history bounds must be timezone-aware")
         if end < start:
             raise InvalidRequest("history end is before start")
-        items = await self._call(self._client.history_deals_get, start, end)
+        server_start = start + self._server_utc_offset
+        server_end = end + self._server_utc_offset
+        items = await self._call(self._client.history_deals_get, server_start, server_end)
         if items is None:
             raise self._unavailable()
         return [
@@ -205,12 +207,14 @@ class Mt5MonitorGateway:
         canonical = symbol.strip().upper()
         broker_symbol = self._broker_symbol(canonical)
         await self._call(self._client.symbol_select, broker_symbol, True)
+        server_start = start + self._server_utc_offset
+        server_end = end + self._server_utc_offset
         items = await self._call(
             self._client.copy_rates_range,
             broker_symbol,
             _MT5_TIMEFRAMES[timeframe],
-            start,
-            end,
+            server_start,
+            server_end,
         )
         if items is None:
             raise self._unavailable()
