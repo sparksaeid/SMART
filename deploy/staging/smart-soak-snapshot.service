@@ -1,0 +1,7 @@
+[Unit]
+Description=Smart staging soak snapshot
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/home/smart/staging/soak-snapshot.sh
