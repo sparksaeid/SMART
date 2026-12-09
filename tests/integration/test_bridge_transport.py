@@ -18,7 +18,7 @@ from smart_brokers.errors import (
     Disconnected,
     UnknownSymbol,
 )
-from smart_brokers.mt5.bridge import BridgeServer, serve
+from smart_brokers.mt5.bridge import BridgeServer, jsonable, serve
 from smart_worker.terminals.bridge import BridgeMt5Client, SocketBridgeChannel
 
 START = datetime(2026, 12, 7, 8, 34, tzinfo=UTC)
@@ -290,6 +290,14 @@ def test_bridge_client_rejects_a_mismatched_response_id() -> None:
 
     with pytest.raises(BrokerError, match="id mismatch"):
         BridgeMt5Client(WrongIdChannel()).account_info()
+
+
+def test_jsonable_serializes_numpy_like_arrays() -> None:
+    class Array:
+        def tolist(self) -> list[tuple[int, float]]:
+            return [(1, 1.5), (2, 2.5)]
+
+    assert jsonable(Array()) == [[1, 1.5], [2, 2.5]]
 
 
 def test_shared_server_keeps_the_terminal_after_a_client_shutdown() -> None:

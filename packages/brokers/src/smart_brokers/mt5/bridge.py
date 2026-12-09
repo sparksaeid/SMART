@@ -29,6 +29,9 @@ def jsonable(value: Any) -> Any:
     as_dict = getattr(value, "_asdict", None)
     if callable(as_dict):
         return {key: jsonable(item) for key, item in as_dict().items()}
+    as_list = getattr(value, "tolist", None)
+    if callable(as_list):
+        return jsonable(as_list())
     if isinstance(value, (list, tuple)):
         return [jsonable(item) for item in value]
     if hasattr(value, "__dict__"):
