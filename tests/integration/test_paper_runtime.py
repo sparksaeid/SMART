@@ -213,10 +213,18 @@ def test_runtime_persists_checkpoint_equity_and_flattens() -> None:
             runtime.close()
 
         with engine.connect() as connection:
-            status = connection.execute(
-                text("SELECT paper_status FROM strategy_instances WHERE id = :id"),
-                {"id": instance_id},
-            ).scalar_one()
+            row = (
+                connection.execute(
+                    text(
+                        "SELECT paper_status, "
+                        "paper_state->'emergency_stop'->>'flatten_requested' AS requested "
+                        "FROM strategy_instances WHERE id = :id"
+                    ),
+                    {"id": instance_id},
+                )
+                .mappings()
+                .one()
+            )
             trade = (
                 connection.execute(
                     text(
@@ -228,7 +236,8 @@ def test_runtime_persists_checkpoint_equity_and_flattens() -> None:
                 .mappings()
                 .one()
             )
-        assert status == "stopped"
+        assert row["paper_status"] == "stopped"
+        assert row["requested"] == "false"
         assert trade["close_time"] is not None
         assert Decimal(str(trade["close_price"])) == Decimal("1.1005")
     finally:
