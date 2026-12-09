@@ -41,6 +41,8 @@ services:
         condition: service_healthy
     ports:
       - "8081:8000"
+    volumes:
+      - smart-staging-data:/app/data
     command:
       ["uvicorn", "--factory", "smart_api.main:create_app", "--host", "0.0.0.0", "--port", "8000"]
     healthcheck:
@@ -65,6 +67,8 @@ services:
       redis:
         condition: service_healthy
     command: ["arq", "smart_worker.main.WorkerSettings"]
+    volumes:
+      - smart-staging-data:/app/data
     restart: unless-stopped
 
   web:
@@ -99,3 +103,4 @@ services:
 
 volumes:
   smart-staging-db:
+  smart-staging-data:

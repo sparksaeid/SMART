@@ -16,6 +16,8 @@ test -f "$COMPOSE" || {
   exit 1
 }
 
+ln -sfn "$ENV_FILE" "$APP/deploy/staging.env"
+
 cd "$APP"
 docker compose --env-file "$ENV_FILE" -f "$COMPOSE" build
 docker compose --env-file "$ENV_FILE" -f "$COMPOSE" run --rm api alembic upgrade head
