@@ -6,6 +6,7 @@ import io
 import json
 import socket
 import threading
+import time
 from collections import namedtuple
 from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace
@@ -19,7 +20,7 @@ from smart_brokers.errors import (
     Disconnected,
     UnknownSymbol,
 )
-from smart_brokers.mt5.bridge import BridgeServer, jsonable, serve
+from smart_brokers.mt5.bridge import BridgeServer, jsonable, serve, serve_socket
 from smart_worker.terminals.bridge import BridgeMt5Client, SocketBridgeChannel
 
 START = datetime(2026, 12, 7, 8, 34, tzinfo=UTC)
@@ -363,6 +364,46 @@ def test_socket_channel_reconnects_after_a_disconnect() -> None:
     thread.join(timeout=2)
 
     assert response["result"] == 2
+
+
+def test_socket_server_serves_two_clients_concurrently() -> None:
+    probe = socket.create_server(("127.0.0.1", 0))
+    port = int(probe.getsockname()[1])
+    probe.close()
+    threading.Thread(
+        target=serve_socket,
+        args=("127.0.0.1", port, FakeMt5()),
+        daemon=True,
+    ).start()
+
+    first = None
+    for _ in range(50):
+        try:
+            first = SocketBridgeChannel.connect("127.0.0.1", port, timeout=1.0)
+            break
+        except OSError:
+            time.sleep(0.05)
+    assert first is not None
+
+    second = SocketBridgeChannel.connect("127.0.0.1", port, timeout=1.0)
+    first_client = BridgeMt5Client(first)
+    second_client = BridgeMt5Client(second)
+    assert first_client.initialize(
+        path="/opt/smart/prefix",
+        login=12345678,
+        password="private-password",
+        server="AronMarkets-Demo",
+        timeout=30_000,
+        portable=True,
+    )
+    second_account = second_client.account_info()
+    first_account = first_client.account_info()
+    assert second_account is not None
+    assert first_account is not None
+    assert second_account.login == 12345678
+    assert first_account.login == 12345678
+    first.close()
+    second.close()
 
 
 def test_socket_channel_round_trip() -> None:
