@@ -80,6 +80,7 @@ class Settings(BaseSettings):
     mt5_data_terminal_path: str = ""
     mt5_data_broker: str = "aron"
     mt5_data_poll_seconds: float = Field(2.0, gt=0, le=60)
+    mt5_data_timeout_ms: int = Field(60_000, ge=1_000, le=300_000)
     mt5_server_utc_offset_hours: float = Field(0.0, ge=-12, le=14)
     mt5_bridge_host: str = ""
     mt5_bridge_port: int = 0

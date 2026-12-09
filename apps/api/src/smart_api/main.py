@@ -90,14 +90,6 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     if getattr(app.state, "backtest_queue", None) is None:
         app.state.backtest_queue = LazyArqQueue(settings.redis_url)
     provider = getattr(app.state, "data_provider", None)
-    connect = getattr(provider, "connect", None)
-    if connect is not None:
-        try:
-            await connect()
-            app.state.mt5_data_ready = True
-        except Exception as exc:
-            app.state.mt5_data_ready = False
-            logger.warning("market_data_connect_failed", error=str(exc))
     try:
         yield
     finally:
@@ -202,7 +194,11 @@ def create_app(
     app.state.data_provider = (
         data_provider or build_mt5_data_provider(resolved) or UnavailableMarketDataProvider()
     )
-    app.state.mt5_data_ready = data_provider is not None or not resolved.mt5_data_configured
+    app.state.mt5_data_ready = (
+        data_provider is not None
+        or not resolved.mt5_data_configured
+        or resolved.mt5_bridge_configured
+    )
     app.state.news_provider = news_provider or ForexFactoryFeed.from_url()
     app.add_exception_handler(AppError, _app_error_handler)
     app.add_exception_handler(RequestValidationError, _validation_error_handler)

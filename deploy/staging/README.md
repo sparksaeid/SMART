@@ -13,4 +13,6 @@ volume and no shared containers.
 5. The bot profile is optional: `docker compose ... --profile bot up -d`.
 
 The MT5 data terminal is required for paper and admin re-sync. Set `MT5_DATA_LOGIN`,
-`MT5_DATA_PASSWORD`, `MT5_DATA_SERVER` and the terminal path on the host; never commit them.
+`MT5_DATA_PASSWORD`, `MT5_DATA_SERVER`, `MT5_DATA_TERMINAL_PATH`, `MT5_BRIDGE_HOST=10.200.0.2`,
+`MT5_BRIDGE_PORT=22347`, `MT5_SERVER_UTC_OFFSET_HOURS` and `MT5_DATA_TIMEOUT_MS` on the host;
+never commit them. Install the isolated terminal described in `deploy/staging/mt5/README.md`.

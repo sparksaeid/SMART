@@ -8,7 +8,8 @@ import socket
 import threading
 from collections import namedtuple
 from datetime import UTC, datetime, timedelta
-from typing import Any
+from types import SimpleNamespace
+from typing import Any, cast
 
 import pytest
 from smart_brokers.errors import (
@@ -18,7 +19,7 @@ from smart_brokers.errors import (
     Disconnected,
     UnknownSymbol,
 )
-from smart_brokers.mt5.bridge import BridgeServer, serve
+from smart_brokers.mt5.bridge import BridgeServer, jsonable, serve
 from smart_worker.terminals.bridge import BridgeMt5Client, SocketBridgeChannel
 
 START = datetime(2026, 12, 7, 8, 34, tzinfo=UTC)
@@ -290,6 +291,78 @@ def test_bridge_client_rejects_a_mismatched_response_id() -> None:
 
     with pytest.raises(BrokerError, match="id mismatch"):
         BridgeMt5Client(WrongIdChannel()).account_info()
+
+
+def test_jsonable_serializes_numpy_like_arrays() -> None:
+    class Array:
+        def tolist(self) -> list[tuple[int, float]]:
+            return [(1, 1.5), (2, 2.5)]
+
+    class Record:
+        def __init__(self, time: int, close: float) -> None:
+            self.time = time
+            self.close = close
+
+        def __getitem__(self, name: str) -> int | float:
+            return cast("int | float", getattr(self, name))
+
+    class Structured:
+        dtype = SimpleNamespace(names=("time", "close"))
+        shape = (2,)
+
+        def __iter__(self) -> Any:
+            yield Record(1, 1.5)
+            yield Record(2, 2.5)
+
+    assert jsonable(Array()) == [[1, 1.5], [2, 2.5]]
+    assert jsonable(Structured()) == [
+        {"time": 1, "close": 1.5},
+        {"time": 2, "close": 2.5},
+    ]
+
+
+def test_shared_server_keeps_the_terminal_after_a_client_shutdown() -> None:
+    mt5 = FakeMt5()
+    server = BridgeServer(mt5, shared=True)
+
+    assert server.handle(init_request(1, "private-password"))["result"] is True
+    stopped = server.handle({"id": 2, "method": "shutdown", "params": {}})
+    assert stopped == {"id": 2, "ok": True, "result": None}
+    assert mt5.shutdown_called is False
+    assert server.stopped is False
+
+    account = server.handle({"id": 3, "method": "account_info", "params": {}})
+    assert account["result"]["login"] == 12345678
+
+
+def test_socket_channel_reconnects_after_a_disconnect() -> None:
+    listener = socket.create_server(("127.0.0.1", 0))
+    host, port = listener.getsockname()
+
+    def accept() -> None:
+        first, _ = listener.accept()
+        first.close()
+        second, _ = listener.accept()
+        with second:
+            reader = second.makefile("r", encoding="utf-8")
+            writer = second.makefile("w", encoding="utf-8")
+            request = json.loads(reader.readline())
+            writer.write(
+                json.dumps({"id": request["id"], "ok": True, "result": request["id"]}) + "\n"
+            )
+            writer.flush()
+
+    thread = threading.Thread(target=accept, daemon=True)
+    thread.start()
+    channel = SocketBridgeChannel.lazy(host, port, timeout=2.0)
+    with pytest.raises(Disconnected):
+        channel.request({"id": 1, "method": "account_info", "params": {}})
+    response = channel.request({"id": 2, "method": "account_info", "params": {}})
+    channel.close()
+    listener.close()
+    thread.join(timeout=2)
+
+    assert response["result"] == 2
 
 
 def test_socket_channel_round_trip() -> None:
