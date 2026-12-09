@@ -1,0 +1,25 @@
+{
+	admin off
+}
+
+:80 {
+	encode zstd gzip
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+	}
+
+	handle /api/* {
+		reverse_proxy {$SMART_API_UPSTREAM:api:8000}
+	}
+	handle /healthz {
+		reverse_proxy {$SMART_API_UPSTREAM:api:8000}
+	}
+	handle /readyz {
+		reverse_proxy {$SMART_API_UPSTREAM:api:8000}
+	}
+	handle {
+		try_files {path} /index.html
+		file_server
+	}
+}

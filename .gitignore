@@ -10,6 +10,8 @@ desktop.ini
 .env
 .env.*
 !.env.example
+deploy/staging.env
+deploy/.env
 *.pem
 *.key
 !**/*.pub

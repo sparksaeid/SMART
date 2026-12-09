@@ -2,7 +2,8 @@
 
 Production Compose, Caddy and scripts live here from P11/P12. Nothing here is deployed yet.
 
-See `docs/runbooks/deploy.md` for the release-day procedure.
+See `docs/runbooks/deploy.md` for the release-day procedure and `deploy/staging/README.md` for the
+isolated staging stack.
 
 Hard rules:
 
