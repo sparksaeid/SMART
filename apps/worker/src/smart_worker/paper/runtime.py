@@ -174,6 +174,7 @@ class PaperRuntime:
             )
         state["emergency_stop"] = {
             **(state.get("emergency_stop") or {}),
+            "flatten_requested": False,
             "flattened_at": now.isoformat(),
             "closed": closed,
         }
