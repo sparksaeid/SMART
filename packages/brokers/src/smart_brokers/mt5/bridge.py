@@ -179,6 +179,8 @@ def serve_socket(host: str, port: int, mt5: Any) -> None:
                 writer = connection.makefile("w", encoding="utf-8", newline="\n")
                 try:
                     serve(reader, writer, server)
+                except (ConnectionError, OSError):
+                    pass
                 finally:
                     reader.close()
                     writer.close()
