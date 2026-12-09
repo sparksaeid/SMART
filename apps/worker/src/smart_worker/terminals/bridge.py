@@ -8,7 +8,7 @@ import threading
 from contextlib import suppress
 from datetime import datetime
 from types import SimpleNamespace
-from typing import Any, Protocol, cast
+from typing import Any, Protocol, TextIO, cast
 
 from smart_brokers.errors import (
     AuthError,
@@ -62,29 +62,78 @@ def _namespace(value: Any) -> Any:
 class SocketBridgeChannel:
     """JSON-lines channel over a TCP socket inside the terminal network namespace."""
 
-    def __init__(self, connection: socket.socket) -> None:
-        self._socket = connection
-        self._reader = connection.makefile("r", encoding="utf-8", newline="\n")
-        self._writer = connection.makefile("w", encoding="utf-8", newline="\n")
+    def __init__(
+        self,
+        connection: socket.socket | None = None,
+        *,
+        host: str = "",
+        port: int = 0,
+        timeout: float = 10.0,
+    ) -> None:
+        self._host = host
+        self._port = port
+        self._timeout = timeout
+        self._socket: socket.socket | None = None
+        self._reader: TextIO | None = None
+        self._writer: TextIO | None = None
         self._lock = threading.Lock()
+        if connection is not None:
+            self._adopt(connection, apply_timeout=False)
 
     @classmethod
     def connect(cls, host: str, port: int, *, timeout: float = 10.0) -> SocketBridgeChannel:
-        connection = socket.create_connection((host, port), timeout=timeout)
-        connection.settimeout(timeout)
-        return cls(connection)
+        channel = cls(host=host, port=port, timeout=timeout)
+        with channel._lock:
+            channel._open()
+        return channel
+
+    @classmethod
+    def lazy(cls, host: str, port: int, *, timeout: float = 10.0) -> SocketBridgeChannel:
+        return cls(host=host, port=port, timeout=timeout)
+
+    def _adopt(self, connection: socket.socket, *, apply_timeout: bool = True) -> None:
+        if apply_timeout:
+            connection.settimeout(self._timeout)
+        self._socket = connection
+        self._reader = connection.makefile("r", encoding="utf-8", newline="\n")
+        self._writer = connection.makefile("w", encoding="utf-8", newline="\n")
+
+    def _open(self) -> None:
+        self._adopt(socket.create_connection((self._host, self._port), timeout=self._timeout))
+
+    def _close_locked(self) -> None:
+        for stream in (self._reader, self._writer):
+            if stream is not None:
+                with suppress(OSError):
+                    stream.close()
+        if self._socket is not None:
+            with suppress(OSError):
+                self._socket.close()
+        self._socket = None
+        self._reader = None
+        self._writer = None
 
     def request(self, payload: dict[str, Any]) -> dict[str, Any]:
         with self._lock:
+            if self._socket is None:
+                try:
+                    self._open()
+                except OSError as exc:
+                    raise Disconnected(f"bridge connection failed: {exc}") from exc
             try:
+                assert self._writer is not None
+                assert self._reader is not None
                 self._writer.write(json.dumps(payload, separators=(",", ":")) + "\n")
                 self._writer.flush()
                 line = self._reader.readline()
             except TimeoutError as exc:
+                self._close_locked()
                 raise BrokerTimeout("bridge request timed out") from exc
             except OSError as exc:
+                self._close_locked()
                 raise Disconnected(f"bridge connection failed: {exc}") from exc
             if not line:
+                self._close_locked()
                 raise Disconnected("bridge closed the connection")
             try:
                 response = json.loads(line)
@@ -95,11 +144,8 @@ class SocketBridgeChannel:
             return response
 
     def close(self) -> None:
-        for stream in (self._reader, self._writer):
-            with suppress(OSError):
-                stream.close()
-        with suppress(OSError):
-            self._socket.close()
+        with self._lock:
+            self._close_locked()
 
 
 class BridgeMt5Client(Mt5Client):

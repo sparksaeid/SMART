@@ -292,6 +292,50 @@ def test_bridge_client_rejects_a_mismatched_response_id() -> None:
         BridgeMt5Client(WrongIdChannel()).account_info()
 
 
+def test_shared_server_keeps_the_terminal_after_a_client_shutdown() -> None:
+    mt5 = FakeMt5()
+    server = BridgeServer(mt5, shared=True)
+
+    assert server.handle(init_request(1, "private-password"))["result"] is True
+    stopped = server.handle({"id": 2, "method": "shutdown", "params": {}})
+    assert stopped == {"id": 2, "ok": True, "result": None}
+    assert mt5.shutdown_called is False
+    assert server.stopped is False
+
+    account = server.handle({"id": 3, "method": "account_info", "params": {}})
+    assert account["result"]["login"] == 12345678
+
+
+def test_socket_channel_reconnects_after_a_disconnect() -> None:
+    listener = socket.create_server(("127.0.0.1", 0))
+    host, port = listener.getsockname()
+
+    def accept() -> None:
+        first, _ = listener.accept()
+        first.close()
+        second, _ = listener.accept()
+        with second:
+            reader = second.makefile("r", encoding="utf-8")
+            writer = second.makefile("w", encoding="utf-8")
+            request = json.loads(reader.readline())
+            writer.write(
+                json.dumps({"id": request["id"], "ok": True, "result": request["id"]}) + "\n"
+            )
+            writer.flush()
+
+    thread = threading.Thread(target=accept, daemon=True)
+    thread.start()
+    channel = SocketBridgeChannel.lazy(host, port, timeout=2.0)
+    with pytest.raises(Disconnected):
+        channel.request({"id": 1, "method": "account_info", "params": {}})
+    response = channel.request({"id": 2, "method": "account_info", "params": {}})
+    channel.close()
+    listener.close()
+    thread.join(timeout=2)
+
+    assert response["result"] == 2
+
+
 def test_socket_channel_round_trip() -> None:
     client_socket, server_socket = socket.socketpair()
     channel = SocketBridgeChannel(client_socket)

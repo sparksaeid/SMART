@@ -19,12 +19,18 @@ class Mt5MarketDataProvider:
             raise ValueError("poll_seconds must be positive")
         self._gateway = gateway
         self._poll_seconds = poll_seconds
+        self._connected = False
 
     async def connect(self) -> None:
-        await self._gateway.connect()
+        if not self._connected:
+            await self._gateway.connect()
+            self._connected = True
 
     async def disconnect(self) -> None:
+        if not self._connected:
+            return
         await self._gateway.disconnect()
+        self._connected = False
 
     async def get_candles(
         self,
@@ -33,13 +39,16 @@ class Mt5MarketDataProvider:
         start: datetime,
         end: datetime,
     ) -> list[Candle]:
+        await self.connect()
         return await self._gateway.get_candles(symbol, timeframe, start, end)
 
     async def get_symbol_spec(self, symbol: str) -> SymbolSpec:
+        await self.connect()
         return await self._gateway.get_symbol_spec(symbol)
 
     def stream_quotes(self, symbols: Sequence[str]) -> AsyncIterator[Quote]:
         async def stream() -> AsyncIterator[Quote]:
+            await self.connect()
             while True:
                 for symbol in symbols:
                     yield await self._gateway.get_quote(symbol)

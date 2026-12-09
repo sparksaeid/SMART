@@ -1,0 +1,16 @@
+[Unit]
+Description=Smart MT5 terminal and Wine bridge (isolated)
+After=network-online.target smart-xvfb.service smart-mt5-netns.service
+Wants=network-online.target
+Requires=smart-xvfb.service smart-mt5-netns.service
+
+[Service]
+Type=simple
+ExecStart=/usr/sbin/ip netns exec smartmt5 /home/smart/mt5/run.sh
+Restart=always
+RestartSec=5
+KillMode=control-group
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

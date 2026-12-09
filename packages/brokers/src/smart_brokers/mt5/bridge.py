@@ -2,16 +2,20 @@
 
 from __future__ import annotations
 
+import faulthandler
 import importlib
 import json
+import logging
 import os
 import socket
 import sys
+import threading
 from collections.abc import Callable
 from datetime import datetime
 from typing import Any, TextIO
 
 PROTOCOL_VERSION = 1
+LOGGER = logging.getLogger("smart.mt5.bridge")
 
 
 class BridgeProtocolError(ValueError):
@@ -49,10 +53,13 @@ def error_payload(exc: Exception, *, secret: str = "") -> dict[str, Any]:
 
 
 class BridgeServer:
-    def __init__(self, mt5: Any) -> None:
+    def __init__(self, mt5: Any, *, shared: bool = False) -> None:
         self._mt5 = mt5
+        self._shared = shared
         self._stopped = False
         self._password = ""
+        self._initialized = False
+        self._lock = threading.Lock()
 
     @property
     def stopped(self) -> bool:
@@ -70,7 +77,8 @@ class BridgeServer:
                 BridgeProtocolError("method and params are required"),
             )
         try:
-            result = self._dispatch(method, params)
+            with self._lock:
+                result = self._dispatch(method, params)
         except Exception as exc:
             return self._failure(request_id, exc)
         return {"id": request_id, "ok": True, "result": jsonable(result)}
@@ -101,8 +109,15 @@ class BridgeServer:
         return handler(params)
 
     def _initialize(self, params: dict[str, Any]) -> bool:
+        if self._initialized:
+            try:
+                if self._mt5.account_info() is not None:
+                    return True
+            except Exception:
+                LOGGER.exception("terminal health check failed")
+            self._initialized = False
         self._password = str(params.get("password", ""))
-        return bool(
+        result = bool(
             self._mt5.initialize(
                 path=params.get("path") or None,
                 login=int(params["login"]),
@@ -112,6 +127,8 @@ class BridgeServer:
                 portable=bool(params.get("portable", True)),
             )
         )
+        self._initialized = result
+        return result
 
     def _last_error(self, _params: dict[str, Any]) -> tuple[int, str]:
         code, message = self._mt5.last_error()
@@ -148,7 +165,11 @@ class BridgeServer:
         return bool(self._mt5.symbol_select(str(params["symbol"]), bool(params["enable"])))
 
     def _shutdown(self, _params: dict[str, Any]) -> None:
+        if self._shared:
+            # A client disconnect must not log out the shared terminal.
+            return None
         self._mt5.shutdown()
+        self._initialized = False
         self._stopped = True
         return None
 
@@ -170,23 +191,44 @@ def serve(reader: TextIO, writer: TextIO, server: BridgeServer) -> None:
 
 
 def serve_socket(host: str, port: int, mt5: Any) -> None:
-    server = BridgeServer(mt5)
+    server = BridgeServer(mt5, shared=True)
     with socket.create_server((host, port)) as listener:
+        LOGGER.info("bridge listening on %s:%s", host, port)
         while not server.stopped:
-            connection, _ = listener.accept()
-            with connection:
-                reader = connection.makefile("r", encoding="utf-8", newline="\n")
-                writer = connection.makefile("w", encoding="utf-8", newline="\n")
-                try:
-                    serve(reader, writer, server)
-                except (ConnectionError, OSError):
-                    pass
-                finally:
-                    reader.close()
-                    writer.close()
+            connection, address = listener.accept()
+            LOGGER.info("bridge client connected from %s", address)
+            thread = threading.Thread(
+                target=_serve_client,
+                args=(connection, server),
+                name=f"bridge-{address[0]}:{address[1]}",
+                daemon=True,
+            )
+            thread.start()
+
+
+def _serve_client(connection: socket.socket, server: BridgeServer) -> None:
+    with connection:
+        reader = connection.makefile("r", encoding="utf-8", newline="\n")
+        writer = connection.makefile("w", encoding="utf-8", newline="\n")
+        try:
+            serve(reader, writer, server)
+        except (ConnectionError, OSError):
+            pass
+        except Exception:
+            LOGGER.exception("bridge client failed")
+        finally:
+            reader.close()
+            writer.close()
+            LOGGER.info("bridge client disconnected")
 
 
 def main() -> int:
+    faulthandler.enable()
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s %(levelname)s %(name)s %(message)s",
+        stream=sys.stderr,
+    )
     port = os.environ.get("SMART_BRIDGE_PORT")
     if not port:
         print("SMART_BRIDGE_PORT is required", file=sys.stderr)

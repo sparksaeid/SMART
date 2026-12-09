@@ -43,17 +43,15 @@ def build_mt5_data_provider(settings: Settings) -> Mt5MarketDataProvider | None:
         return None
     client: Mt5Client
     if settings.mt5_bridge_configured:
-        try:
-            from smart_worker.terminals.bridge import BridgeMt5Client, SocketBridgeChannel
+        from smart_worker.terminals.bridge import BridgeMt5Client, SocketBridgeChannel
 
-            client = BridgeMt5Client(
-                SocketBridgeChannel.connect(
-                    settings.mt5_bridge_host,
-                    settings.mt5_bridge_port,
-                )
+        client = BridgeMt5Client(
+            SocketBridgeChannel.lazy(
+                settings.mt5_bridge_host,
+                settings.mt5_bridge_port,
+                timeout=settings.mt5_data_timeout_ms / 1000 + 5.0,
             )
-        except (OSError, BrokerError):
-            return None
+        )
     else:
         try:
             client = load_mt5_client()
@@ -66,9 +64,11 @@ def build_mt5_data_provider(settings: Settings) -> Mt5MarketDataProvider | None:
             password=settings.mt5_data_password.get_secret_value(),
             server=settings.mt5_data_server,
             terminal_path=settings.mt5_data_terminal_path,
+            timeout_ms=settings.mt5_data_timeout_ms,
         ),
         symbols=SymbolRegistry.from_yaml(settings.brokers_config_path),
         broker_id=settings.mt5_data_broker,
+        timeout=settings.mt5_data_timeout_ms / 1000,
         server_utc_offset=timedelta(hours=settings.mt5_server_utc_offset_hours),
     )
     return Mt5MarketDataProvider(gateway, poll_seconds=settings.mt5_data_poll_seconds)

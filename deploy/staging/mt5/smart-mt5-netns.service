@@ -1,0 +1,13 @@
+[Unit]
+Description=Smart MT5 isolated network namespace
+After=network-online.target
+Wants=network-online.target
+Before=smart-mt5.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/home/smart/mt5/netns-up.sh
+
+[Install]
+WantedBy=multi-user.target
