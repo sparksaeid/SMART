@@ -14,6 +14,7 @@ from arq import cron
 from arq.connections import RedisSettings
 from arq.typing import WorkerCoroutine
 from redis.asyncio import Redis
+from smart_brokers.errors import BrokerError
 from smart_brokers.mt5.client import Mt5Credentials, load_mt5_client
 from smart_brokers.mt5.gateway import Mt5MonitorGateway
 from smart_brokers.mt5.marketdata import Mt5MarketDataProvider
@@ -86,8 +87,12 @@ async def paper_tick_task(context: dict[str, Any]) -> dict[str, int]:
 def _paper_provider(settings: Settings) -> Mt5MarketDataProvider | None:
     if not settings.mt5_data_configured:
         return None
+    try:
+        client = load_mt5_client()
+    except BrokerError:
+        return None
     gateway = Mt5MonitorGateway(
-        load_mt5_client(),
+        client,
         Mt5Credentials(
             login=settings.mt5_data_login,
             password=settings.mt5_data_password.get_secret_value(),

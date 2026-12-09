@@ -214,10 +214,12 @@ async def start_instance(
     session: Annotated[AsyncSession, Depends(get_session)],
 ) -> InstanceStateResponse:
     settings = request.app.state.settings
-    if settings.app_env != "dev" and not settings.mt5_data_configured:
+    if settings.app_env != "dev" and (
+        not settings.mt5_data_configured or not getattr(request.app.state, "mt5_data_ready", False)
+    ):
         raise AppError(
             ErrorCode.BROKER_UNAVAILABLE,
-            "The platform market-data terminal is not configured.",
+            "The platform market-data terminal is not available.",
             status_code=503,
         )
     return _state(await transition(session, user, instance_id, "start", request))
