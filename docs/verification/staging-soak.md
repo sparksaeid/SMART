@@ -2,9 +2,8 @@
 
 **Environment**: VPS `185.110.189.121`, Compose project `smart-staging`, directory
 `/home/smart/staging`, API `127.0.0.1:8081`, web `127.0.0.1:8082`, own Postgres/Redis volumes.
-**Candidate**: `358e703` (runtime); the later bridge-concurrency test `e46d62d` adds no runtime
-change.
-**Soak**: started `2026-12-09T09:39:44Z`; samples every 15 minutes in
+**Candidate**: `ff38fad` (provider reconnect); the earlier runtime was `358e703`.
+**Soak**: clean window started `2026-12-10T08:59:33Z`; samples every 15 minutes in
 `/home/smart/staging/soak.log`.
 
 ## Isolated MT5 runtime
@@ -49,6 +48,19 @@ change.
   [settings fa](staging/settings-fa.png).
 - A human NVDA/VoiceOver pass on a real Telegram client remains an owner-side check.
 
+## First window invalidated
+
+The `2026-12-09T09:39:44Z` window is not counted. At `06:03Z` on 2026-12-10 the host's
+`apt-daily-upgrade`/systemd reexec restarted both Wine stacks. The Smart terminal came back, but the
+worker kept its provider marked connected, so paper ticks failed from 06:03 to 08:58 with
+`MT5 unavailable (-10004): No IPC connection` (962 failed ticks, no new trades/equity).
+
+Root cause: `Mt5MarketDataProvider` did not clear its connected flag on a `BrokerError`, so it never
+re-ran `initialize`. Fixed in `ff38fad`: any broker failure now marks the provider disconnected and
+the next tick reconnects; the bridge also revalidates the terminal before reusing it. After the
+worker restart, paper caught up from 05:45 to 08:30 and resumed normal ticks. The clean 24 h window
+starts at `2026-12-10T08:59:33Z`.
+
 ## Soak evidence
 
 `soak.log` records bridge state, systemd restart count, worker start, health/readiness, bridge port,
@@ -62,6 +74,10 @@ Network namespaces share the PID namespace, so the patterns also matched `signal
 helper; it restarted automatically and the stack is healthy. No signal-trader file, volume, config
 or Caddy block was changed, and the live Postgres stayed up. The final launcher uses explicit PIDs
 and systemd cgroups (`KillMode=control-group`) only; no broad `pkill` is used.
+
+During the first window, `signal-trader-app-1` was recreated twice with its own migrations
+(`14:25Z`, `16:13Z`); those were not Smart commands. Its Postgres stayed up for 6 days and the app
+is healthy.
 
 ## Remaining before the tag
 
