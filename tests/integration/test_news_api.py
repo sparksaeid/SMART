@@ -143,15 +143,20 @@ def test_news_list_marks_affects_and_filters() -> None:
     token = create_access_token(user_id, JWT_SECRET)
 
     try:
+        window = {
+            "from": NOW.isoformat(),
+            "to": (NOW + timedelta(days=1)).isoformat(),
+        }
         with TestClient(create_app(settings(url))) as client:
-            listed = client.get("/api/v1/news", headers=auth(token))
+            listed = client.get("/api/v1/news", params=window, headers=auth(token))
             assert listed.status_code == 200
             items = listed.json()["items"]
             assert [item["currency"] for item in items] == ["USD", "JPY"]
             assert [item["affects"] for item in items] == [True, False]
 
             filtered = client.get(
-                "/api/v1/news?currency=usd&affects_only=true",
+                "/api/v1/news",
+                params={**window, "currency": "usd", "affects_only": "true"},
                 headers=auth(token),
             )
             assert [item["title"] for item in filtered.json()["items"]] == ["US CPI"]
