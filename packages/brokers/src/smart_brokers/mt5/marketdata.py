@@ -8,6 +8,7 @@ from datetime import datetime
 
 from smart_marketdata.types import Candle, Quote, SymbolSpec, Timeframe
 
+from smart_brokers.errors import BrokerError
 from smart_brokers.mt5.gateway import Mt5MonitorGateway
 
 
@@ -39,19 +40,31 @@ class Mt5MarketDataProvider:
         start: datetime,
         end: datetime,
     ) -> list[Candle]:
-        await self.connect()
-        return await self._gateway.get_candles(symbol, timeframe, start, end)
+        try:
+            await self.connect()
+            return await self._gateway.get_candles(symbol, timeframe, start, end)
+        except BrokerError:
+            self._connected = False
+            raise
 
     async def get_symbol_spec(self, symbol: str) -> SymbolSpec:
-        await self.connect()
-        return await self._gateway.get_symbol_spec(symbol)
+        try:
+            await self.connect()
+            return await self._gateway.get_symbol_spec(symbol)
+        except BrokerError:
+            self._connected = False
+            raise
 
     def stream_quotes(self, symbols: Sequence[str]) -> AsyncIterator[Quote]:
         async def stream() -> AsyncIterator[Quote]:
             await self.connect()
             while True:
-                for symbol in symbols:
-                    yield await self._gateway.get_quote(symbol)
+                try:
+                    for symbol in symbols:
+                        yield await self._gateway.get_quote(symbol)
+                except BrokerError:
+                    self._connected = False
+                    raise
                 await asyncio.sleep(self._poll_seconds)
 
         return stream()
