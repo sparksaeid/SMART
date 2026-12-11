@@ -24,7 +24,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "T-011-11 clean soak is running on the isolated Smart MT5 terminal (started 2026-12-10T08:59:33Z, commit ff38fad) after the first window was invalidated by a host maintenance restart and the provider reconnect bug was fixed. Wait for the 24 h window, confirm the soak.log digest and no critical errors, then finish the owner-side screen-reader/Telegram check and T-011-12 changelog/checklist/tag. No tag or deployment before that.",
+  "next_action": "T-011-11 passed: clean 24 h soak on commit ff38fad (109 samples, 0 bad samples, 0 paper/API errors, 0 bridge/worker restarts). Remaining before v1.0.0: owner-side screen-reader/Telegram-client pass (or waiver), T-011-12 changelog/release checklist, final CI on the release commit, and explicit owner approval to tag. No production deployment.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -243,7 +243,7 @@
       "Q24/Q25 closed: per-instance config JSONB + GET/PUT API + UI selectors, platform caps re-read by each paper tick, paper runtime consumes flatten_requested and records stops, MT5 copy_rates_range + Mt5MarketDataProvider wired to admin re-sync and the paper feed; evidence in docs/verification/q24-q25.md",
       "T-011-10 done: final qualification 516 backend passed / 2 skipped, coverage 85% total (engine 96.4, sessions 100, risk 93.2, news 94.8), 138 frontend unit, 44 E2E, 1,210 i18n keys, 88 API operations, FCR 696ms, backtest 7.93s, 5-concurrency API p95 250.15ms, pip/npm audits clean, restore/reliability/key-rotation drills pass; remaining gates are the T-011-11 staging soak and the manual webview/screen-reader checks"
       ,
-      "T-011-11 in progress: isolated Smart MT5 terminal (own Wine prefix, netns, Xvfb, systemd watchdog, concurrent Wine bridge) is live; paper ticks/equity, flatten+resume, monitor WS, admin re-sync and manual webview/a11y checks pass; first 24 h window invalidated by a host maintenance restart at 2026-12-10T06:03Z and a provider reconnect bug fixed in ff38fad; clean 24 h soak started 2026-12-10T08:59:33Z; evidence in docs/verification/staging-soak.md and /home/smart/staging/soak.log"
+      "T-011-11 done: clean 24 h soak on ff38fad from 2026-12-10T08:59:33Z; 109 samples, max gap 16 min, 0 bad bridge/health/ready/port/paper samples, 0 paper_tick failures, 0 tracebacks, 0 API 5xx, 0 bridge/worker restarts; paper running with 404 equity points, 0 trades (no entry signal); memory/disk stable, no OOM; signal-trader app recreated by its own update at 11:06Z and healthy, Postgres up 8 days; evidence in docs/verification/staging-soak.md and /home/smart/staging/soak.log"
     ]
   }
 }

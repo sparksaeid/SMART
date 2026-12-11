@@ -3,8 +3,9 @@
 **Environment**: VPS `185.110.189.121`, Compose project `smart-staging`, directory
 `/home/smart/staging`, API `127.0.0.1:8081`, web `127.0.0.1:8082`, own Postgres/Redis volumes.
 **Candidate**: `ff38fad` (provider reconnect); the earlier runtime was `358e703`.
-**Soak**: clean window started `2026-12-10T08:59:33Z`; samples every 15 minutes in
-`/home/smart/staging/soak.log`.
+**Soak**: clean window started `2026-12-10T08:59:33Z`, completed the 24 h mark at
+`2026-12-11T08:59:33Z`; samples every 15 minutes in `/home/smart/staging/soak.log`.
+**Verdict**: **PASS** (109 samples through 12:27Z, no failed sample, no paper/API errors).
 
 ## Isolated MT5 runtime
 
@@ -64,8 +65,21 @@ starts at `2026-12-10T08:59:33Z`.
 ## Soak evidence
 
 `soak.log` records bridge state, systemd restart count, worker start, health/readiness, bridge port,
-paper status/last tick/last bar, equity/trade counts, load, memory and disk. The 24 h digest and
-final error scan are appended after the window closes.
+paper status/last tick/last bar, equity/trade counts, load, memory and disk.
+
+| Measure | Result |
+|---------|--------|
+| Window | `2026-12-10T08:59:33Z` -> `2026-12-11T08:59:33Z` (sampled through 12:27Z) |
+| Samples | **109**, first 08:59:33Z, last 12:27:10Z, max gap 16 min |
+| Bad samples | bridge 0, health 0, readiness 0, bridge port 0, paper status 0 |
+| Bridge/worker restarts | **0 / 0** (worker started 08:57:57Z, before the window) |
+| Paper failures | **0** `paper_tick_task failed`, **0** tracebacks, **0** API 5xx |
+| Paper state | `running`, last tick 12:29:10Z, last bar 12:00Z, **404** equity points, **0** trades |
+| Resources | ~2.9 GB / 3.9 GB RAM, 1.0 GB swap, 83% disk, no OOM |
+| Signal-trader | app recreated once by its own update at 11:06Z, healthy; Postgres up 8 days |
+
+The strategy produced no entry signal during the window; this is a strategy outcome, not a runtime
+failure. The runtime contract (ticks, checkpoints, equity, health) stayed healthy for the full 24 h.
 
 ## Incident note
 
@@ -81,6 +95,5 @@ is healthy.
 
 ## Remaining before the tag
 
-1. Finish the 24 h window with no critical error; record the final digest.
-2. Owner-side screen-reader/Telegram-client pass.
-3. T-011-12 changelog/release checklist/tag. No production deployment before the tag.
+1. Owner-side screen-reader/Telegram-client pass (or explicit waiver).
+2. T-011-12 changelog/release checklist/tag. No production deployment before the tag.
