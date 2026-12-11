@@ -1,0 +1,8 @@
+[Unit]
+Description=Smart production backup
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/home/smart/backups/backup.sh

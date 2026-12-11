@@ -22,6 +22,14 @@ Schedule with cron (03:15 UTC):
 
 The remote target uses rclone; the script copies only `smart-*.dump` and `data-*.tar.gz`.
 
+## Production timer
+
+The isolated `smart` production stack uses `deploy/prod/backup.sh` with
+`deploy/prod/smart-backup.service` and `smart-backup.timer`. It dumps `smart-db-1`, archives the
+`smart_smart-data` volume, keeps 7 days and writes to `/home/smart/backups` (mode 700). Install the
+timer under `/etc/systemd/system/`, enable it, and run one sample with
+`systemctl start smart-backup.service`. Add an off-server `rclone` target when available.
+
 ## Restore drill
 
 The local drill uses the Compose Postgres container (`smart-dev-postgres-1`) and proves:

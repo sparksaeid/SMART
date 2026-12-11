@@ -37,6 +37,7 @@ runtime code is identical to `v1.0.0`)
 | Bot | `getMe` ok, menu button `Open Smart` points at the domain, test message delivered |
 | UI | home, paper, settings and admin rendered; axe 0 critical/serious; RTL no overflow |
 | Logs | no API 5xx, no worker traceback during the smoke |
+| Backup/restore | nightly timer enabled; first dump + volume archive written; restore row counts match |
 
 Screenshots: [home](production/home-en.png), [paper](production/paper-en.png),
 [settings fa](production/settings-fa.png), [admin](production/admin-en.png).
@@ -49,12 +50,16 @@ Screenshots: [home](production/home-en.png), [paper](production/paper-en.png),
   reloaded.
 - Production `.env` is mode 600 at `/home/smart/app/.env`; no secret is in git or the logs.
 - The smoke JWT secret was rotated after testing, so smoke tokens are invalid.
+- `/home/smart/backups` is mode 700; `smart-backup.timer` runs daily at 03:15 UTC with 7-day
+  retention. The first dump and `smart_smart-data` archive are present, and a restore into
+  `smart_restore_check` matched source counts for users, instances, backtests and alembic. Off-server
+  replication remains pending.
 - Rollback: follow `docs/runbooks/rollback.md`; stop the `smart` Compose project, restore the previous
   Caddyfile if needed, and keep the data volumes. The DB was fresh, so no production data predates
   this deploy.
 
 ## Remaining
 
-- Configure and verify nightly backups (`deploy/backup/backup.sh`, off-server copy).
+- Add an off-server `rclone` target for the backups and verify a scheduled run.
 - Monitor the production stack and the MT5 bridge; run the owner-side Telegram client/backup drill.
 - Live trading and P13 acceptance remain separate and `LIVE_TRADING_ENABLED=false`.
