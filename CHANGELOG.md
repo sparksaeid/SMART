@@ -1,10 +1,10 @@
 # Changelog
 
 All notable changes to Smart are documented here. The project follows Semantic Versioning and
-Conventional Commits. The first release target is `1.0.0`; it is unreleased until the P11/P12
-gates pass and `v1.0.0` is tagged.
+Conventional Commits. `1.0.0` is the first release; production deployment remains a separate
+owner-approved action.
 
-## [Unreleased] - 1.0.0
+## [1.0.0] - 2026-12-11
 
 ### Added
 
@@ -22,6 +22,16 @@ gates pass and `v1.0.0` is tagged.
 - Security review, privacy export/delete, reliability drills, load/WS probe, bundle/FCR budgets,
   accessibility/RTL audit, design review, backups/restore, key rotation and docs/runbooks.
 
+### Fixed
+
+- The Wine MT5 bridge serves concurrent API/worker clients, keeps the terminal logged in across
+  client restarts, and revalidates the terminal before reuse.
+- The Linux MT5 provider reconnects after a terminal or host-service restart instead of staying
+  marked connected.
+- A paper instance can be resumed after an emergency flatten without immediately flattening again.
+- MT5 candle/history bounds are converted to server time, and rate arrays keep their column names
+  across the bridge.
+
 ### Security
 
 - Telegram initData verification, short-lived JWT, tenant isolation, rate limits, CSP/CORS/security
@@ -34,5 +44,6 @@ gates pass and `v1.0.0` is tagged.
 
 - Nothing is deployed. The shared VPS `185.110.189.121` runs the live `signal-trader` stack and
   must remain untouched until the owner approves a post-1.0.0 deployment.
-- Release evidence lives in `docs/verification/`; `v1.0.0` is tagged only after T-011-10..12 pass.
+- Release evidence lives in `docs/verification/`; the annotated `v1.0.0` tag is created after the
+  T-011-12 checklist and owner approval. Production deployment remains a separate action.
 - Smart 2 is a separate project and is not used or modified.

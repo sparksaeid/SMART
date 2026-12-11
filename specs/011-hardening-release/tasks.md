@@ -109,6 +109,8 @@
 - **Depends**: T-011-10
 
 ### T-011-12 - Tag v1.0.0 with the release checklist
+- **Status**: in progress 2026-12-11; changelog and release checklist prepared, tag pending the
+  owner manual-check result/waiver and explicit tag approval
 - **Goal**: Changelog, version, checklist, tag and a separate owner-approved deployment plan.
 - **Files**: `CHANGELOG.md`, `docs/releases/1.0.0.md`, git tag.
 - **Acceptance**: `v1.0.0` points to the verified commit; deployment has not happened; rollback is
