@@ -31,8 +31,16 @@ def _secret_key(bot_token: str) -> bytes:
     return hmac.new(bot_token.encode(), b"WebAppData", hashlib.sha256).digest()
 
 
-def _data_check_string(items: list[tuple[str, str]]) -> str:
-    return "\n".join(f"{key}={value}" for key, value in sorted(items) if key != "hash")
+def _data_check_string(
+    items: list[tuple[str, str]],
+    *,
+    exclude_signature: bool = False,
+) -> str:
+    return "\n".join(
+        f"{key}={value}"
+        for key, value in sorted(items)
+        if key != "hash" and (not exclude_signature or key != "signature")
+    )
 
 
 def verify_init_data(
@@ -55,14 +63,17 @@ def verify_init_data(
     if not received_hash:
         raise InitDataError("missing_hash")
 
-    data_check_string = _data_check_string(items)
-    computed_hash = hmac.new(
-        _secret_key(bot_token),
-        data_check_string.encode(),
-        hashlib.sha256,
-    ).hexdigest()
+    check_string = _data_check_string(items)
+    secret = _secret_key(bot_token)
+    computed_hash = hmac.new(secret, check_string.encode(), hashlib.sha256).hexdigest()
     if not hmac.compare_digest(computed_hash, received_hash):
-        raise InitDataError("invalid_hash")
+        # Recent Telegram clients add an Ed25519 `signature` field. Some clients compute the
+        # bot-token HMAC without that field; accept it as long as the rest of the payload matches.
+        if any(key == "signature" for key, _ in items):
+            fallback = _data_check_string(items, exclude_signature=True)
+            computed_hash = hmac.new(secret, fallback.encode(), hashlib.sha256).hexdigest()
+        if not hmac.compare_digest(computed_hash, received_hash):
+            raise InitDataError("invalid_hash")
 
     try:
         auth_date = int(values["auth_date"])
