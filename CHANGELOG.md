@@ -42,8 +42,9 @@ owner-approved action.
 
 ### Notes
 
-- Nothing is deployed. The shared VPS `185.110.189.121` runs the live `signal-trader` stack and
-  must remain untouched until the owner approves a post-1.0.0 deployment.
+- Nothing was deployed before the tag. Smart 1.0.0 is now deployed at
+  `https://smarttraderbot.duckdns.org`; the live `signal-trader` stack on the same VPS is isolated
+  and untouched. Live trading remains disabled/P13.
 - Release evidence lives in `docs/verification/`; the annotated `v1.0.0` tag is created after the
   T-011-12 checklist and owner approval. Production deployment remains a separate action.
 - Smart 2 is a separate project and is not used or modified.
