@@ -47,7 +47,8 @@
   WebApp object covers the runtime contract.
 - Screenshots: [home](staging/home-en.png), [paper](staging/paper-en.png),
   [settings fa](staging/settings-fa.png).
-- A human NVDA/VoiceOver pass on a real Telegram client remains an owner-side check.
+- A human NVDA/VoiceOver pass on a real Telegram client was **waived by the owner on 2026-12-11**;
+  the automated axe/RTL/keyboard evidence above stands.
 
 ## First window invalidated
 
@@ -93,7 +94,7 @@ During the first window, `signal-trader-app-1` was recreated twice with its own 
 (`14:25Z`, `16:13Z`); those were not Smart commands. Its Postgres stayed up for 6 days and the app
 is healthy.
 
-## Remaining before the tag
+## Remaining after the tag
 
-1. Owner-side screen-reader/Telegram-client pass (or explicit waiver).
-2. T-011-12 changelog/release checklist/tag. No production deployment before the tag.
+1. Production deployment is a separate owner-approved action; no deployment has happened.
+2. Live trading remains P13.
