@@ -24,7 +24,7 @@
   "deployment_status": "not_deployed",
   "trading_enabled": false,
   "production_ready": false,
-  "next_action": "T-011-11 passed: clean 24 h soak on commit ff38fad (109 samples, 0 bad samples, 0 paper/API errors, 0 bridge/worker restarts). Remaining before v1.0.0: owner-side screen-reader/Telegram-client pass (or waiver), T-011-12 changelog/release checklist, final CI on the release commit, and explicit owner approval to tag. No production deployment.",
+  "next_action": "T-011-11 passed. T-011-12 release docs and changelog are prepared; the annotated v1.0.0 tag is pending the owner screen-reader/Telegram result or waiver and explicit tag approval. No production deployment.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
