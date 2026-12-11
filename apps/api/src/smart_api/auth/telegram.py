@@ -28,7 +28,7 @@ class TelegramUser:
 
 
 def _secret_key(bot_token: str) -> bytes:
-    return hmac.new(bot_token.encode(), b"WebAppData", hashlib.sha256).digest()
+    return hmac.new(b"WebAppData", bot_token.encode(), hashlib.sha256).digest()
 
 
 def _data_check_string(

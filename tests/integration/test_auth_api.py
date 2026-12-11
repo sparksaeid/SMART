@@ -52,7 +52,7 @@ def make_init_data(
         "user": json.dumps(user, separators=(",", ":")),
     }
     check_string = "\n".join(f"{key}={value}" for key, value in sorted(payload.items()))
-    secret = hmac.new(BOT_TOKEN.encode(), b"WebAppData", hashlib.sha256).digest()
+    secret = hmac.new(b"WebAppData", BOT_TOKEN.encode(), hashlib.sha256).digest()
     payload["hash"] = hmac.new(
         secret,
         check_string.encode(),

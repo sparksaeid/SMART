@@ -8,7 +8,12 @@ import json
 from urllib.parse import urlencode
 
 import pytest
-from smart_api.auth.telegram import InitDataError, verify_init_data
+from smart_api.auth.telegram import (
+    InitDataError,
+    _data_check_string,
+    _secret_key,
+    verify_init_data,
+)
 
 BOT_TOKEN = "123456:test-token"
 NOW = 1_700_000_000
@@ -32,12 +37,26 @@ def make_init_data(
         "user": json.dumps(user or USER, separators=(",", ":")),
     }
     check_string = "\n".join(f"{key}={value}" for key, value in sorted(payload.items()))
-    secret = hmac.new(BOT_TOKEN.encode(), b"WebAppData", hashlib.sha256).digest()
+    secret = hmac.new(b"WebAppData", BOT_TOKEN.encode(), hashlib.sha256).digest()
     payload["hash"] = hmac.new(secret, check_string.encode(), hashlib.sha256).hexdigest()
 
     if tamper_after_sign:
         payload["user"] = json.dumps({**USER, "id": 99}, separators=(",", ":"))
     return urlencode(payload)
+
+
+def test_telegram_hmac_algorithm_known_vector() -> None:
+    assert _secret_key(BOT_TOKEN).hex() == (
+        "5a926f0c3b7c936608f049d8305c3b0fa66967b53d90a0df3ca72d6d77b923e6"
+    )
+    payload = {
+        "auth_date": str(NOW),
+        "query_id": "AAH-test-query",
+        "user": json.dumps(USER, separators=(",", ":")),
+    }
+    check_string = _data_check_string(list(payload.items()))
+    digest = hmac.new(_secret_key(BOT_TOKEN), check_string.encode(), hashlib.sha256).hexdigest()
+    assert digest == "a29a3f691e835a663ae112c5ba0a771c420d120d6a09f83823770bea8b875c8b"
 
 
 def test_valid_init_data_returns_identity() -> None:
@@ -63,7 +82,7 @@ def test_signature_field_without_including_it_in_the_hash_is_accepted() -> None:
     check_string = "\n".join(
         f"{key}={value}" for key, value in sorted(payload.items()) if key != "signature"
     )
-    secret = hmac.new(BOT_TOKEN.encode(), b"WebAppData", hashlib.sha256).digest()
+    secret = hmac.new(b"WebAppData", BOT_TOKEN.encode(), hashlib.sha256).digest()
     payload["hash"] = hmac.new(secret, check_string.encode(), hashlib.sha256).hexdigest()
 
     identity = verify_init_data(urlencode(payload), BOT_TOKEN, now=NOW)
@@ -98,7 +117,7 @@ def test_missing_hash_is_rejected() -> None:
 def test_missing_user_is_rejected() -> None:
     payload = {"auth_date": str(NOW)}
     check_string = "\n".join(f"{key}={value}" for key, value in sorted(payload.items()))
-    secret = hmac.new(BOT_TOKEN.encode(), b"WebAppData", hashlib.sha256).digest()
+    secret = hmac.new(b"WebAppData", BOT_TOKEN.encode(), hashlib.sha256).digest()
     payload["hash"] = hmac.new(secret, check_string.encode(), hashlib.sha256).hexdigest()
     with pytest.raises(InitDataError) as error:
         verify_init_data(urlencode(payload), BOT_TOKEN, now=NOW)
