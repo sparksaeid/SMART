@@ -3,8 +3,8 @@
 **Date**: 2026-12-11
 **Candidate**: the commit containing this report (CI run linked from the PR)
 **Verdict**: automated gates **PASS**; Q24/Q25 are closed; the isolated staging soak **PASSED**
-(24 h, 109 samples, no paper/API/bridge errors). Remaining gates are the owner-side
-screen-reader/Telegram-client check and the T-011-12 tag.
+(24 h, 109 samples, no paper/API/bridge errors); the owner waived the human screen-reader check and
+approved the tag. **v1.0.0 is tagged on this release commit.**
 
 ## Mandatory suites
 
@@ -73,13 +73,11 @@ Evidence: [Q24/Q25 closure](q24-q25.md), `tests/integration/test_instance_config
 `tests/integration/test_paper_runtime.py`, `tests/unit/brokers/test_mt5_mapping.py` and
 `apps/web/e2e/config.spec.ts`.
 
-## Remaining gates before the tag
+## Remaining after the tag
 
-1. Owner-side screen-reader/Telegram-client pass (or explicit waiver); automated axe/keyboard/RTL
-   checks are green in `docs/verification/staging-soak.md`.
-2. T-011-12 changelog, `docs/releases/1.0.0.md`, final CI on the release commit and the annotated
-   `v1.0.0` tag.
-3. The VPS p95 was re-measured at **194 ms** (5 concurrent, 90 requests, 0 errors) during the soak.
+1. Production deployment is a separate owner-approved action; use `docs/runbooks/deploy.md` and
+   `docs/runbooks/rollback.md`. It is not part of this tag.
+2. Live order execution and acceptance are P13.
 
-Live order execution is still P13 by design; the release can be tagged after T-011-12, and
-production enablement remains a separate owner-approved action. No tag or deployment has happened.
+Live order execution is still P13 by design; production enablement remains a separate owner-approved
+action. No production deployment has happened.
