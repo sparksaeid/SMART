@@ -54,23 +54,23 @@ admin health and a broadcast preview. Then run the soak in T-011-11.
 
 ## Production (P12, after the tag and owner approval)
 
-Production lives in `/home/smart/app`, Compose project `smart`, host ports from 8081, its own
-Postgres volume and its own Caddy site block (`smarttraderbot.duckdns.org`). Never edit the
-`signal-trader` block or containers.
+Production lives in `/home/smart/app`, Compose project `smart`, web on `127.0.0.1:8083` behind the
+host Caddy site `smarttraderbot.duckdns.org`, its own Postgres/Redis/data volumes. Never edit the
+`signal-trader` block or containers. The stack uses `deploy/compose.yml`; the real `.env` is at
+`/home/smart/app/.env` (mode 600) and `deploy/.env` is a symlink to it.
 
 ```bash
 ssh smart-agent
 cd /home/smart/app
-docker compose -p smart -f compose.yml pull
-docker compose -p smart -f compose.yml run --rm api alembic upgrade head
-docker compose -p smart -f compose.yml up -d
-curl -fsS http://127.0.0.1:8081/healthz
-curl -fsS http://127.0.0.1:8081/readyz
+ln -sfn /home/smart/app/.env deploy/.env
+bash deploy/prod/deploy.sh
 ```
 
-Caddy change is additive: add the new site block, run `caddy validate --config /etc/caddy/Caddyfile`,
-reload Caddy only with owner approval, then smoke over HTTPS. Keep the previous image digests and
-a database dump until the soak ends.
+The script builds tagged images, runs `alembic upgrade head`, starts the stack and waits for the
+loopback health endpoints. Caddy change is additive: back up `/etc/caddy/Caddyfile`, append the
+`smarttraderbot.duckdns.org` block, run `caddy validate --config /etc/caddy/Caddyfile`, reload Caddy
+only with owner approval, then smoke over HTTPS. Keep the previous image digests and a database dump
+until the post-deploy soak ends.
 
 ## Rollback
 
