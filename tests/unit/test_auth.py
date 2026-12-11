@@ -53,6 +53,23 @@ def test_english_language_code_maps_to_en() -> None:
     assert identity.language == "en"
 
 
+def test_signature_field_without_including_it_in_the_hash_is_accepted() -> None:
+    payload = {
+        "auth_date": str(NOW),
+        "query_id": "AAH-test-query",
+        "user": json.dumps(USER, separators=(",", ":")),
+        "signature": "dummy-ed25519-signature",
+    }
+    check_string = "\n".join(
+        f"{key}={value}" for key, value in sorted(payload.items()) if key != "signature"
+    )
+    secret = hmac.new(BOT_TOKEN.encode(), b"WebAppData", hashlib.sha256).digest()
+    payload["hash"] = hmac.new(secret, check_string.encode(), hashlib.sha256).hexdigest()
+
+    identity = verify_init_data(urlencode(payload), BOT_TOKEN, now=NOW)
+    assert identity.id == 42
+
+
 def test_tampered_payload_is_rejected() -> None:
     with pytest.raises(InitDataError) as error:
         verify_init_data(make_init_data(tamper_after_sign=True), BOT_TOKEN, now=NOW)

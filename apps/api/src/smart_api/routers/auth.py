@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 from typing import Annotated, Literal
+from urllib.parse import parse_qsl
 
 from fastapi import APIRouter, Depends, Request
 from pydantic import BaseModel, Field
 from smart_core.config import Settings
 from smart_core.errors import AppError, ErrorCode
+from smart_core.logging import get_logger
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from smart_api.audit import write_audit
@@ -18,6 +20,7 @@ from smart_api.repositories.users import UserRepository
 from smart_api.schemas.user import AuthUser
 
 router = APIRouter(prefix="/auth", tags=["auth"])
+logger = get_logger(__name__)
 
 
 class TelegramAuthRequest(BaseModel):
@@ -45,6 +48,8 @@ async def telegram_auth(
             settings.initdata_max_age_seconds,
         )
     except InitDataError as exc:
+        fields = sorted({key for key, _ in parse_qsl(payload.init_data, keep_blank_values=True)})
+        logger.warning("initdata_invalid", reason=exc.code, fields=fields)
         raise AppError(
             ErrorCode.UNAUTHORIZED,
             "Invalid Telegram authentication data",
