@@ -1,7 +1,8 @@
 # Deploy Runbook
 
-**Do not deploy before `v1.0.0` is tagged and the owner approves.** The shared VPS also runs the
-live `signal-trader` stack; read [VPS isolation](vps-isolation.md) first.
+**Status**: `v1.0.0` was deployed on 2026-12-11 at `https://smarttraderbot.duckdns.org`. Use this
+runbook for future deployments; every deploy still requires owner approval. The shared VPS also runs
+the live `signal-trader` stack; read [VPS isolation](vps-isolation.md) first.
 
 ## Preflight (run locally, all must pass)
 

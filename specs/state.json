@@ -22,10 +22,10 @@
   "current_feature_status": "complete",
   "release": "1.0.0",
   "release_status": "released",
-  "deployment_status": "not_deployed",
+  "deployment_status": "deployed",
   "trading_enabled": false,
   "production_ready": true,
-  "next_action": "v1.0.0 is tagged on the release commit. No production deployment has happened; deployment is a separate owner-approved action using docs/runbooks/deploy.md and rollback.md. Live trading remains P13.",
+  "next_action": "Smart 1.0.0 is deployed at https://smarttraderbot.duckdns.org (Compose project smart, isolated from signal-trader). Live trading is disabled/P13. Remaining operations: configure/verify nightly backups and monitor the production stack and MT5 bridge.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -245,7 +245,8 @@
       "T-011-10 done: final qualification 516 backend passed / 2 skipped, coverage 85% total (engine 96.4, sessions 100, risk 93.2, news 94.8), 138 frontend unit, 44 E2E, 1,210 i18n keys, 88 API operations, FCR 696ms, backtest 7.93s, 5-concurrency API p95 250.15ms, pip/npm audits clean, restore/reliability/key-rotation drills pass; remaining gates are the T-011-11 staging soak and the manual webview/screen-reader checks"
       ,
       "T-011-11 done: clean 24 h soak on ff38fad from 2026-12-10T08:59:33Z; 109 samples, max gap 16 min, 0 bad bridge/health/ready/port/paper samples, 0 paper_tick failures, 0 tracebacks, 0 API 5xx, 0 bridge/worker restarts; paper running with 404 equity points, 0 trades (no entry signal); memory/disk stable, no OOM; signal-trader app recreated by its own update at 11:06Z and healthy, Postgres up 8 days; evidence in docs/verification/staging-soak.md and /home/smart/staging/soak.log",
-      "T-011-12 done: CHANGELOG 1.0.0, docs/releases/1.0.0.md, owner waiver of the human screen-reader check and explicit tag approval on 2026-12-11; annotated v1.0.0 tag on the release commit; deployment_status remains not_deployed"
+      "T-011-12 done: CHANGELOG 1.0.0, docs/releases/1.0.0.md, owner waiver of the human screen-reader check and explicit tag approval on 2026-12-11; annotated v1.0.0 tag on the release commit; production deployment followed on 2026-12-11",
+      "Production deployed 2026-12-11: tag v1.0.0 (1738054), deploy commit 4193edc (only deploy assets/docs after tag), Compose project smart in /home/smart/app, images v1.0.0, migrations head 1fd8bd563c3c, HTTPS https://smarttraderbot.duckdns.org, owner 6053717657 admin, Smart strategy published, paper 191 equity points, re-sync 297 bars, backtest done, bot menu/message, axe 0; signal-trader untouched; evidence in docs/verification/production-1.0.0.md"
     ]
   }
 }

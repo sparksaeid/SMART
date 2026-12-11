@@ -4,7 +4,7 @@
 **Candidate**: the commit containing this report (CI run linked from the PR)
 **Verdict**: automated gates **PASS**; Q24/Q25 are closed; the isolated staging soak **PASSED**
 (24 h, 109 samples, no paper/API/bridge errors); the owner waived the human screen-reader check and
-approved the tag. **v1.0.0 is tagged on this release commit.**
+approved the tag. **v1.0.0 is tagged on this release commit.** Production was deployed on 2026-12-11.
 
 ## Mandatory suites
 
@@ -73,11 +73,10 @@ Evidence: [Q24/Q25 closure](q24-q25.md), `tests/integration/test_instance_config
 `tests/integration/test_paper_runtime.py`, `tests/unit/brokers/test_mt5_mapping.py` and
 `apps/web/e2e/config.spec.ts`.
 
-## Remaining after the tag
+## After the tag
 
-1. Production deployment is a separate owner-approved action; use `docs/runbooks/deploy.md` and
-   `docs/runbooks/rollback.md`. It is not part of this tag.
-2. Live order execution and acceptance are P13.
+1. Production was deployed on 2026-12-11 at `https://smarttraderbot.duckdns.org`; see
+   [production-1.0.0](production-1.0.0.md). Backups and monitoring remain ongoing operations.
+2. Live order execution and acceptance are P13; `LIVE_TRADING_ENABLED=false`.
 
-Live order execution is still P13 by design; production enablement remains a separate owner-approved
-action. No production deployment has happened.
+No production deployment contained live trading.

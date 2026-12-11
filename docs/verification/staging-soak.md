@@ -94,7 +94,8 @@ During the first window, `signal-trader-app-1` was recreated twice with its own 
 (`14:25Z`, `16:13Z`); those were not Smart commands. Its Postgres stayed up for 6 days and the app
 is healthy.
 
-## Remaining after the tag
+## After the soak
 
-1. Production deployment is a separate owner-approved action; no deployment has happened.
+1. Production deployed on 2026-12-11; staging was stopped to free memory and its volumes/evidence
+   remain.
 2. Live trading remains P13.
