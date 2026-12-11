@@ -96,8 +96,10 @@
 - **Depends**: T-011-01, T-011-02, T-011-03, T-011-04, T-011-05, T-011-06, T-011-07, T-011-08
 
 ### T-011-11 - Prepare the staging soak
-- **Status**: in progress 2026-12-10; first window invalidated by a host maintenance restart and a
-  provider reconnect bug (`ff38fad`); clean 24 h window started 2026-12-10T08:59:33Z
+- **Status**: done 2026-12-11
+- **Evidence**: clean 24 h window `2026-12-10T08:59:33Z` -> `2026-12-11T08:59:33Z`; 109 samples,
+  0 bad samples, 0 paper/API errors, 0 bridge/worker restarts; provider reconnect fix `ff38fad`.
+  First window invalidated by a host maintenance restart. See `docs/verification/staging-soak.md`.
 - **Goal**: Deploy the candidate to an isolated staging environment and soak it.
 - **Files**: `deploy/staging/*`, `docs/verification/staging-soak.md`.
 - **Acceptance**: health, auth, backtest, paper, monitor, news and admin flows pass for the soak

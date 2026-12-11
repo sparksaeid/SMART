@@ -1,9 +1,10 @@
 # Release 1.0.0 Qualification
 
-**Date**: 2026-12-09
+**Date**: 2026-12-11
 **Candidate**: the commit containing this report (CI run linked from the PR)
-**Verdict**: automated gates **PASS**; Q24/Q25 are closed. Remaining gates are the isolated staging
-soak, a real MT5 data-terminal smoke and the owner-approved tag.
+**Verdict**: automated gates **PASS**; Q24/Q25 are closed; the isolated staging soak **PASSED**
+(24 h, 109 samples, no paper/API/bridge errors). Remaining gates are the owner-side
+screen-reader/Telegram-client check and the T-011-12 tag.
 
 ## Mandatory suites
 
@@ -74,11 +75,11 @@ Evidence: [Q24/Q25 closure](q24-q25.md), `tests/integration/test_instance_config
 
 ## Remaining gates before the tag
 
-1. T-011-11 staging soak with a real MT5 data terminal (login, rates, re-sync, paper ticks) and the
-   manual screen-reader/Telegram-webview checklist.
-2. Re-measure API p95 on the isolated 2-vCPU staging profile; the 5-concurrency local result is
-   250 ms but 10/20-concurrency remains a local ceiling.
-3. T-011-12 changelog/version/tag after the staging report is green and the owner approves.
+1. Owner-side screen-reader/Telegram-client pass (or explicit waiver); automated axe/keyboard/RTL
+   checks are green in `docs/verification/staging-soak.md`.
+2. T-011-12 changelog, `docs/releases/1.0.0.md`, final CI on the release commit and the annotated
+   `v1.0.0` tag.
+3. The VPS p95 was re-measured at **194 ms** (5 concurrent, 90 requests, 0 errors) during the soak.
 
-Live order execution is still P13 by design; the release can be tagged after the staging soak, and
+Live order execution is still P13 by design; the release can be tagged after T-011-12, and
 production enablement remains a separate owner-approved action. No tag or deployment has happened.
