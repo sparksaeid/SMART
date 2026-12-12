@@ -5,6 +5,7 @@ from __future__ import annotations
 import importlib
 
 import pytest
+from smart_core import __version__
 
 PACKAGES = [
     "smart_api",
@@ -24,4 +25,4 @@ PACKAGES = [
 @pytest.mark.parametrize("package", PACKAGES)
 def test_package_imports(package: str) -> None:
     module = importlib.import_module(package)
-    assert module.__version__ == "1.0.0"
+    assert module.__version__ == __version__

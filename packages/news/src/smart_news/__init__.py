@@ -1,6 +1,6 @@
 """Economic news provider, normalization and gate ports."""
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 from smart_news.gate import NewsGate, NewsGateState, NewsSettings, currencies_for_symbols
 from smart_news.normalize import NewsEvent, NewsSchemaError, normalize_events, normalize_feed

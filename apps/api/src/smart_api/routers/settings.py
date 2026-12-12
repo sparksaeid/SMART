@@ -6,6 +6,7 @@ from typing import Annotated, Literal
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from fastapi import APIRouter, Depends, Request
+from smart_core import __version__
 from smart_core.errors import AppError, ErrorCode
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -21,7 +22,7 @@ from smart_api.schemas.settings import AboutResponse, SettingsResponse, Settings
 
 router = APIRouter(prefix="/settings", tags=["settings"])
 
-APP_VERSION = "1.0.0"
+APP_VERSION = __version__
 LEGAL = {
     "en": (
         "Smart is research and automation software, not a licensed financial advisor or "

@@ -5,6 +5,8 @@
 **Verdict**: automated gates **PASS**; Q24/Q25 are closed; the isolated staging soak **PASSED**
 (24 h, 109 samples, no paper/API/bridge errors); the owner waived the human screen-reader check and
 approved the tag. **v1.0.0 is tagged on this release commit.** Production was deployed on 2026-12-11.
+**Patch**: `1.0.1` (2026-12-12) fixes real Telegram login; see
+[production-1.0.1](production-1.0.1.md).
 
 ## Mandatory suites
 

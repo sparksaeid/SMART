@@ -14,6 +14,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response
 from redis.asyncio import Redis
+from smart_core import __version__
 from smart_core.config import Settings, get_settings
 from smart_core.errors import AppError, ErrorDetail, ErrorResponse
 from smart_core.logging import configure_logging
@@ -175,7 +176,7 @@ def create_app(
         log_dir=resolved.log_dir,
     )
 
-    app = FastAPI(title="Smart API", version="1.0.0", lifespan=lifespan)
+    app = FastAPI(title="Smart API", version=__version__, lifespan=lifespan)
     app.state.settings = resolved
     app.state.progress_hub = progress_hub
     app.state.backtest_queue = backtest_queue
@@ -265,7 +266,7 @@ def create_app(
 
     @app.get("/healthz", tags=["ops"])
     async def healthz() -> dict[str, str]:
-        return {"status": "ok", "version": "1.0.0"}
+        return {"status": "ok", "version": __version__}
 
     @app.get("/readyz", tags=["ops"])
     async def readyz(request: Request) -> Response:
