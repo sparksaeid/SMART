@@ -1,6 +1,8 @@
 # Production Deployment - Smart 1.0.0
 
 **Date**: 2026-12-11
+**Patch**: production now runs `1.0.1` for the Telegram login fix; see
+[production-1.0.1](production-1.0.1.md).
 **Release tag**: `v1.0.0` on `1738054`
 **Deploy commit**: `4193edc` (only `deploy/` and the deploy runbook changed after the tag; the
 runtime code is identical to `v1.0.0`)

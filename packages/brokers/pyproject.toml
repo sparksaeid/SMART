@@ -1,6 +1,6 @@
 [project]
 name = "smart-brokers"
-version = "1.0.0"
+version = "1.0.1"
 description = "Broker gateway ports and adapters."
 requires-python = ">=3.12,<3.13"
 dependencies = ["smart-core", "smart-marketdata"]

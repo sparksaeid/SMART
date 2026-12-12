@@ -4,6 +4,15 @@ All notable changes to Smart are documented here. The project follows Semantic V
 Conventional Commits. `1.0.0` is the first release; production deployment remains a separate
 owner-approved action.
 
+## [1.0.1] - 2026-12-12
+
+### Fixed
+
+- Corrected the Telegram Mini App `initData` HMAC key order to the documented
+  `HMAC(key="WebAppData", message=bot_token)`; real Telegram login now works.
+- Accept the recent Telegram `signature` field when the bot-token HMAC is computed without it.
+- Log only the invalid `initData` reason and field names for diagnosis.
+
 ## [1.0.0] - 2026-12-11
 
 ### Added

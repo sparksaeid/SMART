@@ -1,6 +1,6 @@
 [project]
 name = "smart-strategies"
-version = "1.0.0"
+version = "1.0.1"
 description = "Developer-authored, versioned strategies."
 requires-python = ">=3.12,<3.13"
 dependencies = []

@@ -106,8 +106,10 @@ Rationale: the SRS makes UI/UX equal to correctness, not a late polish step.
   config flag, dependency or "for later" code. Use the installed stack before adding anything.
 - Comments explain only why the code cannot show. Identifiers and docs are English.
 - Every feature is developed on a short-lived branch and merged with a Conventional Commit.
-- The first release is `1.0.0`. Commits are grouped under that unreleased target; `v1.0.0` is
-  tagged only when the full release gates pass. Do not bump the version per commit.
+- Every production change ships as a semantic-version release. MAJOR is a breaking contract, MINOR a
+  backward-compatible feature and PATCH a backward-compatible fix. Bump the product version, update
+  the changelog/release note, run the gates, create a signed annotated `vX.Y.Z` tag and deploy only
+  tagged images. No untagged production changes, including hotfixes.
 
 Rationale: small files and lazy solutions keep a mid-strength model and future maintainers fast.
 
@@ -120,10 +122,10 @@ Rationale: small files and lazy solutions keep a mid-strength model and future m
 - Docker Compose on a single Ubuntu 24 VPS, Caddy for HTTPS. The VPS is shared with the live
   `signal-trader` stack: all changes MUST be additive and isolated (separate directory, compose
   project, ports, database volume and Caddy site block). Never restart or prune shared services.
-- Deployment is forbidden until release `1.0.0` is complete and tagged. Development uses local
-  services and synthetic data.
-- Live trading is enabled by default in 1.0.0 but only through every gate in SRS 8.8 and 13.
-  `LIVE_TRADING_ENABLED=false` MUST always be a safe, tested fallback.
+- Production deployment requires a tagged semver release and explicit owner approval. `1.0.0` and
+  `1.0.1` are deployed; development uses local services and synthetic data.
+- Live trading remains disabled until P13 acceptance; `LIVE_TRADING_ENABLED=false` is the production
+  default and MUST always be a safe, tested fallback.
 - No MetaApi, MT4, payments, copy-trading, social features or AI strategies in 1.0.0.
 - Public repository publication requires an explicit owner decision; default is private.
 
@@ -159,4 +161,4 @@ Definition of Done is SRS section 26. A checked task without evidence is not don
 - The generated mirror `.specify/memory/constitution.md` is read-only. Edit only
   `specs/000-constitution/constitution.md` and run `python scripts/sync_constitution.py`.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-04 | **Last Amended**: 2026-12-04
+**Version**: 1.1.0 | **Ratified**: 2026-12-04 | **Last Amended**: 2026-12-12

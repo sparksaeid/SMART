@@ -1407,7 +1407,7 @@ wheels = [
 
 [[package]]
 name = "smart"
-version = "1.0.0"
+version = "1.0.1"
 source = { virtual = "." }
 
 [package.dev-dependencies]
@@ -1444,7 +1444,7 @@ dev = [
 
 [[package]]
 name = "smart-api"
-version = "1.0.0"
+version = "1.0.1"
 source = { editable = "apps/api" }
 dependencies = [
     { name = "alembic" },
@@ -1485,7 +1485,7 @@ requires-dist = [
 
 [[package]]
 name = "smart-bot"
-version = "1.0.0"
+version = "1.0.1"
 source = { editable = "apps/bot" }
 dependencies = [
     { name = "aiogram" },
@@ -1504,7 +1504,7 @@ requires-dist = [
 
 [[package]]
 name = "smart-brokers"
-version = "1.0.0"
+version = "1.0.1"
 source = { editable = "packages/brokers" }
 dependencies = [
     { name = "smart-core" },
@@ -1519,7 +1519,7 @@ requires-dist = [
 
 [[package]]
 name = "smart-core"
-version = "1.0.0"
+version = "1.0.1"
 source = { editable = "packages/core" }
 dependencies = [
     { name = "cryptography" },
@@ -1542,7 +1542,7 @@ requires-dist = [
 
 [[package]]
 name = "smart-engine"
-version = "1.0.0"
+version = "1.0.1"
 source = { editable = "packages/engine" }
 dependencies = [
     { name = "smart-core" },
@@ -1553,7 +1553,7 @@ requires-dist = [{ name = "smart-core", editable = "packages/core" }]
 
 [[package]]
 name = "smart-marketdata"
-version = "1.0.0"
+version = "1.0.1"
 source = { editable = "packages/marketdata" }
 dependencies = [
     { name = "pyarrow" },
@@ -1570,12 +1570,12 @@ requires-dist = [
 
 [[package]]
 name = "smart-news"
-version = "1.0.0"
+version = "1.0.1"
 source = { editable = "packages/news" }
 
 [[package]]
 name = "smart-risk"
-version = "1.0.0"
+version = "1.0.1"
 source = { editable = "packages/risk" }
 dependencies = [
     { name = "smart-engine" },
@@ -1590,12 +1590,12 @@ requires-dist = [
 
 [[package]]
 name = "smart-strategies"
-version = "1.0.0"
+version = "1.0.1"
 source = { editable = "packages/strategies" }
 
 [[package]]
 name = "smart-strategy-sdk"
-version = "1.0.0"
+version = "1.0.1"
 source = { editable = "packages/strategy_sdk" }
 dependencies = [
     { name = "smart-core" },
@@ -1610,7 +1610,7 @@ requires-dist = [
 
 [[package]]
 name = "smart-worker"
-version = "1.0.0"
+version = "1.0.1"
 source = { editable = "apps/worker" }
 dependencies = [
     { name = "psycopg", extra = ["binary"] },

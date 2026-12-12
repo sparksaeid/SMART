@@ -31,10 +31,13 @@ code, comments, docs, specs and commits are English.
 6. **UI uses the design system.** Load the `ui-ux-pro-max` skill for design work and follow SRS
    section 16 plus `specs/cross-cutting/design-system/`. Premium fintech quality; fa/RTL and
    en/LTR are both first-class; no AI-slop UI.
-7. **Release 1.0.0.** Do not bump versions per commit. Group coherent commits under the
-   unreleased `1.0.0` target and tag `v1.0.0` only when every release gate passes.
-8. **No deployment before 1.0.0.** The VPS is reachable but MUST NOT receive this project until
-   the release is complete and tagged.
+7. **Semver releases.** `1.0.0` is released; every production change ships as a semver release.
+   Bump the product version, update `CHANGELOG.md` and `docs/releases/X.Y.Z.md`, run CI, create a
+   signed annotated `vX.Y.Z` tag and deploy only tagged images. No untagged production changes.
+   Follow `docs/runbooks/release-semver.md`.
+8. **Production deploy is gated.** The VPS is reachable and runs the live `signal-trader` stack;
+   production deploys require a tagged release and explicit owner approval. All changes are
+   additive and isolated.
 9. **VPS isolation.** The VPS `185.110.189.121` also runs the live `signal-trader` stack. Never
    restart, stop, prune or edit it. Use `ssh smart-agent` and follow
    `docs/runbooks/vps-isolation.md`. All changes are additive and isolated.

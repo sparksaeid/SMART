@@ -1,6 +1,6 @@
 """Independent risk profile and presets."""
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 from smart_risk.gates import CompositeEntryGate, context_state, with_quantity
 from smart_risk.guard import RiskDecision, RiskGuard, RiskState

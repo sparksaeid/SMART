@@ -19,6 +19,7 @@ from smart_api.main import create_app
 from smart_api.models.consent import Consent
 from smart_api.models.notification import Notification
 from smart_api.models.user import User
+from smart_core import __version__
 from smart_core.config import Settings
 from sqlalchemy import select, text
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
@@ -238,7 +239,7 @@ def test_settings_export_and_delete_flow() -> None:
 
             about = client.get("/api/v1/settings/about")
             assert about.status_code == 200
-            assert about.json()["version"] == "1.0.0"
+            assert about.json()["version"] == __version__
             about_fa = client.get("/api/v1/settings/about?language=fa")
             assert about_fa.status_code == 200
             assert "مشاور مالی" in about_fa.json()["legal"]

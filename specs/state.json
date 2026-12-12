@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-11",
+  "updated_on": "2026-12-12",
   "phase": 11,
   "phase_name": "Hardening and release 1.0.0",
   "phase_status": "complete",
@@ -20,12 +20,12 @@
   "phase5_completed_on": "2026-12-07",
   "current_feature": "011-hardening-release",
   "current_feature_status": "complete",
-  "release": "1.0.0",
+  "release": "1.0.1",
   "release_status": "released",
   "deployment_status": "deployed",
   "trading_enabled": false,
   "production_ready": true,
-  "next_action": "Smart 1.0.0 is deployed at https://smarttraderbot.duckdns.org (Compose project smart, isolated from signal-trader). Local nightly backups and a restore drill pass; off-server replication is pending. Live trading is disabled/P13.",
+  "next_action": "Smart 1.0.1 is deployed at https://smarttraderbot.duckdns.org with real Telegram login fixed. Follow docs/runbooks/release-semver.md for every future change. Local nightly backups and restore drills pass; off-server replication is pending. Live trading is disabled/P13.",
   "release_policy": "One unreleased 1.0.0 target; conventional commits; tag v1.0.0 only when all release gates pass; never deploy before the tag.",
   "constraints": [
     "Codebase Memory is mandatory; stop if unavailable.",
@@ -246,7 +246,8 @@
       ,
       "T-011-11 done: clean 24 h soak on ff38fad from 2026-12-10T08:59:33Z; 109 samples, max gap 16 min, 0 bad bridge/health/ready/port/paper samples, 0 paper_tick failures, 0 tracebacks, 0 API 5xx, 0 bridge/worker restarts; paper running with 404 equity points, 0 trades (no entry signal); memory/disk stable, no OOM; signal-trader app recreated by its own update at 11:06Z and healthy, Postgres up 8 days; evidence in docs/verification/staging-soak.md and /home/smart/staging/soak.log",
       "T-011-12 done: CHANGELOG 1.0.0, docs/releases/1.0.0.md, owner waiver of the human screen-reader check and explicit tag approval on 2026-12-11; annotated v1.0.0 tag on the release commit; production deployment followed on 2026-12-11",
-      "Production deployed 2026-12-11: tag v1.0.0 (1738054), deploy commit 4193edc (only deploy assets/docs after tag), Compose project smart in /home/smart/app, images v1.0.0, migrations head 1fd8bd563c3c, HTTPS https://smarttraderbot.duckdns.org, owner 6053717657 admin, Smart strategy published, paper 191 equity points, re-sync 297 bars, backtest done, bot menu/message, axe 0; signal-trader untouched; nightly local backup timer + restore drill pass (off-server copy pending); evidence in docs/verification/production-1.0.0.md"
+      "Production deployed 2026-12-11: tag v1.0.0 (1738054), deploy commit 4193edc (only deploy assets/docs after tag), Compose project smart in /home/smart/app, images v1.0.0, migrations head 1fd8bd563c3c, HTTPS https://smarttraderbot.duckdns.org, owner 6053717657 admin, Smart strategy published, paper 191 equity points, re-sync 297 bars, backtest done, bot menu/message, axe 0; signal-trader untouched; nightly local backup timer + restore drill pass (off-server copy pending); evidence in docs/verification/production-1.0.0.md",
+      "1.0.1 released 2026-12-12: corrected the Telegram WebAppData HMAC key order and accepted the signature field; known-vector test added; production auth 200 as owner/admin; version consistency gate added; release runbook and ADR-0008 adopted; evidence in docs/releases/1.0.1.md and docs/verification/production-1.0.1.md"
     ]
   }
 }

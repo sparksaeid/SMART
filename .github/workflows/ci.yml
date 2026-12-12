@@ -20,6 +20,8 @@ jobs:
           python-version: "3.12"
       - name: Constitution mirror is in sync
         run: python scripts/sync_constitution.py --check
+      - name: Version is consistent
+        run: python scripts/check_version.py
       - name: Requirements are traceable
         run: python scripts/check_traceability.py --check
       - name: i18n keys match
